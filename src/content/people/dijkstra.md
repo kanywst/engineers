@@ -6,6 +6,7 @@ died: 2002
 field: Programming languages
 decision: Remove go to from high-level languages
 gaveUp: The freedom to jump anywhere
+figure: "Code that reads from top to bottom. In red, the jumps that make it hard to say how a run got here."
 tags: [language design, simplicity]
 photo:
   src: ../../assets/people/dijkstra.jpg

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 19 331 267">
+<path d="M36 54H364" class="cut dash"/>
+<path d="M36 96H364" class="cut dash"/>
+<path d="M36 138H364" class="cut dash"/>
+<path d="M36 180H364" class="cut dash"/>
+<path d="M36 222H364" class="cut dash"/>
+<path d="M36 264H364" class="cut dash"/>
+<path d="M90 20L90 284"/>
+<path d="M200 20L200 284"/>
+<path d="M310 20L310 284"/>
+<path d="M90 50L192 91M186.3 84.1L192 91L183.1 92.1"/>
+<circle cx="90" cy="50" r="7" class="fill"/>
+<circle cx="200" cy="92" r="7" class="fill"/>
+<path d="M200 120L302 157M296.0 150.3L302 157L293.1 158.4"/>
+<circle cx="200" cy="120" r="7" class="fill"/>
+<circle cx="310" cy="158" r="7" class="fill"/>
+<path d="M310 70L208 103M216.8 104.7L208 103L214.2 96.5"/>
+<circle cx="310" cy="70" r="7" class="fill"/>
+<circle cx="200" cy="104" r="7" class="fill"/>
+<path d="M90 150L192 205M187.1 197.5L192 205L183.0 205.0"/>
+<circle cx="90" cy="150" r="7" class="fill"/>
+<circle cx="200" cy="206" r="7" class="fill"/>
+<path d="M200 226L98 261M106.9 262.5L98 261L104.1 254.4"/>
+<circle cx="200" cy="226" r="7" class="fill"/>
+<circle cx="90" cy="262" r="7" class="fill"/>
+<path d="M310 196L208 239M217.0 239.9L208 239L213.6 232.0"/>
+<circle cx="310" cy="196" r="7" class="fill"/>
+<circle cx="200" cy="240" r="7" class="fill"/>
+</svg>

@@ -6,6 +6,7 @@ died: 2011
 field: Programming languages
 decision: Add types to B while keeping most existing B code working
 gaveUp: Strict type checking
+figure: "The name of an array becomes a pointer to its first element. In red, a pointer past the end, which the language allows you to write."
 tags: [compatibility, language design]
 photo:
   src: ../../assets/people/ritchie.jpg

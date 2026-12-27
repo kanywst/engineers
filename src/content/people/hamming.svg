@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 39 325 210">
+<rect x="39" y="40" width="46" height="58" class="cut"/>
+<text x="62" y="81" font-size="34" text-anchor="middle" class="cutt">0</text>
+<rect x="85" y="40" width="46" height="58" class="cut"/>
+<text x="108" y="81" font-size="34" text-anchor="middle" class="cutt">1</text>
+<rect x="131" y="40" width="46" height="58"/>
+<text x="154" y="81" font-size="34" text-anchor="middle" class="t">1</text>
+<rect x="177" y="40" width="46" height="58" class="cut"/>
+<text x="200" y="81" font-size="34" text-anchor="middle" class="cutt">0</text>
+<rect x="223" y="40" width="46" height="58"/>
+<text x="246" y="81" font-size="34" text-anchor="middle" class="t">0</text>
+<rect x="269" y="40" width="46" height="58"/>
+<text x="292" y="81" font-size="34" text-anchor="middle" class="t">1</text>
+<rect x="315" y="40" width="46" height="58"/>
+<text x="338" y="81" font-size="34" text-anchor="middle" class="t">1</text>
+<path d="M62 142L338 142"/>
+<circle cx="62" cy="142" r="9" class="cut fill"/>
+<circle cx="154" cy="142" r="9" class="fill"/>
+<circle cx="246" cy="142" r="9" class="fill"/>
+<circle cx="338" cy="142" r="9" class="fill"/>
+<path d="M108 190L338 190"/>
+<circle cx="108" cy="190" r="9" class="cut fill"/>
+<circle cx="154" cy="190" r="9" class="fill"/>
+<circle cx="292" cy="190" r="9" class="fill"/>
+<circle cx="338" cy="190" r="9" class="fill"/>
+<path d="M200 238L338 238"/>
+<circle cx="200" cy="238" r="9" class="cut fill"/>
+<circle cx="246" cy="238" r="9" class="fill"/>
+<circle cx="292" cy="238" r="9" class="fill"/>
+<circle cx="338" cy="238" r="9" class="fill"/>
+</svg>

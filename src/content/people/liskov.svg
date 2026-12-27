@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 43 322 213">
+<circle cx="150" cy="150" r="92"/>
+<g transform="translate(229.8 195.7) rotate(29.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<g transform="translate(150.3 242.0) rotate(89.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<g transform="translate(70.5 196.3) rotate(149.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<g transform="translate(70.2 104.3) rotate(209.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<g transform="translate(149.7 58.0) rotate(269.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<g transform="translate(229.5 103.7) rotate(329.8)">
+<rect x="-13" y="-15" width="26" height="30" class="fill"/>
+</g>
+<rect x="109" y="115" width="22" height="18"/>
+<rect x="143" y="107" width="22" height="18"/>
+<rect x="127" y="145" width="22" height="18"/>
+<rect x="163" y="141" width="22" height="18"/>
+<rect x="111" y="171" width="22" height="18"/>
+<rect x="147" y="175" width="22" height="18"/>
+<path d="M242 150H296M296 150V70H330M296 150H330M296 150V230H330" class="cut dash"/>
+<rect x="330" y="50" width="40" height="40" class="cut dash"/>
+<rect x="330" y="130" width="40" height="40" class="cut dash"/>
+<rect x="330" y="210" width="40" height="40" class="cut dash"/>
+</svg>

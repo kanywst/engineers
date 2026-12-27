@@ -1,22 +1,14 @@
 ---
-import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Face from './Face.astro';
+import Plate from './Plate.astro';
 import { getPeople, type Person } from '../lib/people';
-import { label, link, ui, type Lang } from '../lib/i18n';
+import { headings, label, link, ui, type Lang } from '../lib/i18n';
 
 const { lang, person: p } = Astro.props as { lang: Lang; person: Person };
 const t = ui[lang];
-const { Content } = await render(p.entry);
-const { born, died, field, tags, sources, photo } = p.shared;
-const years =
-  born && died
-    ? `${born}–${died}`
-    : born
-      ? t.bornIn.replace('{y}', String(born))
-      : died
-        ? t.diedIn.replace('{y}', String(died))
-        : t.noDates;
+// The three sections of the text; people.ts has checked their headings.
+const [chose, gaveUp, today] = p.entry.rendered!.html.split(/<h2[^>]*>.*?<\/h2>/).slice(1);
+const { field, tags, sources, photo } = p.shared;
 const filter = (key: string, value: string) => `${link(lang)}?${key}=${encodeURIComponent(value).replace(/%20/g, '+')}`;
 
 const related = (await getPeople(lang))
@@ -30,25 +22,14 @@ const related = (await getPeople(lang))
 <Base lang={lang} title={`${p.name} | ${t.site}`} description={`${t.chose}: ${p.decision}. ${t.gaveUp}: ${p.gaveUp}.`} path={`people/${p.id}/`} card={p.id}>
   <nav class="tools" slot="tools"><a href={link(lang)}>{t.all}</a></nav>
   <main id="main">
-    <div class="split hero">
-      <div class="row">
-        <div class="chose">
-          <h1>{p.name}</h1>
-          <p class="years">{lang === 'ja' && <>{p.otherName}<br /></>}{years}</p>
-          <p class="label">{t.chose}</p>
-          <p class="big">{p.decision}</p>
-        </div>
-        <Face person={p} size={320} eager />
-        <div class="gave">
-          <p class="label">{t.gaveUp}</p>
-          <p class="big">{p.gaveUp}</p>
-        </div>
-      </div>
+    <div class="hero">
+      <Plate person={p} lang={lang} text={[chose, gaveUp]} eager />
     </div>
 
     <div class="page">
       <article>
-        <Content />
+        <h2>{headings[lang][2]}</h2>
+        <Fragment set:html={today} />
         <h2 id="sources">{t.sources}</h2>
         {sources.every((s) => s.kind === 'secondary') && <p>{t.secondaryOnly}</p>}
         <ul class="sources">
@@ -123,27 +104,21 @@ const related = (await getPeople(lang))
 
     {
       related.length > 0 && (
-        <section class="split related">
+        <section class="related">
           <h2>{t.related}</h2>
-          <ul class="people">
-            {related.map(({ o }) => (
-              <li class="row person">
-                <div class="chose">
-                  <p class="name">{o.name}</p>
-                  <h3>
-                    <a href={link(lang, `people/${o.id}/`)}>
-                      <span class="visually-hidden">{o.name}: </span>
-                      {o.decision}
-                    </a>
-                  </h3>
-                </div>
-                <Face person={o} size={118} />
-                <div class="gave">
-                  <p>
-                    <span class="visually-hidden">{t.gaveUp}: </span>
-                    {o.gaveUp}
-                  </p>
-                </div>
+          <ul>
+            {related.map(({ o, shared }) => (
+              <li>
+                {o.drawing && <div class="drawing" set:html={o.drawing} />}
+                <h3>
+                  <a href={link(lang, `people/${o.id}/`)}>{o.name}</a>
+                </h3>
+                <p>{o.decision}</p>
+                <p class="lost">
+                  <span class="visually-hidden">{t.gaveUp}: </span>
+                  {o.gaveUp}
+                </p>
+                <p>{t.shared.replace('{tags}', shared.map((x) => label(lang, x)).join(lang === 'ja' ? '、' : ', '))}</p>
               </li>
             ))}
           </ul>
@@ -151,4 +126,8 @@ const related = (await getPeople(lang))
       )
     }
   </main>
+
+  <footer class="foot">
+    <a href={`https://github.com/kanywst/engineers/blob/main/src/content/people/${p.id}${lang === 'ja' ? '.ja' : ''}.md`}>{t.fix}</a>
+  </footer>
 </Base>

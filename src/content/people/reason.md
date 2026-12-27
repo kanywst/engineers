@@ -6,6 +6,7 @@ died: 2025
 field: Safety and human error
 decision: Look for the holes in the system before blaming the person
 gaveUp: The satisfaction of naming a culprit
+figure: "Holes in every layer line up and let the failure through. In red, the person at the end, who would be easy to blame."
 tags: [human error, failure, reliability]
 sources:
   - title: "Human error: models and management, BMJ (2000)"

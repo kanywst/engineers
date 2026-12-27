@@ -5,6 +5,7 @@ born: 1943
 field: Networks and the web
 decision: Make the computers at each end responsible for reliable delivery
 gaveUp: A network that promises delivery
+figure: "The two ends confirm and resend across a simple network. In red, a packet the network lost."
 tags: [failure, simplicity, scale]
 photo:
   src: ../../assets/people/cerf.jpg

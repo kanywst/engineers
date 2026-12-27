@@ -5,6 +5,7 @@ born: 1938
 field: Software engineering
 decision: Freeze TeX, except for extremely serious bugs
 gaveUp: Improving TeX itself any further
+figure: "TeX's version numbers, one digit closer to π each time. In red, the new versions that will never come."
 tags: [compatibility, reliability]
 photo:
   src: ../../assets/people/knuth.jpg

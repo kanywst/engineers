@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Face from './Face.astro';
+import Plate from './Plate.astro';
 import { getPeople } from '../lib/people';
 import { label, link, ui, type Lang } from '../lib/i18n';
 
@@ -26,41 +26,26 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     </select>
   </form>
 
-  <main class="split" id="main">
+  <main class="browse" id="main">
     <h1 class="visually-hidden">{t.description}</h1>
-    <div class="row heads" aria-hidden="true">
-      <p class="chose">{t.listHead}</p>
-      <p class="count" id="count" data-template={t.count}></p>
-      <p class="gave">{t.gaveUp}</p>
-    </div>
-    <p class="visually-hidden" role="status" id="status"></p>
-    <ul class="people">
-      {
-        people.map((p, i) => (
-          <li class="row person" data-search={p.searchText} data-field={p.shared.field} data-tags={p.shared.tags.join('|')}>
-            <div class="chose">
-              <p class="name">{p.name}</p>
-              <h2>
-                <a href={link(lang, `people/${p.id}/`)}>
-                  <span class="visually-hidden">{p.name}: </span>
-                  {p.decision}
-                </a>
-              </h2>
-            </div>
-            <Face person={p} size={118} eager={i < 7} />
-            <div class="gave">
-              <p>
-                <span class="visually-hidden">{t.gaveUp}: </span>
-                {p.gaveUp}
-              </p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="none" id="none" hidden>
-      <p>{t.none}</p>
-      <button type="button" id="clear">{t.clear}</button>
+    <nav class="names" aria-label={t.people}>
+      <ol>
+        {
+          people.map((p) => (
+            <li data-search={p.searchText} data-field={p.shared.field} data-tags={p.shared.tags.join('|')}>
+              <a href={link(lang, `people/${p.id}/`)} data-id={p.id}>{p.name}</a>
+            </li>
+          ))
+        }
+      </ol>
+      <p id="count" role="status" data-some={t.count} data-all={t.everyone}></p>
+    </nav>
+    <div class="stage">
+      {people.map((p, i) => <article id={p.id}><Plate person={p} lang={lang} eager={i === 0} /></article>)}
+      <div class="none" id="none" hidden>
+        <p>{t.none}</p>
+        <button type="button" id="clear">{t.clear}</button>
+      </div>
     </div>
   </main>
 
@@ -89,9 +74,10 @@ const tags = options(people.flatMap((p) => p.shared.tags));
   import { fold } from '../lib/fold';
 
   const form = document.querySelector<HTMLFormElement>('#filters')!;
-  const rows = [...document.querySelectorAll<HTMLElement>('.person')];
+  const rows = [...document.querySelectorAll<HTMLElement>('.names li')];
+  const links = rows.map((row) => row.querySelector('a')!);
+  const plate = (a: HTMLAnchorElement) => document.getElementById(a.dataset.id!)!;
   const count = document.querySelector<HTMLElement>('#count')!;
-  const status = document.querySelector<HTMLElement>('#status')!;
   const none = document.querySelector<HTMLElement>('#none')!;
   const lang = document.querySelector<HTMLAnchorElement>('#lang')!;
   const langPath = lang.pathname;
@@ -108,6 +94,38 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     }
   }
 
+  // On wide screens one person is on the stage at a time; CSS hides the others.
+  let current: HTMLAnchorElement | undefined;
+  function show(a?: HTMLAnchorElement) {
+    if (current) {
+      delete current.dataset.on;
+      delete plate(current).dataset.on;
+    }
+    current = a;
+    if (!a) return;
+    a.dataset.on = '';
+    plate(a).dataset.on = '';
+  }
+
+  // A short wait, so that crossing the names on the way to the stage does not change it.
+  let wait = 0;
+  for (const a of links) {
+    a.addEventListener('pointerenter', () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => show(a), 70);
+    });
+    a.addEventListener('pointerleave', () => clearTimeout(wait));
+    a.addEventListener('focus', () => show(a));
+  }
+  document.querySelector('.names')!.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[(e as KeyboardEvent).key];
+    if (!step) return;
+    const visible = links.filter((a) => !a.closest('li')!.hidden);
+    const next = visible[visible.indexOf(document.activeElement as HTMLAnchorElement) + step];
+    if (next) next.focus();
+    e.preventDefault();
+  });
+
   function apply() {
     const words = fold(input('q').value).split(/\s+/).filter(Boolean);
     const field = input('field').value;
@@ -119,11 +137,12 @@ const tags = options(people.flatMap((p) => p.shared.tags));
         (!field || row.dataset.field === field) &&
         (!tag || row.dataset.tags!.split('|').includes(tag));
       row.hidden = !ok;
+      plate(row.querySelector('a')!).hidden = !ok;
       if (ok) shown++;
     }
-    const text = count.dataset.template!.replace('{n}', String(shown)).replace('{total}', String(rows.length));
+    if (!current || current.closest('li')!.hidden) show(links.find((a) => !a.closest('li')!.hidden));
+    const text = (shown === rows.length ? count.dataset.all! : count.dataset.some!).replace('{n}', String(shown)).replace('{total}', String(rows.length));
     count.textContent = text;
-    status.textContent = text;
     none.hidden = shown > 0;
 
     const params = new URLSearchParams();

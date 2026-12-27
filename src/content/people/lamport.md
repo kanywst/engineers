@@ -5,6 +5,7 @@ born: 1941
 field: Distributed systems
 decision: Order events by which could have affected which
 gaveUp: One true time for the whole system
+figure: "Three machines and the messages between them, time running down. In red, the shared clock they do not have."
 tags: [scale, definitions]
 photo:
   src: ../../assets/people/lamport.jpg

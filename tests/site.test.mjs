@@ -23,13 +23,22 @@ for (const [lang, { dir, headings }] of Object.entries(langs)) {
   test(`${lang}: every person page has the four fixed headings in order`, () => {
     for (const id of ids) {
       const html = read(`${dir}people/${id}/index.html`);
-      const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
-      const found = [...article.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+      const found = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]).filter((h) => headings.includes(h));
       assert.deepEqual(found, headings, id);
       assert.match(html, /class="sources"[^>]*>\s*<li/, id);
     }
   });
 }
+
+test('every person has a drawing on the list and on their page', () => {
+  const list = read('index.html').split('<article ').slice(1);
+  for (const id of ids) {
+    const drawn = existsSync(new URL(`../src/content/people/${id}.svg`, import.meta.url));
+    assert.ok(drawn, `${id}.svg is missing`);
+    assert.match(list.find((a) => a.startsWith(`id="${id}"`)), /<svg /, id);
+    assert.match(read(`people/${id}/index.html`), /class="caption"[^>]*>[^<]/, id);
+  }
+});
 
 test('every internal link and asset exists', () => {
   const pages = Object.values(langs).flatMap(({ dir }) => [`${dir}index.html`, ...ids.map((id) => `${dir}people/${id}/index.html`)]);

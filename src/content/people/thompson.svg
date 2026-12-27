@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="43 33 315 249">
+<rect x="168" y="34" width="64" height="64" class="fill"/>
+<path d="M200 98V140"/>
+<path d="M192 131L200 141L208 131"/>
+<rect x="44" y="150" width="39" height="34" class="fill"/>
+<rect x="83" y="150" width="39" height="34" class="fill"/>
+<rect x="122" y="150" width="39" height="34" class="fill"/>
+<rect x="161" y="150" width="39" height="34" class="fill"/>
+<rect x="200" y="150" width="39" height="34" class="fill"/>
+<rect x="239" y="150" width="39" height="34" class="cut dash"/>
+<rect x="278" y="150" width="39" height="34" class="cut dash"/>
+<rect x="317" y="150" width="39" height="34" class="cut dash"/>
+<path d="M63 184V226"/>
+<path d="M102 184V226"/>
+<path d="M141 184V226"/>
+<path d="M180 184V226"/>
+<path d="M219 184V226"/>
+<path d="M44 246a98 16 0 0 0 195 0a98 16 0 0 0 -195 0v20a98 16 0 0 0 195 0v-20"/>
+<path d="M258 184V220" class="cut dash"/>
+<path d="M297 184V216" class="cut dash"/>
+<path d="M336 184V212" class="cut dash"/>
+<rect x="60" y="44" width="38" height="26"/>
+<rect x="104" y="72" width="38" height="26"/>
+<rect x="256" y="72" width="38" height="26"/>
+<rect x="300" y="44" width="38" height="26"/>
+</svg>

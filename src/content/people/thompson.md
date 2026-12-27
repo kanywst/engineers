@@ -5,6 +5,7 @@ born: 1943
 field: Operating systems
 decision: Let the kernel make as few decisions as possible
 gaveUp: Peak efficiency and precise error reports
+figure: "A small kernel hands a file to the disk as a row of bytes. In red, delayed writes that are lost if the system stops."
 tags: [simplicity, abstraction]
 photo:
   src: ../../assets/people/thompson.jpg

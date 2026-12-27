@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 63 337 167">
+<rect x="40" y="64" width="58" height="50" class="fill"/>
+<text x="69" y="99" font-size="30" text-anchor="middle" class="inv">a</text>
+<rect x="60" y="176" width="46" height="52"/>
+<rect x="106" y="176" width="46" height="52"/>
+<rect x="152" y="176" width="46" height="52"/>
+<rect x="198" y="176" width="46" height="52"/>
+<rect x="244" y="176" width="46" height="52"/>
+<path d="M69 114V144H83V170"/>
+<path d="M75 161L83 171L91 161"/>
+<rect x="290" y="176" width="42" height="52" class="cut dash"/>
+<rect x="332" y="176" width="42" height="52" class="cut dash"/>
+<path d="M98 89H342V168" class="cut"/>
+<path d="M333 158L342 169L351 158" class="cut"/>
+<circle cx="83" cy="202" r="5" class="fill"/>
+<circle cx="129" cy="202" r="5" class="fill"/>
+<circle cx="175" cy="202" r="5" class="fill"/>
+<circle cx="221" cy="202" r="5" class="fill"/>
+<circle cx="267" cy="202" r="5" class="fill"/>
+</svg>

@@ -1,6 +1,7 @@
 ---
 decision: 型のデータに触れるのは、その型の操作だけにする
 gaveUp: 継承
+figure: "操作の輪がデータを囲み、入り口は操作だけ。赤は、CLU が採らなかった継承の系統。"
 timeline:
   - スタンフォード大学で計算機科学の博士号を取得
   - スティーブン・ジルズと「Programming with Abstract Data Types」を発表

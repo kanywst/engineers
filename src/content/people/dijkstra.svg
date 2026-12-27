@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="83 36 237 228">
+<path d="M170 40h120" class="thick"/>
+<path d="M170 67h90" class="thick"/>
+<path d="M198 94h110" class="thick"/>
+<path d="M198 121h70" class="thick"/>
+<path d="M226 148h90" class="thick"/>
+<path d="M226 175h60" class="thick"/>
+<path d="M198 202h100" class="thick"/>
+<path d="M170 229h130" class="thick"/>
+<path d="M170 256h80" class="thick"/>
+<path d="M158 40C60 40 60 202 156 202M147 196L156 202L147 208" class="cut"/>
+<path d="M158 229C91 229 91 67 156 67M147 61L156 67L147 73" class="cut"/>
+<path d="M158 94C122 94 122 256 156 256M147 250L156 256L147 262" class="cut"/>
+<path d="M158 175C83 175 83 121 156 121M147 115L156 121L147 127" class="cut"/>
+<path d="M158 256C114 256 114 148 156 148M147 142L156 148L147 154" class="cut"/>
+</svg>

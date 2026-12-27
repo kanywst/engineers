@@ -5,6 +5,7 @@ born: 1951
 field: Networks and the web
 decision: Have bridges switch off loops by themselves, with nothing to configure
 gaveUp: The shortest path, and the use of spare links
+figure: "The bridges keep a tree of links with no loop in it. In red, the spare links they switch off."
 tags: [automation, failure, compatibility]
 photo:
   src: ../../assets/people/perlman.jpg

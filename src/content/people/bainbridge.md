@@ -4,6 +4,7 @@ nameJa: リザンヌ・ベインブリッジ
 field: Safety and human error
 decision: Design automation around the person who must take over when it fails
 gaveUp: The idea that automating a job removes the need for skilled people
+figure: "An automatic loop that still passes through a person. In red, the closed loop that would need nobody."
 tags: [automation, human error, failure]
 sources:
   - title: Ironies of Automation, Automatica 19(6) (1983)

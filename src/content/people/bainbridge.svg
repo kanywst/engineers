@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 10 223 272">
+<path d="M148.4 226.3A104 104 0 1 1 251.7 226.2" class="thick"/>
+<path d="M251.7 226.2A104 104 0 0 1 148.4 226.3" class="cut dash"/>
+<rect x="89.9" y="61.400000000000006" width="42" height="42" class="fill"/>
+<rect x="179.1" y="11" width="42" height="42" class="fill"/>
+<rect x="267.7" y="60.599999999999994" width="42" height="42" class="fill"/>
+<circle cx="200" cy="206" r="15" class="fill"/>
+<path d="M172 280V254a28 26 0 0 1 56 0V280Z" class="fill"/>
+</svg>

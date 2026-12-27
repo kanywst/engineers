@@ -5,6 +5,7 @@ born: 1969
 field: Operating systems
 decision: Ship a monolithic kernel that works now
 gaveUp: The cleaner microkernel design
+figure: "The whole kernel in one block. In red, the same parts as separate servers around a small core."
 tags: [simplicity, shipping]
 photo:
   src: ../../assets/people/torvalds.jpg

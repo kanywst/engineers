@@ -5,6 +5,7 @@ born: 1943
 field: Operating systems
 decision: Give an interface one job, and leave the rest to its users
 gaveUp: The general solution that covers every case
+figure: "A small part with one way in and one way out. In red, the general one that would cover every case."
 tags: [simplicity, abstraction, performance]
 photo:
   src: ../../assets/people/lampson.jpg

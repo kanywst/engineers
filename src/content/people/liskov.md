@@ -5,6 +5,7 @@ born: 1939
 field: Programming languages
 decision: Let only a type's own operations touch its data
 gaveUp: Inheritance
+figure: "Data inside a ring of operations, the only way in. In red, the family of subtypes that CLU left out."
 tags: [abstraction, language design]
 photo:
   src: ../../assets/people/liskov.jpg

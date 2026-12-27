@@ -6,6 +6,7 @@ died: 1998
 field: Theory
 decision: Spend extra bits so the machine can fix its own errors
 gaveUp: Some of the capacity to carry data
+figure: "The data 1011 sent as seven bits. In red, the three check bits; each row shows the positions that one of them checks."
 tags: [reliability, failure, automation]
 sources:
   - title: Error Detecting and Error Correcting Codes (1950)

@@ -31,6 +31,8 @@ const people = defineCollection({
       field: z.string(),
       decision: z.string(),
       gaveUp: z.string(),
+      // Says what the drawing in <id>.svg shows.
+      figure: z.string().optional(),
       tags: z.array(z.string()).min(1),
       photo: z
         .strictObject({
@@ -58,6 +60,7 @@ const peopleJa = defineCollection({
   schema: z.strictObject({
     decision: z.string(),
     gaveUp: z.string(),
+    figure: z.string().optional(),
     timeline: z.array(z.string()).default([]),
     awards: z.array(z.string()).default([]),
     todo: z.array(z.string()).default([]),

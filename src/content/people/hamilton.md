@@ -6,6 +6,7 @@ died: 2026
 field: Software engineering
 decision: Write flight software that expects people and hardware to make mistakes
 gaveUp: The simpler program that trusts a trained crew
+figure: "Jobs before and after a restart. The vital ones carry on; in red, the ones that are dropped."
 tags: [failure, human error, reliability]
 photo:
   src: ../../assets/people/hamilton.jpg

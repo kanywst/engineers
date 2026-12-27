@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 53 345 197">
+<rect x="40" y="60" width="150" height="180" class="fill"/>
+<path class="gap" d="M40 120H190M40 180H190M115 60V120M90 180V240"/>
+<rect x="280" y="128" width="44" height="44" class="cut dash"/>
+<rect x="252" y="54" width="34" height="40" class="cut dash"/>
+<rect x="318" y="54" width="34" height="40" class="cut dash"/>
+<rect x="348" y="128" width="34" height="40" class="cut dash"/>
+<rect x="318" y="208" width="34" height="40" class="cut dash"/>
+<rect x="252" y="208" width="34" height="40" class="cut dash"/>
+<rect x="222" y="128" width="34" height="40" class="cut dash"/>
+<path d="M276 94L290 128M328 94L314 128M348 150H324M328 208L314 172M276 208L290 172M256 150H280" class="cut"/>
+</svg>

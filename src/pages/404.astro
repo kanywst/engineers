@@ -4,17 +4,14 @@ import { link } from '../lib/i18n';
 ---
 
 <Base lang="en" title="Page not found | Engineers" description="There is no page at this address." path="" noindex>
-  <main class="split lost" id="main">
-    <div class="row">
-      <div class="chose">
-        <h1>There is no page here</h1>
-        <p><a href={link('en')}>See all people</a></p>
-      </div>
-      <span class="face initials" aria-hidden="true">404</span>
-      <div class="gave" lang="ja">
-        <p>ページが見つかりません。</p>
-        <p><a href={link('ja')} hreflang="ja">全員の一覧を見る</a></p>
-      </div>
-    </div>
+  <main class="missing" id="main">
+    <svg class="drawing" viewBox="0 0 240 120" aria-hidden="true">
+      <rect x="4" y="20" width="60" height="78" class="fill"></rect>
+      <path d="M76 59H160M150 49L161 59L150 69" class="cut"></path>
+      <rect x="174" y="20" width="60" height="78" class="cut dash"></rect>
+    </svg>
+    <h1>There is no page here</h1>
+    <p><a href={link('en')}>See all people</a></p>
+    <p lang="ja">ページが見つかりません。<a href={link('ja')} hreflang="ja">全員の一覧を見る</a></p>
   </main>
 </Base>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="43 21 311 257">
+<path d="M196 24L196 276"/>
+<path d="M186 34L196 22L206 34"/>
+<rect x="44" y="52" width="130" height="20" class="fill"/>
+<rect x="218" y="52" width="134" height="20" class="fill"/>
+<rect x="44" y="90" width="96" height="20" class="fill"/>
+<rect x="218" y="90" width="88" height="20" class="fill"/>
+<rect x="44" y="128" width="118" height="20" class="cut fill"/>
+<path d="M218 138H330" class="cut dash"/>
+<rect x="44" y="166" width="140" height="20" class="fill"/>
+<rect x="218" y="166" width="120" height="20" class="fill"/>
+<rect x="44" y="204" width="84" height="20" class="cut fill"/>
+<path d="M218 214H300" class="cut dash"/>
+<rect x="44" y="242" width="110" height="20" class="cut fill"/>
+<path d="M218 252H344" class="cut dash"/>
+</svg>

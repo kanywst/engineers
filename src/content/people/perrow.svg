@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="47 23 307 255">
+<path d="M200 24L200 276"/>
+<path d="M48 150L352 150"/>
+<circle cx="72" cy="212" r="6" class="fill"/>
+<path d="M84 212L94 212"/>
+<circle cx="106" cy="212" r="6" class="fill"/>
+<path d="M118 212L128 212"/>
+<circle cx="140" cy="212" r="6" class="fill"/>
+<path d="M152 212L162 212"/>
+<circle cx="174" cy="212" r="6" class="fill"/>
+<rect x="66" y="72" width="18" height="28" class="fill"/>
+<rect x="84" y="72" width="18" height="28"/>
+<rect x="102" y="72" width="18" height="28" class="fill"/>
+<rect x="120" y="72" width="18" height="28"/>
+<rect x="138" y="72" width="18" height="28" class="fill"/>
+<rect x="156" y="72" width="18" height="28"/>
+<path d="M276 170L308.9 185.8"/>
+<path d="M276 170L257.7 249.8"/>
+<path d="M308.9 185.8L316.9 221.4"/>
+<path d="M308.9 185.8L235 221.3"/>
+<path d="M316.9 221.4L294.2 249.9"/>
+<path d="M316.9 221.4L243.2 185.8"/>
+<path d="M294.2 249.9L257.7 249.8"/>
+<path d="M257.7 249.8L235 221.3"/>
+<path d="M235 221.3L243.2 185.8"/>
+<circle cx="276" cy="170" r="5" class="fill"/>
+<circle cx="308.9" cy="185.8" r="5" class="fill"/>
+<circle cx="316.9" cy="221.4" r="5" class="fill"/>
+<circle cx="294.2" cy="249.9" r="5" class="fill"/>
+<circle cx="257.7" cy="249.8" r="5" class="fill"/>
+<circle cx="235" cy="221.3" r="5" class="fill"/>
+<circle cx="243.2" cy="185.8" r="5" class="fill"/>
+<path d="M276 38L313.6 56.1" class="cut"/>
+<path d="M276 38L322.8 96.7" class="cut"/>
+<path d="M276 38L296.8 129.3" class="cut"/>
+<path d="M276 38L255.1 129.2" class="cut"/>
+<path d="M276 38L229.2 96.6" class="cut"/>
+<path d="M276 38L238.5 56" class="cut"/>
+<path d="M313.6 56.1L322.8 96.7" class="cut"/>
+<path d="M313.6 56.1L296.8 129.3" class="cut"/>
+<path d="M313.6 56.1L255.1 129.2" class="cut"/>
+<path d="M313.6 56.1L229.2 96.6" class="cut"/>
+<path d="M313.6 56.1L238.5 56" class="cut"/>
+<path d="M322.8 96.7L296.8 129.3" class="cut"/>
+<path d="M322.8 96.7L255.1 129.2" class="cut"/>
+<path d="M322.8 96.7L229.2 96.6" class="cut"/>
+<path d="M322.8 96.7L238.5 56" class="cut"/>
+<path d="M296.8 129.3L255.1 129.2" class="cut"/>
+<path d="M296.8 129.3L229.2 96.6" class="cut"/>
+<path d="M296.8 129.3L238.5 56" class="cut"/>
+<path d="M255.1 129.2L229.2 96.6" class="cut"/>
+<path d="M255.1 129.2L238.5 56" class="cut"/>
+<path d="M229.2 96.6L238.5 56" class="cut"/>
+<circle cx="276" cy="38" r="5" class="cut fill"/>
+<circle cx="313.6" cy="56.1" r="5" class="cut fill"/>
+<circle cx="322.8" cy="96.7" r="5" class="cut fill"/>
+<circle cx="296.8" cy="129.3" r="5" class="cut fill"/>
+<circle cx="255.1" cy="129.2" r="5" class="cut fill"/>
+<circle cx="229.2" cy="96.6" r="5" class="cut fill"/>
+<circle cx="238.5" cy="56" r="5" class="cut fill"/>
+</svg>

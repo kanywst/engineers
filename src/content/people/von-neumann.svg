@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="59 29 293 243">
+<rect x="60" y="30" width="90" height="24" class="fill"/>
+<rect x="60" y="54" width="90" height="24" class="fill"/>
+<rect x="60" y="78" width="90" height="24"/>
+<path d="M74 90L108 90"/>
+<rect x="60" y="102" width="90" height="24"/>
+<path d="M74 114L136 114"/>
+<rect x="60" y="126" width="90" height="24" class="fill"/>
+<rect x="60" y="150" width="90" height="24"/>
+<path d="M74 162L118 162"/>
+<rect x="60" y="174" width="90" height="24" class="fill"/>
+<rect x="60" y="198" width="90" height="24" class="fill"/>
+<rect x="60" y="222" width="90" height="24"/>
+<path d="M74 234L136 234"/>
+<rect x="60" y="246" width="90" height="24"/>
+<path d="M74 258L122 258"/>
+<rect x="270" y="110" width="80" height="80" class="fill"/>
+<path d="M150 150L268 150M260.1 145.7L268 150L260.1 154.3"/>
+<path d="M150 42H210L250 119.75999999999999H270" class="cut dash"/>
+<path d="M150 90H210L250 133.2H270" class="cut dash"/>
+<path d="M150 210H210L250 166.8H270" class="cut dash"/>
+<path d="M150 258H210L250 180.24H270" class="cut dash"/>
+</svg>

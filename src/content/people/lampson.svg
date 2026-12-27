@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27 43 327 215">
+<rect x="150" y="110" width="80" height="80" class="fill"/>
+<path d="M230 150H296"/>
+<path d="M286 141L297 150L286 159"/>
+<path d="M84 150H150"/>
+<path d="M70 44H310V256H70V150M70 150V44" class="cut dash"/>
+<path d="M310 84H352" class="cut dash"/>
+<path d="M310 124H352" class="cut dash"/>
+<path d="M310 176H352" class="cut dash"/>
+<path d="M310 216H352" class="cut dash"/>
+<path d="M28 84H70" class="cut dash"/>
+<path d="M28 216H70" class="cut dash"/>
+<path d="M28 150H84"/>
+</svg>

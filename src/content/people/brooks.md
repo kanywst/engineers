@@ -6,6 +6,7 @@ died: 2022
 field: Software engineering
 decision: Tell the industry that no single tool will make it ten times better
 gaveUp: The hope of a sudden breakthrough
+figure: "Progress in small steps. In red, the leap that people hoped one tool would bring. A sketch, not measured data."
 tags: [estimation, definitions]
 photo:
   src: ../../assets/people/brooks.jpg

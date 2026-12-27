@@ -5,6 +5,7 @@ born: 1955
 field: Networks and the web
 decision: Let anyone link to anything, with no central database of links
 gaveUp: The guarantee that a link still works
+figure: "Pages link to each other in any direction. In red, a link to a page that is gone."
 tags: [scale, simplicity]
 photo:
   src: ../../assets/people/berners-lee.jpg

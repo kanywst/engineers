@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 43 323 209">
+<path d="M40 250h34v-10h34v-14h34v-10h36v-18h34v-12h36v-20h34v-14h36v-22h42v0V250H40Z" class="fill"/>
+<path d="M40 250H150V44H352" class="cut dash"/>
+<path d="M142 60L150 44L158 60" class="cut"/>
+</svg>

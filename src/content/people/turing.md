@@ -6,6 +6,7 @@ died: 1954
 field: Theory
 decision: Replace "can machines think?" with a test of a machine's answers
 gaveUp: An answer to what thinking is
+figure: "Two sets of written answers come through the wall. In red, what goes on behind it, which the test does not settle."
 tags: [testing, definitions]
 photo:
   src: ../../assets/people/turing.jpg

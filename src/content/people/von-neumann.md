@@ -6,6 +6,7 @@ died: 1957
 field: Computer architecture
 decision: Keep instructions and data in one memory, and do one operation at a time
 gaveUp: Speed from doing things in parallel
+figure: "Instructions and numbers share one memory, with one path to the processor. In red, the parallel paths the design does without."
 tags: [simplicity, performance]
 photo:
   src: ../../assets/people/von-neumann.png

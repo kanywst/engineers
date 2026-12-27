@@ -1,6 +1,7 @@
 ---
 decision: 影響を与えられたかどうかで、出来事の順序を決める
 gaveUp: システム全体で唯一の正しい時刻
+figure: "3台のマシンとやり取りするメッセージ。時間は下へ進む。赤は、存在しない共通の時計。"
 timeline:
   - ブランダイス大学で数学の博士号を取得
   - 「Time, Clocks, and the Ordering of Events in a Distributed System」を発表

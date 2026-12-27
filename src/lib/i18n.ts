@@ -12,7 +12,6 @@ const en = {
   homeTitle: 'Engineers: what they decided, what they gave up',
   skip: 'Skip to content',
   description: 'Look up engineers by what they decided and what they gave up for it.',
-  listHead: 'What engineers decided',
   chose: 'What they decided',
   gaveUp: 'What they gave up',
   search: 'Search by name or decision',
@@ -21,6 +20,9 @@ const en = {
   allFields: 'All fields',
   allTags: 'All tags',
   count: '{n} of {total} people',
+  everyone: '{total} people',
+  more: 'Read about this decision',
+  people: 'People',
   none: 'No one matches. Try a shorter word, or clear the filters.',
   clear: 'Clear filters',
   dark: 'Dark mode',
@@ -32,6 +34,8 @@ const en = {
   awards: 'Awards',
   todo: 'Not confirmed yet',
   related: 'Others who faced a similar choice',
+  shared: 'Shared tags: {tags}',
+  fix: 'Correct this page on GitHub',
   photo: 'Photo',
   resized: 'resized, shown in black and white',
   credits: 'Photo credits',
@@ -46,7 +50,6 @@ const ja: typeof en = {
   homeTitle: 'Engineers: 何を決め、何を捨てたか',
   skip: '本文へ移動',
   description: '何を決め、代わりに何を捨てたかでエンジニアを引けるサイト。',
-  listHead: '何を決めたか',
   chose: '何を決めたか',
   gaveUp: '何を捨てたか',
   search: '名前や判断で検索',
@@ -55,6 +58,9 @@ const ja: typeof en = {
   allFields: 'すべての分野',
   allTags: 'すべてのタグ',
   count: '{total}人中{n}人',
+  everyone: '{total}人',
+  more: 'この決定を詳しく読む',
+  people: '人物',
   none: '該当する人がいません。短い言葉で試すか、絞り込みを解除してください。',
   clear: '絞り込みを解除',
   dark: 'ダークモード',
@@ -66,6 +72,8 @@ const ja: typeof en = {
   awards: '受賞歴',
   todo: 'まだ確認できていないこと',
   related: '似た選択をした人',
+  shared: '共通のタグ: {tags}',
+  fix: 'このページを GitHub で直す',
   photo: '写真',
   resized: '縮小し、白黒で表示',
   credits: '写真のクレジット',
@@ -82,3 +90,10 @@ export const label = (lang: Lang, key: string) =>
 
 const root = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const link = (lang: Lang, path = '') => `${root}/${lang === 'ja' ? 'ja/' : ''}${path}`;
+
+export function years(lang: Lang, { born, died }: { born?: number; died?: number }) {
+  if (born && died) return `${born}–${died}`;
+  if (born) return ui[lang].bornIn.replace('{y}', String(born));
+  if (died) return ui[lang].diedIn.replace('{y}', String(died));
+  return ui[lang].noDates;
+}

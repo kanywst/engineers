@@ -6,6 +6,7 @@ died: 2019
 field: Safety and human error
 decision: Treat some accidents as a normal result of how the system is built
 gaveUp: Some technologies altogether, if they cannot be redesigned
+figure: "Left to right, interactions grow more complex; bottom to top, coupling gets tighter. In red, systems that are both."
 tags: [failure, reliability, scale]
 sources:
   - title: "Perrow, Fukushima, risk, and probability: Expect the unexpected, Bulletin of the Atomic Scientists (2011)"

@@ -6,6 +6,7 @@ died: 1992
 field: Programming languages
 decision: Make the computer put its own programs together
 gaveUp: The tightest possible machine code
+figure: "Subroutines come out of a catalogue and are assembled into one program. In red, the extra jump that costs time."
 tags: [automation, language design]
 photo:
   src: ../../assets/people/hopper.jpg

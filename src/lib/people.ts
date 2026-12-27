@@ -8,6 +8,9 @@ export interface Person {
   otherName: string;
   decision: string;
   gaveUp: string;
+  /** The SVG next to the text, ready to put in the page. */
+  drawing?: string;
+  figure?: string;
   timeline: { year: number; text: string }[];
   awards: { year: number; name: string }[];
   todo: string[];
@@ -15,6 +18,10 @@ export interface Person {
   entry: CollectionEntry<'people'> | CollectionEntry<'peopleJa'>;
   searchText: string;
 }
+
+// Drop <id>.svg next to <id>.md and it is picked up here.
+const drawings = import.meta.glob<string>('../content/people/*.svg', { query: '?raw', import: 'default', eager: true });
+const drawing = (id: string) => drawings[`../content/people/${id}.svg`]?.replace('<svg ', '<svg aria-hidden="true" preserveAspectRatio="xMinYMid" ');
 
 function checkBody(file: string, entry: Person['entry'], lang: Lang) {
   const found = (entry.rendered?.metadata?.headings ?? []) as { depth: number; text: string }[];
@@ -54,6 +61,11 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
         }
       }
 
+      const pieces = [drawing(e.id), e.data.figure, j.data.figure].filter(Boolean).length;
+      if (pieces !== 0 && pieces !== 3) {
+        throw new Error(`${e.id}: a drawing needs ${e.id}.svg and a "figure" line in both languages.`);
+      }
+
       const d = e.data;
       const isJa = lang === 'ja';
       return {
@@ -62,6 +74,8 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
         otherName: isJa ? d.name : d.nameJa,
         decision: isJa ? j.data.decision : curly(d.decision),
         gaveUp: isJa ? j.data.gaveUp : curly(d.gaveUp),
+        drawing: drawing(e.id),
+        figure: isJa ? j.data.figure : d.figure && curly(d.figure),
         timeline: d.timeline.map((t, i) => (isJa ? { year: t.year, text: j.data.timeline[i] } : { ...t, text: curly(t.text) })),
         awards: d.awards.map((a, i) => (isJa ? { year: a.year, name: j.data.awards[i] } : { ...a, name: curly(a.name) })),
         todo: isJa ? j.data.todo : d.todo.map(curly),
@@ -71,9 +85,3 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
       };
     });
 }
-
-/** First and last initial, so that long names still fit the square. */
-export const initials = (name: string) => {
-  const letters = name.trim().split(/\s+/).map((word) => Array.from(word)[0]);
-  return letters.length > 1 ? `${letters[0]}${letters.at(-1)}` : letters[0];
-};

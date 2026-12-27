@@ -26,7 +26,8 @@ async function behaviour() {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !/integrity/.test(m.text()) && errors.push(m.text()));
-  const shown = () => page.locator('.person:visible').count();
+  const shown = () => page.locator('.names li:visible').count();
+  const onStage = () => page.locator('.stage article:visible').evaluateAll((all) => all.map((a) => a.id).join());
   const search = async (text) => (await page.fill('[name=q]', text), shown());
 
   const follow = async (selector, url) => {
@@ -36,32 +37,45 @@ async function behaviour() {
 
   await page.goto(base);
   check('list shows everyone', (await shown()) === total);
-  check('count matches', (await page.locator('#count').textContent()).startsWith(`${total} of ${total}`));
+  check('count matches', (await page.locator('#count').textContent()).startsWith(`${total} people`));
   check('search by name', (await search('perlman')) === 1);
   check('search in Japanese on the English page', (await search('クヌース')) === 1);
   check('search ignores the dots in Japanese names', (await search('フォンノイマン')) === 1);
   check('search ignores hyphens', (await search('berners lee')) === 1 && (await search('berners-lee')) === 1);
+  check('the stage shows the person found', (await onStage()) === 'berners-lee', await onStage());
   await search('');
+
+  const names = await page.locator('.names a').evaluateAll((all) => all.map((a) => a.dataset.id));
+  await page.hover(`.names a[data-id="${names[4]}"]`);
+  await page.waitForFunction((id) => document.getElementById(id).checkVisibility(), names[4]);
+  check('pointing at a name puts that person alone on the stage', (await onStage()) === names[4], await onStage());
+  await page.locator('.names a').first().focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  check('arrow keys move through the names', (await onStage()) === names[2], await onStage());
 
   await page.selectOption('[name=field]', { index: 1 });
   const byField = await shown();
   check('field filter narrows the list', byField > 0 && byField < total);
   await follow('#lang', /\/ja\//);
   check('language switch keeps the filter', page.url().includes('/ja/?field=') && (await shown()) === byField, page.url());
+  check('the stage follows the filter', (await onStage()) === (await page.locator('.names a:visible').first().getAttribute('data-id')));
   await page.goto(`${base}?field=nothing`);
   check('an unknown filter in the address is ignored', (await shown()) === total);
 
-  check('no match shows a way back', (await search('zzzz')) === 0 && (await page.locator('#none').isVisible()));
+  check('no match shows a way back', (await search('zzzz')) === 0 && (await page.locator('#none').isVisible()) && (await onStage()) === '');
   await page.click('#clear');
   check('clear brings everyone back', (await shown()) === total && !page.url().includes('?'));
 
-  await follow('.person a', /\/people\/[^/]+\/$/);
-  check('a row opens that person', await page.locator('h1').isVisible());
+  await follow('.names a', /\/people\/[^/]+\/$/);
+  check('a name opens that person', await page.locator('h1').isVisible());
   await page.goto(base);
-  // force: the link lies over the tile, which is the point of this check.
-  await page.locator('.person .initials').first().click({ force: true });
-  await page.waitForURL(/\/people\//, { timeout: 3000 }).catch(() => {});
-  check('a tile without a photo is a link too', /\/people\//.test(page.url()), page.url());
+  await follow('.stage article:visible h2 a', /\/people\/[^/]+\/$/);
+  // force: the link lies over the drawing, which is the point of this check.
+  const first = page.url();
+  await page.locator('.related .drawing').first().click({ force: true });
+  await page.waitForURL((url) => url.href !== first, { timeout: 3000 }).catch(() => {});
+  check('a related drawing is a link too', page.url() !== first && /\/people\//.test(page.url()), page.url());
   await follow('.tags a', /\?tag=/);
   const byTag = await shown();
   check('a tag opens the filtered list', byTag > 0 && byTag < total && page.url().includes('?tag='), page.url());
@@ -79,7 +93,7 @@ async function behaviour() {
   check('no browser errors', errors.length === 0, errors.join(' | '));
 
   const lost = await page.goto(`${base}people/nobody/`);
-  check('an unknown address gets the 404 page', lost.status() === 404 && (await page.locator('.lost').isVisible()));
+  check('an unknown address gets the 404 page', lost.status() === 404 && (await page.locator('.missing').isVisible()));
 }
 
 // Contrast of every visible piece of text against what is painted behind it.
@@ -95,39 +109,20 @@ function lowContrast() {
     const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
-  const root = getComputedStyle(document.documentElement);
   const behind = (el) => {
     for (let e = el; e; e = e.parentElement) {
-      const s = getComputedStyle(e);
-      if (rgb(s.backgroundColor)[3] === 255) return rgb(s.backgroundColor);
-      if (s.backgroundImage.includes('gradient')) return rgb(root.getPropertyValue(el.closest('.gave') ? '--gave-bg' : '--chose-bg'));
+      const color = rgb(getComputedStyle(e).backgroundColor);
+      if (color[3] === 255) return color;
     }
     return [255, 255, 255];
   };
   const bad = [];
   for (const el of document.querySelectorAll('body *')) {
-    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || !el.checkVisibility() || el.closest('script, style, option')) continue;
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || !el.checkVisibility() || el.closest('script, style, option, svg')) continue;
     const [a, b] = [lum(rgb(getComputedStyle(el).color)), lum(behind(el))];
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    if (ratio < 7) bad.push(`${el.tagName}.${el.className} ${ratio.toFixed(1)}`);
-  }
-  return bad;
-}
-
-// On wide screens the colours split at the middle, so text must stay in its own half.
-function strays() {
-  if (innerWidth <= 700) return [];
-  const middle = document.documentElement.clientWidth / 2;
-  const bad = [];
-  for (const el of document.querySelectorAll('.split .row > :is(.chose, .gave) *')) {
-    if (el.closest('.visually-hidden')) continue;
-    for (const node of el.childNodes) {
-      if (node.nodeType !== 3 || !node.data.trim()) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      const box = range.getBoundingClientRect();
-      if (el.closest('.chose') ? box.right > middle : box.left < middle) bad.push(node.data.trim().slice(0, 30));
-    }
+    // Red text cannot reach 7 and still look red.
+    if (ratio < (el.closest('.lost') ? 4.5 : 7)) bad.push(`${el.tagName}.${el.className} ${ratio.toFixed(1)}`);
   }
   return bad;
 }
@@ -135,18 +130,17 @@ function strays() {
 async function layout(width, colorScheme) {
   const context = await open({ viewport: { width, height: 800 }, colorScheme });
   const page = await context.newPage();
-  for (const [name, path] of [['list', ''], ['photo', 'people/torvalds/'], ['initials', 'people/bainbridge/'], ['lost', 'nowhere/']]) {
+  for (const [name, path] of [['list', ''], ['photo', 'people/torvalds/'], ['no photo', 'people/bainbridge/'], ['lost', 'nowhere/']]) {
     for (const lang of name === 'lost' ? [''] : ['', 'ja/']) {
       await page.goto(base + lang + path);
       await page.evaluate(() => document.fonts.ready);
       const label = `${lang ? 'ja' : 'en'} ${name} ${width}px ${colorScheme}`;
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       const bad = await page.evaluate(lowContrast);
-      const astray = await page.evaluate(strays);
       check(
         `${label}: fits and is readable`,
-        wide <= 0 && bad.length === 0 && astray.length === 0,
-        `overflow ${wide}, contrast ${bad.slice(0, 3)}, wrong half ${astray.slice(0, 3)}`,
+        wide <= 0 && bad.length === 0,
+        `overflow ${wide}, contrast ${bad.slice(0, 3)}`,
       );
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${label.replaceAll(' ', '-')}.png`, fullPage: name !== 'list' });
     }
@@ -157,12 +151,13 @@ async function layout(width, colorScheme) {
 async function phone() {
   if (process.env.BROWSER === 'firefox') return;
   const page = await (await open(playwright.devices['iPhone 15'])).newPage();
-  for (const tile of ['img.face', '.initials']) {
-    await page.goto(base);
-    await page.locator(`.person ${tile}`).first().tap({ force: true });
-    await page.waitForURL(/\/people\//, { timeout: 3000 }).catch(() => {});
-    check(`iPhone: tapping ${tile} opens the person`, /\/people\//.test(page.url()));
-  }
+  await page.goto(base);
+  check('iPhone: everyone is in one column', (await page.locator('.stage article:visible').count()) === total);
+  await page.fill('[name=q]', 'perlman');
+  check('iPhone: search narrows the column', (await page.locator('.stage article:visible').count()) === 1);
+  await page.locator('.stage article:visible .portrait').tap({ force: true });
+  await page.waitForURL(/\/people\/perlman\//, { timeout: 3000 }).catch(() => {});
+  check('iPhone: tapping a portrait opens the person', /\/people\/perlman\//.test(page.url()), page.url());
   await page.goto(base);
   await page.locator('#theme').tap();
   check('iPhone: the theme button works', (await page.locator('html').getAttribute('data-theme')) === 'dark');
@@ -174,7 +169,7 @@ async function withoutScripts() {
   const page = await (await open({ javaScriptEnabled: false })).newPage();
   await page.goto(base);
   check('nothing dead is shown without JavaScript', !(await page.locator('#filters').isVisible()) && !(await page.locator('#theme').isVisible()));
-  check('the list is readable without JavaScript', (await page.locator('.person:visible').count()) === total);
+  check('the list is readable without JavaScript', (await page.locator('.stage article:visible').count()) === total);
 }
 
 try {

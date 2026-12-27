@@ -1,6 +1,7 @@
 ---
 decision: きわめて深刻なバグの修正を除き、TeX の変更をやめる
 gaveUp: TeX 本体のこれ以上の改良
+figure: "TeX のバージョン番号。1桁ずつ π に近づく。赤は、出ることのない新しい版。"
 timeline:
   - 博士論文「Finite Semifields and Projective Planes」を完成
   - スタンフォード大学の教員になる
