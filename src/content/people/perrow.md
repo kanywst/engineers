@@ -8,6 +8,9 @@ decision: Treat some accidents as a normal result of how the system is built
 gaveUp: Some technologies altogether, if they cannot be redesigned
 tags: [failure, reliability, scale]
 sources:
+  - title: "Perrow, Fukushima, risk, and probability: Expect the unexpected, Bulletin of the Atomic Scientists (2011)"
+    url: https://thebulletin.org/2011/04/fukushima-risk-and-probability-expect-the-unexpected/
+    kind: own-words
   - title: Shrivastava, Sonpar and Pazzaglia, Normal Accident Theory versus High Reliability Theory, Human Relations (2009)
     url: https://maritimesafetyinnovationlab.org/wp-content/uploads/2026/05/Normal-Accident-Theory-Versus-High-Reliability-Theory-A-Resolution-and-Call-for-an-Open-Systems-View-of-Accidents.pdf
     kind: secondary
@@ -23,14 +26,14 @@ timeline:
   - { year: 1984, text: "Publishes Normal Accidents" }
   - { year: 2000, text: "Becomes professor emeritus" }
 todo:
-  - Check this page against the book Normal Accidents (1984). It rests on secondary sources only.
+  - Check this page against the book Normal Accidents (1984). The account of the book rests on secondary sources.
   - Awards. None confirmed yet.
   - A photo with a free license.
 ---
 
 ## What they decided
 
-After the Three Mile Island accident, Perrow named two properties to look for. Complex interactions mean that parts affect each other in ways nobody expects. Tight coupling means that there is little slack to stop one failure from causing the next. A system with both will, on rare occasions, have accidents that no one could foresee.
+After the Three Mile Island accident, Perrow named two properties to look for. Complex interactions mean that parts affect each other in ways nobody expects. Tight coupling means that there is little slack to stop one failure from causing the next. A system with both will, on rare occasions, have accidents that no one could foresee. In 2011 Perrow described these as "rare but inevitable": even if everyone plays safe and tries hard, "small failures can interact in totally unexpected ways to defeat all safety devices".
 
 ## What they gave up
 
