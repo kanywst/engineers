@@ -133,7 +133,9 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     lang.href = langPath + query;
   }
 
-  form.addEventListener('input', apply);
+  // Half-typed Japanese (「ぶn」) matches nothing, so wait until it is converted.
+  form.addEventListener('input', (e) => (e as InputEvent).isComposing || apply());
+  form.addEventListener('compositionend', apply);
   form.addEventListener('submit', (e) => e.preventDefault());
   document.querySelector('#clear')!.addEventListener('click', () => {
     for (const k of keys) input(k).value = '';

@@ -38,6 +38,7 @@ const en = {
   all: 'All people',
   noDates: 'Dates not confirmed',
   bornIn: 'born {y}',
+  diedIn: 'died {y}',
 };
 
 const ja: typeof en = {
@@ -71,6 +72,7 @@ const ja: typeof en = {
   all: '全員の一覧',
   noDates: '生没年は未確認',
   bornIn: '{y}年生まれ',
+  diedIn: '{y}年没',
 };
 
 export const ui = { en, ja };

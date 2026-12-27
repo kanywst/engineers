@@ -4,19 +4,24 @@ import { z } from 'astro/zod';
 
 const base = './src/content/people';
 
-const source = z.union([
-  z.url().transform((url) => ({ title: url, url, kind: undefined })),
-  z.strictObject({
-    title: z.string(),
-    url: z.url(),
-    // primary: the paper or document itself. own-words: the person looking back.
-    kind: z.enum(['primary', 'own-words', 'secondary']),
-  }),
-]);
+const webUrl = z.url({ protocol: /^https?$/ });
+
+const source = z.union(
+  [
+    webUrl.transform((url) => ({ title: url, url, kind: undefined })),
+    z.strictObject({
+      title: z.string(),
+      url: webUrl,
+      // primary: the paper or document itself. own-words: the person looking back.
+      kind: z.enum(['primary', 'own-words', 'secondary']),
+    }),
+  ],
+  { error: 'A source is a web address, or a title, a url and a kind (primary, own-words or secondary).' },
+);
 
 // English text plus everything that is the same in both languages.
 const people = defineCollection({
-  loader: glob({ base, pattern: ['*.md', '!*.ja.md'] }),
+  loader: glob({ base, pattern: ['*.md', '!*.ja.md'], generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: ({ image }) =>
     z.strictObject({
       name: z.string(),
@@ -32,8 +37,8 @@ const people = defineCollection({
           src: image(),
           author: z.string(),
           license: z.string(),
-          licenseUrl: z.url().optional(),
-          page: z.url(),
+          licenseUrl: webUrl.optional(),
+          page: webUrl,
         })
         .optional(),
       sources: z.array(source).min(1),

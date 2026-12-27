@@ -57,9 +57,10 @@ const image = existsSync(`public/og/${lang}/${card}.jpg`) ? card : 'site';
       {
         let saved;
         try {
-          saved = localStorage.getItem('theme');
+          saved = localStorage.getItem('engineers-theme');
         } catch {}
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add('js');
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       }
     </script>
@@ -98,7 +99,7 @@ const image = existsSync(`public/og/${lang}/${card}.jpg`) ? card : 'site';
       button.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try {
-          localStorage.setItem('theme', root.dataset.theme);
+          localStorage.setItem('engineers-theme', root.dataset.theme);
         } catch {
           // Storage is blocked: the choice lasts until the page is left.
         }

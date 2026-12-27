@@ -9,7 +9,14 @@ const { lang, person: p } = Astro.props as { lang: Lang; person: Person };
 const t = ui[lang];
 const { Content } = await render(p.entry);
 const { born, died, field, tags, sources, photo } = p.shared;
-const years = born ? (died ? `${born}–${died}` : t.bornIn.replace('{y}', String(born))) : t.noDates;
+const years =
+  born && died
+    ? `${born}–${died}`
+    : born
+      ? t.bornIn.replace('{y}', String(born))
+      : died
+        ? t.diedIn.replace('{y}', String(died))
+        : t.noDates;
 const filter = (key: string, value: string) => `${link(lang)}?${key}=${encodeURIComponent(value).replace(/%20/g, '+')}`;
 
 const related = (await getPeople(lang))
@@ -69,8 +76,21 @@ const related = (await getPeople(lang))
       </article>
 
       <aside>
-        <h2>{t.timeline}</h2>
-        <dl>{p.timeline.map((x) => (<div><dt>{x.year}</dt><dd>{x.text}</dd></div>))}</dl>
+        {
+          p.timeline.length > 0 && (
+            <>
+              <h2>{t.timeline}</h2>
+              <dl>
+                {p.timeline.map((x) => (
+                  <div>
+                    <dt>{x.year}</dt>
+                    <dd>{x.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )
+        }
         {
           p.awards.length > 0 && (
             <>

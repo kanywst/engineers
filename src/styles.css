@@ -97,6 +97,7 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
 .tools {
   display: flex;
   flex: 1;
+  min-width: 0;
   gap: 0.75rem;
   justify-content: flex-end;
 }
@@ -135,13 +136,18 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
   cursor: pointer;
 }
 
+/* Without JavaScript these would do nothing. */
+html:not(.js) :is(#filters, #theme) {
+  display: none;
+}
+
 /* The two halves */
 .split {
   background: linear-gradient(90deg, var(--chose-bg) 50%, var(--gave-bg) 50%);
 }
 .row {
   display: grid;
-  grid-template-columns: 1fr var(--face) 1fr;
+  grid-template-columns: minmax(0, 1fr) var(--face) minmax(0, 1fr);
   align-items: center;
 }
 .chose {
@@ -170,6 +176,11 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
   font-stretch: 100%;
   text-align: center;
 }
+.chose,
+.gave,
+.sources a {
+  overflow-wrap: anywhere;
+}
 .person {
   position: relative;
   min-height: var(--face);
@@ -193,6 +204,8 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
 .person a::after {
   content: '';
   position: absolute;
+  /* Above the photo, whose filter would otherwise lift it over the link. */
+  z-index: 1;
   inset: 0;
 }
 .person a:focus-visible {
@@ -201,6 +214,7 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
 .person a:focus-visible::after {
   outline: 4px solid var(--chose-ink);
   outline-offset: -4px;
+  box-shadow: inset 0 0 0 7px var(--page);
 }
 .person:is(:hover, :focus-within) a {
   text-decoration-thickness: 0.14em;
@@ -225,6 +239,7 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
   font-weight: 800;
   font-stretch: 62%;
   line-height: 1;
+  overflow: hidden;
 }
 .none {
   padding: 4rem 1.75rem;

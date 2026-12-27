@@ -16,11 +16,13 @@ export interface Person {
   searchText: string;
 }
 
-function checkBody(file: string, body: string | undefined, lang: Lang) {
-  const found = [...(body ?? '').matchAll(/^#{1,6} +(.+?) *$/gm)].map((m) => m[1]);
-  if (found.join('|') !== headings[lang].join('|')) {
-    throw new Error(`${file}: headings must be exactly "${headings[lang].join('", "')}", in that order.`);
+function checkBody(file: string, entry: Person['entry'], lang: Lang) {
+  const found = (entry.rendered?.metadata?.headings ?? []) as { depth: number; text: string }[];
+  const expected = headings[lang].map((h) => `## ${h}`);
+  if (found.map((h) => `${'#'.repeat(h.depth)} ${h.text}`).join('\n') !== expected.join('\n')) {
+    throw new Error(`${file}: headings must be exactly "${expected.join('", "')}", in that order.`);
   }
+  if (/<\/h2>\s*(<h2|$)/.test(entry.rendered!.html)) throw new Error(`${file}: a section has no text.`);
 }
 
 // Markdown bodies get curly quotes from Astro; frontmatter does not.
@@ -44,8 +46,8 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
     .map((e) => {
       const j = ja.get(e.id);
       if (!j) throw new Error(`${e.id}.md has no ${e.id}.ja.md next to it.`);
-      checkBody(`${e.id}.md`, e.body, 'en');
-      checkBody(`${e.id}.ja.md`, j.body, 'ja');
+      checkBody(`${e.id}.md`, e, 'en');
+      checkBody(`${e.id}.ja.md`, j, 'ja');
       for (const key of ['timeline', 'awards', 'todo'] as const) {
         if (e.data[key].length !== j.data[key].length) {
           throw new Error(`${e.id}: "${key}" has ${e.data[key].length} items in English and ${j.data[key].length} in Japanese.`);
@@ -70,8 +72,8 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
     });
 }
 
-export const initials = (name: string) =>
-  name
-    .split(' ')
-    .map((w) => w[0])
-    .join('');
+/** First and last initial, so that long names still fit the square. */
+export const initials = (name: string) => {
+  const letters = name.trim().split(/\s+/).map((word) => Array.from(word)[0]);
+  return letters.length > 1 ? `${letters[0]}${letters.at(-1)}` : letters[0];
+};
