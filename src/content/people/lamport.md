@@ -16,6 +16,9 @@ sources:
   - title: Time, Clocks, and the Ordering of Events in a Distributed System (1978)
     url: https://lamport.azurewebsites.net/pubs/time-clocks.pdf
     kind: primary
+  - title: Leslie Lamport, ACM Turing Award biography
+    url: https://amturing.acm.org/award_winners/lamport_1205376.cfm
+    kind: secondary
   - title: Leslie Lamport, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Leslie_Lamport
     kind: secondary

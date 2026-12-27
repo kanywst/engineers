@@ -22,6 +22,9 @@ sources:
   - title: Interview about the book Interconnections
     url: http://www.dista.de/netstpint.htm
     kind: own-words
+  - title: Radia Perlman, Lemelson-MIT
+    url: https://lemelson.mit.edu/resources/radia-perlman
+    kind: secondary
   - title: Radia Perlman, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Radia_Perlman
     kind: secondary

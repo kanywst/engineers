@@ -20,6 +20,9 @@ sources:
   - title: Oral history, Computer History Museum (1980)
     url: https://archive.computerhistory.org/resources/text/Oral_History/Hopper_Grace/102702026.05.01.pdf
     kind: own-words
+  - title: Biography of Grace Murray Hopper, Yale University
+    url: https://president.yale.edu/biography-grace-murray-hopper
+    kind: secondary
   - title: Grace Hopper, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Grace_Hopper
     kind: secondary

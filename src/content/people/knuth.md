@@ -17,6 +17,9 @@ sources:
   - title: The Future of TeX and METAFONT, TUGboat 11(4) (1990)
     url: https://tug.org/TUGboat/tb11-4/tb30knut.pdf
     kind: primary
+  - title: Curriculum vitae, Stanford University
+    url: https://www-cs-faculty.stanford.edu/~knuth/vita.pdf
+    kind: own-words
   - title: Donald Knuth, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Donald_Knuth
     kind: secondary

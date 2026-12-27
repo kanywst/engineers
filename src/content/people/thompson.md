@@ -20,6 +20,9 @@ sources:
   - title: Ritchie and Thompson, The UNIX Time-Sharing System
     url: https://dsf.berkeley.edu/cs262/unix.pdf
     kind: primary
+  - title: Kenneth Lane Thompson, ACM Turing Award biography
+    url: https://amturing.acm.org/award_winners/thompson_4588371.cfm
+    kind: secondary
   - title: Ken Thompson, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Ken_Thompson
     kind: secondary

@@ -20,6 +20,9 @@ sources:
   - title: LINUX is obsolete, comp.os.minix archive
     url: https://groups.google.com/g/comp.os.minix/c/wlhw16QWltI
     kind: primary
+  - title: Linus Torvalds, University of Helsinki
+    url: https://www.cs.helsinki.fi/u/kutvonen/index_files/Linus.Torvalds/
+    kind: secondary
   - title: Linus Torvalds, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Linus_Torvalds
     kind: secondary
@@ -31,7 +34,7 @@ timeline:
   - { year: 2005, text: "Starts Git" }
 awards:
   - { year: 2012, name: "Millennium Technology Prize (one of two winners, with Shinya Yamanaka)" }
-  - { year: 2014, name: "IEEE Computer Pioneer Award" }
+  - { year: 2014, name: "IEEE Computer Society Computer Pioneer Award" }
   - { year: 2018, name: "IEEE Masaru Ibuka Consumer Electronics Award" }
 ---
 

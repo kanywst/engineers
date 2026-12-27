@@ -20,6 +20,9 @@ sources:
   - title: Frequently asked questions, W3C
     url: https://www.w3.org/People/Berners-Lee/FAQ.html
     kind: own-words
+  - title: Longer biography, W3C (timeline)
+    url: https://www.w3.org/People/Berners-Lee/Longer.html
+    kind: own-words
   - title: Tim Berners-Lee, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Tim_Berners-Lee
     kind: secondary
@@ -30,9 +33,9 @@ timeline:
   - { year: 1994, text: "Founds the World Wide Web Consortium" }
   - { year: 2018, text: "Announces Inrupt" }
 awards:
-  - { year: 1995, name: "ACM Software System Award" }
+  - { year: 1995, name: "ACM Software System Award (with Robert Cailliau)" }
   - { year: 2007, name: "Order of Merit" }
-  - { year: 2013, name: "Queen Elizabeth Prize for Engineering" }
+  - { year: 2013, name: "Queen Elizabeth Prize for Engineering (with Louis Pouzin, Robert Kahn, Vint Cerf and Marc Andreessen)" }
   - { year: 2016, name: "Turing Award" }
 ---
 

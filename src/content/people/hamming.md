@@ -12,6 +12,9 @@ sources:
   - title: Error Detecting and Error Correcting Codes (1950)
     url: https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf
     kind: primary
+  - title: Richard W. Hamming, ACM Turing Award biography
+    url: https://amturing.acm.org/award_winners/hamming_1000652.cfm
+    kind: secondary
   - title: Richard Hamming, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Richard_Hamming
     kind: secondary

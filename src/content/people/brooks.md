@@ -18,6 +18,9 @@ sources:
   - title: No Silver Bullet (1986)
     url: https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf
     kind: primary
+  - title: Biography and CV, University of North Carolina (2006)
+    url: https://www.cs.unc.edu/~brooks/FPB_BIO.CV.06.2006.pdf
+    kind: own-words
   - title: Fred Brooks, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Fred_Brooks
     kind: secondary

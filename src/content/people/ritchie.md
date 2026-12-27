@@ -18,6 +18,9 @@ sources:
   - title: The Development of the C Language (1993)
     url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html
     kind: own-words
+  - title: Biography, Bell Labs
+    url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bigbio1st.html
+    kind: own-words
   - title: Dennis Ritchie, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Dennis_Ritchie
     kind: secondary
@@ -29,6 +32,7 @@ timeline:
   - { year: 2007, text: "Retires" }
 awards:
   - { year: 1983, name: "Turing Award (with Ken Thompson)" }
+  - { year: 1990, name: "IEEE Richard W. Hamming Medal (with Ken Thompson)" }
   - { year: 1998, name: "National Medal of Technology (with Ken Thompson)" }
   - { year: 2011, name: "Japan Prize (with Ken Thompson)" }
 ---

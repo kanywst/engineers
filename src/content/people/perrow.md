@@ -18,6 +18,12 @@ sources:
   - title: Normal Accidents, Wikipedia
     url: https://en.wikipedia.org/wiki/Normal_Accidents
     kind: secondary
+  - title: Charles Bryce Perrow, New Haven Independent (2019)
+    url: https://www.newhavenindependent.org/2019/11/25/charles_bryce_perrow_94/
+    kind: secondary
+  - title: Award recipients, ASA Section on Organizations, Occupations, and Work (archived)
+    url: https://web.archive.org/web/20220907063724/https://www.asanet.org/communities-sections/sections/current-sections/organizations-occupations-and-work/organizations-occupations-and-work-award-recipient-history
+    kind: secondary
   - title: Charles Perrow, Wikipedia (timeline)
     url: https://en.wikipedia.org/wiki/Charles_Perrow
     kind: secondary
@@ -26,9 +32,11 @@ timeline:
   - { year: 1981, text: "Publishes on the Three Mile Island accident and joins Yale" }
   - { year: 1984, text: "Publishes Normal Accidents" }
   - { year: 2000, text: "Becomes professor emeritus" }
+awards:
+  - { year: 2003, name: "Max Weber Book Award, American Sociological Association section on organizations and work (for Organizing America)" }
+  - { year: 2019, name: "Distinguished Career Award, same section" }
 todo:
   - Check this page against the book Normal Accidents (1984). The account of the book rests on secondary sources.
-  - Awards. None confirmed yet.
   - A photo with a free license.
 ---
 

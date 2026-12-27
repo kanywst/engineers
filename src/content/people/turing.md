@@ -17,6 +17,9 @@ sources:
   - title: Computing Machinery and Intelligence (1950)
     url: https://courses.cs.umbc.edu/471/papers/turing.pdf
     kind: primary
+  - title: Andrew Hodges, a short biography of Turing
+    url: https://www.turing.org.uk/publications/dnb.html
+    kind: secondary
   - title: Alan Turing, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Alan_Turing
     kind: secondary

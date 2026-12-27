@@ -20,6 +20,9 @@ sources:
   - title: David Clark, The Design Philosophy of the DARPA Internet Protocols (1988)
     url: https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf
     kind: secondary
+  - title: Vita contributed by Vinton Cerf, GangaLib (2018)
+    url: https://www.gangalib.org/cerfvita.php
+    kind: own-words
   - title: Vint Cerf, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Vint_Cerf
     kind: secondary
@@ -34,6 +37,7 @@ awards:
   - { year: 1997, name: "National Medal of Technology (with Robert Kahn)" }
   - { year: 2004, name: "Turing Award (with Robert Kahn)" }
   - { year: 2005, name: "Presidential Medal of Freedom (with Robert Kahn)" }
+  - { year: 2013, name: "Queen Elizabeth Prize for Engineering (with Louis Pouzin, Robert Kahn, Tim Berners-Lee and Marc Andreessen)" }
   - { year: 2023, name: "IEEE Medal of Honor" }
 ---
 

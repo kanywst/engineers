@@ -17,6 +17,9 @@ sources:
   - title: A History of CLU (1992)
     url: https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-561.pdf
     kind: own-words
+  - title: Barbara Liskov, ACM Turing Award biography
+    url: https://amturing.acm.org/award_winners/liskov_1108679.cfm
+    kind: secondary
   - title: Barbara Liskov, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Barbara_Liskov
     kind: secondary
@@ -28,7 +31,7 @@ timeline:
 awards:
   - { year: 2004, name: "IEEE John von Neumann Medal" }
   - { year: 2008, name: "Turing Award" }
-  - { year: 2018, name: "Computer Pioneer Award" }
+  - { year: 2018, name: "IEEE Computer Society Computer Pioneer Award" }
 ---
 
 ## What they decided

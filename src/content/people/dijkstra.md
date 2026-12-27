@@ -21,6 +21,9 @@ sources:
   - title: Donald Knuth, Structured Programming with go to Statements (1974)
     url: https://pic.plover.com/knuth-GOTO.pdf
     kind: secondary
+  - title: Edsger W. Dijkstra, ACM Turing Award biography
+    url: https://amturing.acm.org/award_winners/dijkstra_1053701.cfm
+    kind: secondary
   - title: Edsger W. Dijkstra, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Edsger_W._Dijkstra
     kind: secondary

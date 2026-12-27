@@ -23,6 +23,7 @@ awards:
   - { year: 1976, name: "Bartlett Medal, Ergonomics Research Society" }
 todo:
   - Year of birth. No reliable source found.
+  - The Bartlett Medal. Only the author's own CV mentions it.
   - A photo with a free license.
 ---
 

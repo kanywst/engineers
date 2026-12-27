@@ -17,6 +17,9 @@ sources:
   - title: Hints for Computer System Design (1983)
     url: https://bwlampson.site/33-Hints/Acrobat.pdf
     kind: primary
+  - title: Curriculum vitae
+    url: https://bwlampson.site/WebCV.html
+    kind: own-words
   - title: Butler Lampson, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Butler_Lampson
     kind: secondary

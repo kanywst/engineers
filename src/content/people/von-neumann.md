@@ -20,6 +20,9 @@ sources:
   - title: John Backus, Can Programming Be Liberated from the von Neumann Style? (1978)
     url: https://www.cs.cmu.edu/~crary/819-f09/Backus78.pdf
     kind: primary
+  - title: John von Neumann, MacTutor, University of St Andrews
+    url: https://mathshistory.st-andrews.ac.uk/Biographies/Von_Neumann/
+    kind: secondary
   - title: John von Neumann, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/John_von_Neumann
     kind: secondary

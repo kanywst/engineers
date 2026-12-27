@@ -15,6 +15,9 @@ sources:
   - title: Reason, Hollnagel and Paries, Revisiting the Swiss Cheese Model of Accidents, EUROCONTROL (2006)
     url: https://www.eurocontrol.int/sites/default/files/library/017_Swiss_Cheese_Model.pdf
     kind: primary
+  - title: Professor James T Reason CBE 1938-2025, The Psychologist
+    url: https://www.bps.org.uk/psychologist/professor-james-t-reason-cbe-1938-2025
+    kind: secondary
   - title: James Reason, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/James_Reason
     kind: secondary
