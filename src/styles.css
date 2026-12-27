@@ -357,7 +357,8 @@ html:lang(ja) .line {
   padding: 0 0 4.5rem;
 }
 
-@media (min-width: 1000px) {
+/* Breakpoints are in em, so that a larger text size gets the narrower layout. */
+@media (min-width: 62.5em) {
   .browse {
     display: grid;
     grid-template-columns: 15.5rem minmax(0, 1fr);
@@ -379,39 +380,53 @@ html:lang(ja) .line {
   .names a {
     display: inline-block;
   }
-  .names a[data-on] {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.22em;
-  }
   #names {
     display: none;
   }
   .names #count {
     margin-top: 0.75rem;
   }
-  .js .names {
-    position: sticky;
-    top: 0;
-    height: clamp(39rem, calc(100dvh - 5.4rem), 56rem);
+  /* Room for three lines, so that the two rules stay put from one person to the next. */
+  .stage .trade {
+    min-height: 9.25rem;
   }
-  .js .names ol {
-    min-height: 0;
-    overflow-y: auto;
-  }
+}
+
+/* One person at a time needs a pointer to choose with. Touch screens get every plate, one below the other. */
+@media (min-width: 62.5em) and (hover: hover) {
   .js .stage article {
-    height: clamp(39rem, calc(100dvh - 5.4rem), 56rem);
+    display: grid;
+    min-height: clamp(39rem, calc(100dvh - 5.4rem), 56rem);
     padding-bottom: 1.75rem;
   }
   .js .stage article:not([data-on]) {
     display: none;
   }
-  .js .stage .plate {
-    height: 100%;
+  /* The drawing and the portrait take the height that is left; they do not set it. */
+  .js .stage .drawing {
+    position: relative;
+    min-height: 13rem;
   }
-  /* Room for three lines, so that the two rules stay put from one person to the next. */
-  .stage .trade {
-    min-height: 9.25rem;
+  .js .stage .drawing svg {
+    position: absolute;
+    inset: 0;
+  }
+  .js .stage .portrait {
+    flex: 1 0 auto;
+    height: 0;
+    min-height: 15rem;
+    max-height: 23.4375rem;
+    aspect-ratio: auto;
+  }
+  .js .names a[data-on] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.22em;
+  }
+}
+@media (min-width: 62.5em) and (hover: none) {
+  .stage .drawing {
+    height: 24rem;
   }
 }
 
@@ -555,7 +570,7 @@ dt {
   inset: 0;
 }
 
-@media (max-width: 999px) {
+@media (max-width: 62.49em) {
   .bar form.tools {
     order: 1;
     flex-basis: 100%;
@@ -594,14 +609,17 @@ dt {
   }
 }
 
-@media (min-width: 1000px) and (max-width: 1219px) {
+@media (min-width: 62.5em) and (max-width: 76.2em) {
+  .logo:has(+ .tagline) {
+    margin-right: auto;
+  }
   .tagline {
     position: absolute;
     clip-path: inset(50%);
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .tagline {
     order: 1;
     flex-basis: 100%;

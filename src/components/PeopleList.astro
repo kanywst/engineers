@@ -109,18 +109,24 @@ const tags = options(people.flatMap((p) => p.shared.tags));
   }
 
   // A short wait, so that crossing the names on the way to the stage does not change it.
+  // Scrolling moves the names under a resting pointer; that is not a choice either.
   let wait = 0;
+  let at = '';
   for (const a of links) {
-    a.addEventListener('pointerenter', () => {
+    a.addEventListener('pointerenter', (e) => {
+      const here = `${e.screenX},${e.screenY}`;
+      if (here === at) return;
+      at = here;
       clearTimeout(wait);
       wait = window.setTimeout(() => show(a), 70);
     });
     a.addEventListener('pointerleave', () => clearTimeout(wait));
     a.addEventListener('focus', () => show(a));
   }
-  document.querySelector('.names')!.addEventListener('keydown', (e) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[(e as KeyboardEvent).key];
-    if (!step) return;
+  document.querySelector('.names')!.addEventListener('keydown', (event) => {
+    const e = event as KeyboardEvent;
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step || e.metaKey || e.ctrlKey || e.altKey) return;
     const visible = links.filter((a) => !a.closest('li')!.hidden);
     const next = visible[visible.indexOf(document.activeElement as HTMLAnchorElement) + step];
     if (next) next.focus();

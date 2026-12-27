@@ -148,6 +148,43 @@ async function layout(width, colorScheme) {
   await context.close();
 }
 
+// Every person on the stage: nothing squashed, nothing on top of anything else.
+async function stage(width, height, rootSize, lang) {
+  const context = await open({ viewport: { width, height } });
+  const page = await context.newPage();
+  await page.goto(base + lang);
+  await page.evaluate(() => document.fonts.ready);
+  if (rootSize !== 16) await page.addStyleTag({ content: `html { font-size: ${rootSize}px }` });
+  const bad = await page.evaluate(() => {
+    const found = [];
+    const box = (el) => el?.getBoundingClientRect();
+    for (const a of document.querySelectorAll('.names a')) {
+      a.focus({ preventScroll: true });
+      const plate = document.getElementById(a.dataset.id);
+      const [name, drawing, photo, side, trade, foot] = ['h2', '.drawing', '.portrait', '.side', '.trade'].map((s) => box(plate.querySelector(s))).concat(box(document.querySelector('.foot')));
+      const wrong = {
+        'small drawing': drawing.height < 120,
+        'small photo': photo && photo.height < 120,
+        'name under photo': photo && name.right > photo.left + 1,
+        'side over text': side.bottom > trade.top + 1,
+        'drawing over text': drawing.bottom > trade.top + 1,
+        'text over footer': trade.bottom > foot.top + 1,
+      };
+      for (const [what, is] of Object.entries(wrong)) if (is) found.push(`${a.dataset.id}: ${what}`);
+    }
+    return found;
+  });
+  check(`every plate fits: ${lang || 'en/'} ${width}x${height}, ${rootSize}px text`, bad.length === 0, bad.slice(0, 5).join(', '));
+  await context.close();
+}
+
+async function tablet() {
+  if (process.env.BROWSER === 'firefox') return;
+  const page = await (await open({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true })).newPage();
+  await page.goto(base);
+  check('a wide touch screen shows everyone', (await page.locator('.stage article:visible').count()) === total);
+}
+
 async function phone() {
   if (process.env.BROWSER === 'firefox') return;
   const page = await (await open(playwright.devices['iPhone 15'])).newPage();
@@ -176,7 +213,7 @@ async function withoutScripts() {
 }
 
 try {
-  await Promise.all([behaviour(), phone(), withoutScripts(), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
+  await Promise.all([behaviour(), phone(), tablet(), withoutScripts(), ...['', 'ja/'].flatMap((lang) => [stage(1280, 800, 16, lang), stage(1000, 620, 16, lang), stage(1680, 1050, 20, lang)]), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
 } finally {
   await browser.close();
   stop();
