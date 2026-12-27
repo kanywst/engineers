@@ -1,0 +1,49 @@
+---
+name: Vint Cerf
+nameJa: ヴィント・サーフ
+born: 1943
+field: Networks and the web
+decision: Make the computers at each end responsible for reliable delivery
+gaveUp: A network that promises delivery
+tags: [failure, simplicity, scale]
+photo:
+  src: ../../assets/people/cerf.jpg
+  author: "Duncan.Hull"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+  page: "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg"
+sources:
+  - title: Cerf and Kahn, A Protocol for Packet Network Intercommunication (1974)
+    url: https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf
+    kind: primary
+  - title: David Clark, The Design Philosophy of the DARPA Internet Protocols (1988)
+    url: https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf
+    kind: primary
+  - title: Vint Cerf, Wikipedia (timeline and awards)
+    url: https://en.wikipedia.org/wiki/Vint_Cerf
+    kind: secondary
+timeline:
+  - { year: 1972, text: "Receives a PhD from UCLA and joins Stanford" }
+  - { year: 1974, text: "Publishes the internetworking paper with Robert Kahn" }
+  - { year: 1982, text: "Moves to MCI and leads the engineering of MCI Mail" }
+  - { year: 1992, text: "Co-founds the Internet Society" }
+  - { year: 2005, text: "Joins Google" }
+  - { year: 2026, text: "Leaves Google" }
+awards:
+  - { year: 1997, name: "National Medal of Technology" }
+  - { year: 2004, name: "Turing Award (with Robert Kahn)" }
+  - { year: 2005, name: "Presidential Medal of Freedom (with Robert Kahn)" }
+  - { year: 2023, name: "IEEE Medal of Honor" }
+---
+
+## What they decided
+
+Cerf and Robert Kahn wanted to join networks that worked differently. Their 1974 paper keeps the gateways between networks "as simple and reliable as possible". The sending computer waits for an acknowledgement and sends again if none arrives, because "no transmission can be 100 percent reliable".
+
+## What they gave up
+
+A network that takes responsibility for delivery. Each computer has to do more work: numbering data, spotting duplicates, resending. David Clark's 1988 account adds that gateways hold no essential state about connections, so they can fail without ending a conversation, and that keeping track of who used which resources came last among the goals and got little attention early on.
+
+## Where it helps today
+
+A queue or proxy that says "delivered" cannot know that the work was done. Put the retry and the duplicate check in the service that cares about the result, and keep the middle simple enough to restart at any time.

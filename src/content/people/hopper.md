@@ -1,0 +1,48 @@
+---
+name: Grace Hopper
+nameJa: グレース・ホッパー
+born: 1906
+died: 1992
+field: Programming languages
+decision: Make the computer put its own programs together
+gaveUp: The tightest possible machine code
+tags: [automation, language design]
+photo:
+  src: ../../assets/people/hopper.jpg
+  author: "James S. Davis"
+  license: "Public domain"
+  page: "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg"
+sources:
+  - title: The Education of a Computer (1952)
+    url: https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/PL/p243-hopper.pdf
+    kind: primary
+  - title: Oral history, Computer History Museum (1980)
+    url: https://archive.computerhistory.org/resources/text/Oral_History/Hopper_Grace/102702026.05.01.pdf
+    kind: own-words
+  - title: Grace Hopper, Wikipedia (timeline and awards)
+    url: https://en.wikipedia.org/wiki/Grace_Hopper
+    kind: secondary
+timeline:
+  - { year: 1934, text: "Receives a PhD in mathematics from Yale" }
+  - { year: 1944, text: "Joins the Harvard Mark I team" }
+  - { year: 1949, text: "Joins the Eckert–Mauchly Computer Corporation" }
+  - { year: 1952, text: "Finishes the A-0 compiler" }
+  - { year: 1959, text: "Takes part in CODASYL, which creates COBOL" }
+  - { year: 1986, text: "Retires from the Navy" }
+awards:
+  - { year: 1973, name: "Distinguished Fellow of the British Computer Society" }
+  - { year: 1991, name: "National Medal of Technology" }
+  - { year: 2016, name: "Presidential Medal of Freedom (posthumous)" }
+---
+
+## What they decided
+
+Programmers of the time copied subroutines by hand, and got the copying and the address arithmetic wrong. In a 1980 interview Hopper describes "that beautiful big machine whose sole job was to copy things and do addition" and asks, "Why not make the computer do it?" The 1952 paper describes a "compiling routine" that builds a program from a catalogue of subroutines.
+
+## What they gave up
+
+Some machine efficiency. To compile in a single pass, A-0 handled forward jumps by routing them through a spare area, "at the cost of one extra jump". Not every idea was accepted either: a demo that took its commands in French and German as well as English "got clobbered".
+
+## Where it helps today
+
+If your runbook says "copy this block and adjust the numbers", that is a job for a script or a generator. Accept output that is a little worse than hand-made, and spend the saved attention on what the program should do.

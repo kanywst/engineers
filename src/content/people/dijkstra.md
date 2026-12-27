@@ -1,0 +1,49 @@
+---
+name: Edsger W. Dijkstra
+nameJa: エドガー・ダイクストラ
+born: 1930
+died: 2002
+field: Programming languages
+decision: Remove go to from high-level languages
+gaveUp: The freedom to jump anywhere
+tags: [language design, simplicity]
+photo:
+  src: ../../assets/people/dijkstra.jpg
+  author: "Hamilton Richards"
+  license: "CC BY-SA 3.0"
+  licenseUrl: http://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg"
+sources:
+  - title: "A Case against the GO TO Statement (EWD215), published as Go To Statement Considered Harmful (1968)"
+    url: https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html
+    kind: primary
+  - title: Donald Knuth, Structured Programming with go to Statements (1974)
+    url: https://pic.plover.com/knuth-GOTO.pdf
+    kind: primary
+  - title: Edsger W. Dijkstra, Wikipedia (timeline and awards)
+    url: https://en.wikipedia.org/wiki/Edsger_W._Dijkstra
+    kind: secondary
+timeline:
+  - { year: 1952, text: "Starts as a programmer at the Mathematical Centre in Amsterdam" }
+  - { year: 1956, text: "Solves the shortest path problem" }
+  - { year: 1959, text: "Receives a PhD from the University of Amsterdam" }
+  - { year: 1962, text: "Becomes a professor in Eindhoven" }
+  - { year: 1968, text: "Publishes the letter against go to" }
+  - { year: 1984, text: "Moves to the University of Texas at Austin" }
+awards:
+  - { year: 1972, name: "Turing Award" }
+  - { year: 1974, name: "Harry H. Goode Memorial Award" }
+  - { year: 2002, name: "PODC Influential Paper Award" }
+---
+
+## What they decided
+
+A programmer reads text, but what matters is the running process. With only sequence, conditions, loops and calls, you can say where a run has got to by pointing at the text and a few counters. Unrestricted go to takes that away, so Dijkstra argued it should be abolished from every language above machine code.
+
+## What they gave up
+
+Some programs that are clearer or faster with a jump. Dijkstra already warned against mechanically rewriting jumps, since the result would be no easier to follow. In 1974 Donald Knuth went through concrete cases, such as leaving a loop early, and found merit on both sides.
+
+## Where it helps today
+
+Apply the test, not the ban: stopped at this line, can you tell what must have happened before it? Callbacks, flags and shared state can fail that test without a single go to.

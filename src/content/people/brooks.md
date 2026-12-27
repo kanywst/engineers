@@ -1,0 +1,44 @@
+---
+name: Fred Brooks
+nameJa: フレッド・ブルックス
+born: 1931
+died: 2022
+field: Software engineering
+decision: Tell the industry that no single tool will make it ten times better
+gaveUp: The hope of a sudden breakthrough
+tags: [estimation, definitions]
+photo:
+  src: ../../assets/people/brooks.jpg
+  author: "SD&M"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
+  page: "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg"
+sources:
+  - title: No Silver Bullet (1986)
+    url: https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf
+    kind: primary
+  - title: Fred Brooks, Wikipedia (timeline and awards)
+    url: https://en.wikipedia.org/wiki/Fred_Brooks
+    kind: secondary
+timeline:
+  - { year: 1956, text: "Receives a PhD from Harvard and joins IBM" }
+  - { year: 1964, text: "Founds the computer science department at the University of North Carolina, Chapel Hill" }
+  - { year: 1975, text: "Publishes The Mythical Man-Month" }
+  - { year: 1986, text: "Publishes No Silver Bullet" }
+awards:
+  - { year: 1985, name: "National Medal of Technology" }
+  - { year: 1993, name: "IEEE John von Neumann Medal" }
+  - { year: 1999, name: "Turing Award" }
+---
+
+## What they decided
+
+Brooks split the difficulty of software in two. Accidental difficulty comes from our tools; essential difficulty comes from working out what the software should do and how its parts fit together. If most of the effort is essential, no tool that removes accidents can give a tenfold gain. He predicted that nothing would, on its own, within a decade.
+
+## What they gave up
+
+The comforting story. The paper goes through the hopes of the time, including Ada, object-oriented programming and artificial intelligence, and says none is the silver bullet. In exchange it offers slower work: buy instead of build, prototype, grow software step by step, and develop great designers. "Skepticism is not pessimism, however."
+
+## Where it helps today
+
+When a tool promises to multiply output, first measure how your team's week splits between typing code and deciding what it should do. The tool can only shrink its own share.
