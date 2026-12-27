@@ -11,7 +11,7 @@ photo:
   author: "A.C.Diller"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
-  page: "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg"
+  page: "https://commons.wikimedia.org/wiki/File:Ken_Thompson%2C_2019.jpg"
 sources:
   - title: UNIX Implementation, Bell System Technical Journal (1978)
     url: https://users.soe.ucsc.edu/~sbrandt/221/Papers/History/thompson-bstj78.pdf

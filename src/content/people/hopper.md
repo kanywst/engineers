@@ -11,7 +11,7 @@ photo:
   src: ../../assets/people/hopper.jpg
   author: "James S. Davis"
   license: "Public domain"
-  page: "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg"
+  page: "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper%2C_USN_%28covered%29_head_and_shoulders_crop.jpg"
 sources:
   - title: The Education of a Computer (1952)
     url: https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/PL/p243-hopper.pdf
