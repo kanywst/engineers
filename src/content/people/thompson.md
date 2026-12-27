@@ -24,7 +24,7 @@ sources:
     kind: secondary
 timeline:
   - { year: 1966, text: "Receives a master's degree from Berkeley and joins Bell Labs" }
-  - { year: 1969, text: "Works on the first version of Unix (1969–70) with Dennis Ritchie" }
+  - { year: 1969, text: "Starts Unix on a little-used PDP-7; Dennis Ritchie and others soon join" }
   - { year: 1978, text: "Publishes UNIX Implementation" }
   - { year: 1992, text: "Develops the UTF-8 encoding with Rob Pike" }
   - { year: 2006, text: "Joins Google, and later co-develops Go" }
@@ -37,11 +37,11 @@ awards:
 
 ## What they decided
 
-The kernel is the one part of Unix that users cannot replace, so Thompson wrote that it "should make as few real decisions as possible". That did not mean many options. It meant one way to do each thing, simple enough for others to build on. To the system, a file is just an array of bytes.
+The kernel is the one part of Unix that users cannot replace, so Thompson wrote that it "should make as few real decisions as possible". He wanted one way to do each thing, general enough to cover the other options. To the system, a file is just an array of bytes.
 
 ## What they gave up
 
-Efficiency: "Throughout, simplicity has been substituted for efficiency." The paper is open about other costs. Writes to disk are delayed, which makes handling I/O errors properly "almost impossible", and a sudden stop almost certainly leaves some writes unfinished.
+The paper says it directly: "Throughout, simplicity has been substituted for efficiency." Disk I/O runs asynchronously, which makes reporting errors to the user "almost impossible". Writes are also delayed, so a sudden stop almost certainly leaves some of them unfinished.
 
 ## Where it helps today
 

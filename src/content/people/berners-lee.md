@@ -37,11 +37,11 @@ awards:
 
 ## What they decided
 
-The 1989 proposal asks for a system where existing systems can be linked together "without requiring any central control or coordination". You can link to a page without asking its owner or registering the link anywhere.
+The 1989 proposal asks for a system where existing systems can be linked together "without requiring any central control or coordination". The web that followed has no central list where links must be registered.
 
 ## What they gave up
 
-Links that never break. Looking back, Berners-Lee says the main difference from earlier hypertext was dropping the link database, "allowing the system to scale, but allowing for dangling links". People he pitched to reasonably asked what was new, and it took a long time for this to surface as the answer. The proposal also set aside copyright enforcement and data security as secondary at CERN.
+Any link may break. Looking back, Berners-Lee says the main difference from earlier hypertext was dropping the link database, "allowing the system to scale, but allowing for dangling links". People he pitched to reasonably asked what was new, and it took a long time for this to surface as the answer. The proposal also set aside copyright enforcement and data security as secondary at CERN.
 
 ## Where it helps today
 

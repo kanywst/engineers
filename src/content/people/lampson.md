@@ -26,10 +26,10 @@ timeline:
   - { year: 1984, text: "Moves to Digital Equipment Corporation" }
   - { year: 1995, text: "Moves to Microsoft Research" }
 awards:
-  - { year: 1984, name: "ACM Software System Award" }
+  - { year: 1984, name: "ACM Software System Award (with Robert Taylor and Charles Thacker)" }
   - { year: 1992, name: "Turing Award" }
   - { year: 2001, name: "IEEE John von Neumann Medal" }
-  - { year: 2004, name: "Draper Prize" }
+  - { year: 2004, name: "Draper Prize (with Alan Kay, Robert Taylor and Charles Thacker)" }
 ---
 
 ## What they decided
@@ -38,7 +38,7 @@ awards:
 
 ## What they gave up
 
-Convenience for the caller, who must build the missing parts, and completeness. The trouble with a slow, powerful operation, he writes, is that people who do not need the power still pay for it. He gave up certainty as well: the paper opens by saying its hints are not laws, not always consistent and not guaranteed to work.
+The caller has to build whatever the interface leaves out. The trouble with a slow, powerful operation, he writes, is that people who do not need the power still pay for it. The paper opens with a disclaimer: these hints are not laws, not always consistent, and not guaranteed to work.
 
 ## Where it helps today
 

@@ -18,7 +18,7 @@ sources:
     kind: primary
   - title: David Clark, The Design Philosophy of the DARPA Internet Protocols (1988)
     url: https://groups.csail.mit.edu/ana/Publications/PubPDFs/The%20design%20philosophy%20of%20the%20DARPA%20internet%20protocols.pdf
-    kind: primary
+    kind: secondary
   - title: Vint Cerf, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Vint_Cerf
     kind: secondary
@@ -30,7 +30,7 @@ timeline:
   - { year: 2005, text: "Joins Google" }
   - { year: 2026, text: "Leaves Google" }
 awards:
-  - { year: 1997, name: "National Medal of Technology" }
+  - { year: 1997, name: "National Medal of Technology (with Robert Kahn)" }
   - { year: 2004, name: "Turing Award (with Robert Kahn)" }
   - { year: 2005, name: "Presidential Medal of Freedom (with Robert Kahn)" }
   - { year: 2023, name: "IEEE Medal of Honor" }
@@ -42,7 +42,7 @@ Cerf and Robert Kahn wanted to join networks that worked differently. Their 1974
 
 ## What they gave up
 
-A network that takes responsibility for delivery. Each computer has to do more work: numbering data, spotting duplicates, resending. David Clark's 1988 account adds that gateways hold no essential state about connections, so they can fail without ending a conversation, and that keeping track of who used which resources came last among the goals and got little attention early on.
+Each computer has to do more work: numbering data, spotting duplicates, resending. The 1974 paper also expected gateways to account for traffic, but David Clark's 1988 history ranks accounting last among the goals and says the Internet still had few tools for it. Gateways did gain something: they hold no essential state about connections, so one can fail without ending a conversation.
 
 ## Where it helps today
 

@@ -42,8 +42,8 @@ Joining Ethernets with bridges fails if the wiring contains a loop, because pack
 
 ## What they gave up
 
-Good routes. Traffic follows the tree even when a more direct link exists, and spare links sit unused until something fails. Perlman never thought it was the right answer: "I still thought it was a kludge", because the real fix was to add a network layer to the computers. She expected it to last a few months. In 2009 she co-wrote RFC 5556, which lists these limits and argues for replacing it.
+Traffic does not always take the best route: it follows the tree even when a more direct link exists, and spare links sit unused until something fails. Perlman never thought it was the right answer: "I still thought it was a kludge", because the real fix was to add a network layer to the computers. She expected it to last a few months. In 2009 she and Joe Touch wrote RFC 5556, which lists these limits and suggests using routing protocols between bridges, while staying compatible with existing ones.
 
 ## Where it helps today
 
-A workaround that needs no change from anyone else will spread faster and live longer than the proper fix. Build it as if it will stay, and write down which limits people will hit first.
+A workaround that needs no change from anyone else can outlive the proper fix: Perlman expected months, and in 2019 she wrote that spanning tree was still widely deployed. Before you ship one, find out which limit people will hit first.

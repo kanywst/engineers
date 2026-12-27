@@ -5,7 +5,7 @@ born: 1925
 died: 2019
 field: Safety and human error
 decision: Treat some accidents as a normal result of how the system is built
-gaveUp: The promise that enough safeguards will prevent every accident
+gaveUp: Some technologies altogether, if they cannot be redesigned
 tags: [failure, reliability, scale]
 sources:
   - title: Shrivastava, Sonpar and Pazzaglia, Normal Accident Theory versus High Reliability Theory, Human Relations (2009)
@@ -30,11 +30,11 @@ todo:
 
 ## What they decided
 
-After the Three Mile Island accident, Perrow named two properties to look for. Complex interactions mean that parts affect each other in ways nobody expects. Tight coupling means that there is little slack to stop one failure from causing the next. A system with both will sometimes have accidents that no one could foresee.
+After the Three Mile Island accident, Perrow named two properties to look for. Complex interactions mean that parts affect each other in ways nobody expects. Tight coupling means that there is little slack to stop one failure from causing the next. A system with both will, on rare occasions, have accidents that no one could foresee.
 
 ## What they gave up
 
-The belief that more safeguards always help. Perrow argued that redundancy can add complexity and new ways to fail. Researchers of high-reliability organizations disagree: they study aircraft carriers and air traffic control, and argue that good organization can prevent such accidents. Critics also say neither theory can be tested, since each can explain away any outcome.
+Perrow argued that redundancy can add complexity and new ways to fail, so more safeguards are not always the answer. Some systems, he suggested, should be radically redesigned or, failing that, abandoned. Researchers of high-reliability organizations disagree: they study aircraft carriers and air traffic control, and argue that good organization can prevent such accidents. Critics also say neither theory can be tested, since each can explain away any outcome.
 
 ## Where it helps today
 

@@ -14,6 +14,9 @@ photo:
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   page: "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_1995.jpg"
 sources:
+  - title: "Recalling the 'Giant Leap', MIT News (2009)"
+    url: https://news.mit.edu/2009/apollo-vign-0717
+    kind: own-words
   - title: Margaret Hamilton, computing pioneer, dies at 90, MIT News (2026)
     url: https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007
     kind: secondary
@@ -37,17 +40,17 @@ awards:
   - { year: 2003, name: "NASA Exceptional Space Act Award" }
   - { year: 2016, name: "Presidential Medal of Freedom" }
 todo:
-  - A first-hand text by Hamilton. This page rests on secondary sources only.
+  - A first-hand account of the P01 story.
 ---
 
 ## What they decided
 
-Hamilton's young daughter crashed a simulator by starting a pre-launch program, P01, in mid-flight. Hamilton proposed code to block that mistake on a real mission. The wider design followed the same line: after an overload the Apollo computer restarted and resumed the jobs that mattered. That was team work; Don Eyles credits the underlying job scheduler to Hal Laning.
+As MIT News tells it, Hamilton's young daughter crashed a simulator by starting a pre-launch program, P01, in mid-flight, and Hamilton proposed code to block that mistake on a real mission. The team also prepared for hardware faults: the computer could restart and pick up the vital jobs. On Apollo 11 the same mechanism dealt with an overload. Don Eyles, who worked on the landing software, credits the underlying job scheduler to Hal Laning.
 
 ## What they gave up
 
-Simplicity, and at first the argument. The fix was refused because trained astronauts would not make that mistake; on Apollo 8, Jim Lovell did, and the change went in afterwards. Restart protection also had a running cost: programmers had to keep the restart tables correct by hand.
+The fix was refused at first, because trained astronauts would not make that mistake. On Apollo 8 Jim Lovell did, and the change went in afterwards. Restart protection also meant more work: programmers had to make sure the software kept its restart tables up to date as it ran.
 
 ## Where it helps today
 
-"No one would ever do that" in a review is a reason to add the guard, not to skip it. Decide in advance which work gets dropped under overload, because the system will drop something either way.
+If a reviewer says "No one would ever do that", add the guard anyway. Decide in advance which work to drop under overload.

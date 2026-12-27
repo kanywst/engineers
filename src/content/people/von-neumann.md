@@ -31,17 +31,17 @@ awards:
   - { year: 1956, name: "Medal of Freedom" }
   - { year: 1956, name: "Enrico Fermi Award" }
 todo:
-  - How much of the stored-program idea came from Eckert and Mauchly, whose EDVAC project the draft describes. This page does not settle the credit.
+  - Exactly which parts of the stored-program idea came from Eckert and Mauchly.
 ---
 
 ## What they decided
 
-The EDVAC draft lists several jobs for memory, instructions and numbers among them, then says it is "tempting to treat the entire memory as one organ". It also asks for a device with "as few elements as possible", reached by "never performing two operations simultaneously" when doing so would cost many more parts.
+Von Neumann wrote the EDVAC draft as a consultant to a project led by J. Presper Eckert and John Mauchly, and the design builds on their work. The draft lists several jobs for memory, instructions and numbers among them, then says it is "tempting to treat the entire memory as one organ". It also asks for a device with "as few elements as possible", reached by "never performing two operations simultaneously" when doing so would cost many more parts.
 
 ## What they gave up
 
-Parallel speed. The draft itself says the best balance depends on the vacuum tubes of the day and might not be the extreme version. In a paper published in 1978, John Backus named the narrow path between processor and memory the "von Neumann bottleneck", and argued that it had also narrowed how programmers think.
+Doing one thing at a time is slower than working in parallel. The draft itself says the best balance depends on the vacuum tubes of the day and might not be the extreme version. In a paper published in 1978, John Backus named the narrow path between processor and memory the "von Neumann bottleneck", and argued that it had also narrowed how programmers think.
 
 ## Where it helps today
 
-If a profile shows the CPU waiting on memory, more arithmetic will not help; fewer trips to memory will. And when you choose the simple serial version first, write down the hardware assumption that makes it the right choice, as the draft did.
+If a profile shows the CPU waiting on memory, reduce trips to memory before you speed up the arithmetic. And when you choose the simple serial version first, write down the hardware assumption that makes it the right choice, as the draft did.

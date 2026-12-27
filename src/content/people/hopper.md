@@ -41,8 +41,8 @@ Programmers of the time copied subroutines by hand, and got the copying and the 
 
 ## What they gave up
 
-Some machine efficiency. To compile in a single pass, A-0 handled forward jumps by routing them through a spare area, "at the cost of one extra jump". Not every idea was accepted either: a demo that took its commands in French and German as well as English "got clobbered".
+Some machine efficiency. To compile in a single pass, A-0 handled forward jumps by routing them through a spare area, "at the cost of one extra jump". The 1952 paper names two more costs: a little time goes on duplicate data transfers that a tailor-made routine would avoid, and a subroutine missing from the library has to be written first.
 
 ## Where it helps today
 
-If your runbook says "copy this block and adjust the numbers", that is a job for a script or a generator. Accept output that is a little worse than hand-made, and spend the saved attention on what the program should do.
+If your runbook says "copy this block and adjust the numbers", that is a job for a script or a generator. Accept output that is a little worse than hand-made, and use the time you save to decide what the program should do.

@@ -29,7 +29,7 @@ timeline:
   - { year: 1994, text: "Releases Linux 1.0" }
   - { year: 2005, text: "Starts Git" }
 awards:
-  - { year: 2012, name: "Millennium Technology Prize" }
+  - { year: 2012, name: "Millennium Technology Prize (one of two winners, with Shinya Yamanaka)" }
   - { year: 2014, name: "IEEE Computer Pioneer Award" }
   - { year: 2018, name: "IEEE Masaru Ibuka Consumer Electronics Award" }
 ---
@@ -40,8 +40,8 @@ Linux runs the file system, memory management and drivers together in one kernel
 
 ## What they gave up
 
-The better design on paper, by his own words: he agreed that "microkernels are nicer", and wrote that "from a theoretical (and aesthetical) standpoint" Linux loses. Tanenbaum's other complaint was that Linux was tied to one processor family. Torvalds replied that it was easy to port programs to Linux, which is a different kind of portability.
+Torvalds agreed that "microkernels are nicer", and wrote that "from a theoretical (and aesthetical) standpoint" Linux loses. Tanenbaum also objected that Linux was tied to one processor family. Torvalds accepted that his design "makes the kernel proper unportable" and called this an "acceptable trade-off" for a much simpler one. What he claimed was that programs were easy to port to Linux.
 
 ## Where it helps today
 
-In a design review, separate "which is cleaner" from "which can people use this quarter". You can concede the first and still choose the second, as long as you say so out loud and write down what you conceded.
+In a design review, separate "which is cleaner" from "which can people use this quarter". If you lose the first argument and still make the second choice, say in the review that this is what you are doing.

@@ -27,12 +27,12 @@ todo:
 
 ## What they decided
 
-Automate the easy parts of a job and the person is left with the hard ones: watching for rare faults and taking over when things go wrong. Bainbridge pointed out that skills fade without practice, and that nobody can stay alert for long watching a screen where almost nothing happens.
+Automate the easy parts of a job and the person is left with the hard ones: watching for rare faults and taking over when things go wrong. Bainbridge pointed out that skills fade without practice. Citing earlier studies of vigilance, she added that nobody can stay alert for more than about half an hour when very little happens.
 
 ## What they gave up
 
-The simple business case for automation. If operators must still take over, they need time at the controls or in a simulator, and the most successful systems, where people rarely step in, "may need the greatest investment in human operator training". The paper suggests hands-on control for a short period in each shift, and expects some readers to find that laughable.
+The designer's hope of removing the operator from the system. People who must still take over need time at the controls or in a simulator, and the most successful systems, where they rarely step in, "may need the greatest investment in human operator training". The paper suggests hands-on control for a short period in each shift and, if that sounds laughable, practice in a simulator.
 
 ## Where it helps today
 
-If deploys, failover or code changes run by themselves, ask who can do them by hand and when they last did. Schedule that practice, and make the automation show what it is doing, not just that it is green.
+If deploys, failover or code changes run by themselves, ask who can do them by hand and when they last did, and schedule that practice. Make the automation show what it is doing as well as whether it is healthy.

@@ -31,11 +31,11 @@ todo:
 
 ## What they decided
 
-Bell Labs machines could detect an error, but then the calculation often came to a halt, including on unattended nights and weekends. Hamming added check bits placed so that, when one bit is wrong, the checks spell out its position. The machine flips that bit and carries on.
+The relay computers at Bell Labs could detect an error but not fix it. On nights and weekends nobody was there to step in, so a calculation often stopped, though the machine might move on to another problem. Hamming added check bits placed so that, when one bit is wrong, the checks spell out its position. The machine flips that bit and carries on.
 
 ## What they gave up
 
-Capacity. The paper says plainly that redundancy lowers the amount of information a channel can carry. The guarantee is also narrow: the basic code fixes one wrong bit per block, and one more check bit lets it detect, but not fix, two. Hamming added that little was known about when the extra cost pays off.
+Check bits take up room that could carry data. The paper says this can be seen as lowering the capacity of the channel. The guarantee is also narrow: the basic code fixes one wrong bit per block, and one more check bit lets it detect, but not fix, two. Hamming added that little was known about when the extra cost pays off.
 
 ## Where it helps today
 

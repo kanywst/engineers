@@ -22,7 +22,7 @@ sources:
 timeline:
   - { year: 1968, text: "Receives a PhD in computer science from Stanford" }
   - { year: 1974, text: "Publishes Programming with Abstract Data Types with Stephen Zilles" }
-  - { year: 1977, text: "Publishes Abstraction Mechanisms in CLU" }
+  - { year: 1977, text: "Publishes Abstraction Mechanisms in CLU with Alan Snyder, Russell Atkinson and Craig Schaffert" }
   - { year: 1994, text: "Publishes A Behavioral Notion of Subtyping with Jeannette Wing" }
 awards:
   - { year: 2004, name: "IEEE John von Neumann Medal" }
@@ -32,11 +32,11 @@ awards:
 
 ## What they decided
 
-In the CLU language, a type is a cluster of operations, and code outside the cluster cannot reach the data inside. Callers depend on what the type does, so the way it stores things can change without breaking them.
+In CLU, which Liskov designed with her students Russ Atkinson, Craig Schaffert and Alan Snyder, a type is a cluster of operations, and code outside the cluster cannot reach the data inside. Callers depend on what the type does, so the way it stores things can change without breaking them.
 
 ## What they gave up
 
-Inheritance. The CLU group had seen it in Simula and felt it was "a distraction from what we were trying to do". Looking back, Liskov still considered reusing code through inheritance undesirable in programs built by many people, because subclasses come to depend on the superclass's internals. But she also wrote that subtype polymorphism is useful, and that she would probably try to include it in a new design.
+CLU has no inheritance. The group had seen it in Simula and felt it was "a distraction from what we were trying to do". Looking back, Liskov still considered reusing code through inheritance undesirable in programs built by many people, because subclasses come to depend on the superclass's internals. But she also wrote that subtype polymorphism is useful, and that she would probably try to include it in a new design.
 
 ## Where it helps today
 

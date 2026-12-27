@@ -3,8 +3,8 @@ name: Donald Knuth
 nameJa: ドナルド・クヌース
 born: 1938
 field: Software engineering
-decision: Stop changing TeX, for good
-gaveUp: Every future improvement
+decision: Freeze TeX, except for extremely serious bugs
+gaveUp: Improving TeX itself any further
 tags: [compatibility, reliability]
 photo:
   src: ../../assets/people/knuth.jpg
@@ -37,8 +37,8 @@ In 1990 Knuth announced that TeX and METAFONT would get no further changes excep
 
 ## What they gave up
 
-Better versions. The note accepts that any complex system can be improved, and that TeX does not have the best answer to every problem. Knuth also refused to hand maintenance to anyone else: after his death, remaining bugs become permanent "features". People may build something better from the code, but must call it something else.
+The note accepts that any complex system can be improved, and that TeX does not have the best answer to every problem. Knuth also refused to hand maintenance to anyone else: after his death, remaining bugs become permanent "features". People may build something better from the code, but must call it something else.
 
 ## Where it helps today
 
-For a file format, a public API or a build tool others depend on, "finished" can be a feature. Say what will never change, let new work happen in add-ons around it, and give an incompatible successor a new name.
+For a file format, a public API or a build tool others depend on, users may value stability more than new features. Say what will never change, let new work happen in add-ons around it, and give an incompatible successor a new name.

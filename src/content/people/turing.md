@@ -4,8 +4,8 @@ nameJa: アラン・チューリング
 born: 1912
 died: 1954
 field: Theory
-decision: Judge a machine by its answers, not by a definition of thinking
-gaveUp: Any claim about what thinking is
+decision: Replace "can machines think?" with a test of a machine's answers
+gaveUp: An answer to what thinking is
 tags: [testing, definitions]
 photo:
   src: ../../assets/people/turing.jpg
@@ -25,7 +25,7 @@ timeline:
   - { year: 1946, text: "Presents a detailed design for a stored-program computer" }
   - { year: 1948, text: "Moves to the University of Manchester" }
   - { year: 1950, text: "Publishes Computing Machinery and Intelligence in Mind" }
-  - { year: 1952, text: "Convicted for a homosexual relationship and sentenced to probation" }
+  - { year: 1952, text: "Convicted of gross indecency for a relationship with a man; given probation on condition of chemical castration" }
 awards:
   - { year: 1946, name: "Officer of the Order of the British Empire" }
   - { year: 1951, name: "Fellow of the Royal Society" }
@@ -41,4 +41,4 @@ The test says nothing about what happens inside the machine. The paper answers t
 
 ## Where it helps today
 
-When a team argues over whether a model "understands" the task, write down the inputs, the judge and the pass mark instead. Then remember the limit: a pass tells you about the answers, not about how they were produced.
+When a team argues over whether a model "understands" the task, write down the inputs, the judge and the pass mark instead. A pass does not show how the answers were produced.

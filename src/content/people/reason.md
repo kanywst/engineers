@@ -31,11 +31,11 @@ todo:
 
 ## What they decided
 
-Errors are consequences, not causes. Reason pictured defences as slices of Swiss cheese: each layer has holes, and harm happens when the holes line up for a moment. Some holes are mistakes made on the spot; others are conditions built in long before by designers and managers.
+Reason treats errors as consequences of the system around people. His model shows defences as slices of Swiss cheese, a name that probably came from the Australian investigator Rob Lee: each layer has holes, and harm happens when the holes line up for a moment. Some holes are mistakes made on the spot; others are conditions built in long before by designers and managers.
 
 ## What they gave up
 
-An easy ending. Reason admits that blaming a person is "emotionally more satisfying than targeting institutions". The picture has limits too. Reason himself asked, in the title of a talk, whether Swiss cheese was "past its sell-by date", and co-wrote a review of the criticism.
+Reason admits that blaming a person is "emotionally more satisfying than targeting institutions". He also questioned his own model: he asked, in the title of a talk, whether Swiss cheese was "past its sell-by date", and co-wrote a review of the criticism.
 
 ## Where it helps today
 

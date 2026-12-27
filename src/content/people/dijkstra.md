@@ -19,7 +19,7 @@ sources:
     kind: primary
   - title: Donald Knuth, Structured Programming with go to Statements (1974)
     url: https://pic.plover.com/knuth-GOTO.pdf
-    kind: primary
+    kind: secondary
   - title: Edsger W. Dijkstra, Wikipedia (timeline and awards)
     url: https://en.wikipedia.org/wiki/Edsger_W._Dijkstra
     kind: secondary
@@ -42,8 +42,8 @@ A programmer reads text, but what matters is the running process. With only sequ
 
 ## What they gave up
 
-Some programs that are clearer or faster with a jump. Dijkstra already warned against mechanically rewriting jumps, since the result would be no easier to follow. In 1974 Donald Knuth went through concrete cases, such as leaving a loop early, and found merit on both sides.
+Dijkstra did not claim that his list of constructs would cover every need, and warned that mechanically rewriting jumps would not make a program easier to follow. In 1974 Donald Knuth showed cases, such as leaving a loop early, where a jump can be clearer or faster, and found merit on both sides.
 
 ## Where it helps today
 
-Apply the test, not the ban: stopped at this line, can you tell what must have happened before it? Callbacks, flags and shared state can fail that test without a single go to.
+When reviewing code, pick a line and ask what must have happened before it. Callbacks, flags and shared state can make that as hard to answer as go to did.

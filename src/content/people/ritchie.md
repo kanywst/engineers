@@ -4,7 +4,7 @@ nameJa: デニス・リッチー
 born: 1941
 died: 2011
 field: Programming languages
-decision: Add types to B without breaking the B code already in use
+decision: Add types to B while keeping most existing B code working
 gaveUp: Strict type checking
 tags: [compatibility, language design]
 photo:
@@ -34,11 +34,11 @@ awards:
 
 ## What they decided
 
-C grew out of B, a language with a single data type. When Ritchie added types and structures, one rule carried the old programs across: an array's name, used in an expression, turns into a pointer to its first element. Most existing B code kept working.
+C grew out of B, Ken Thompson's language with a single data type. When Ritchie added types and structures, one rule carried the old programs across: an array's name, used in an expression, turns into a pointer to its first element. Most existing B code kept working.
 
 ## What they gave up
 
-Strictness. Ritchie writes that type safety "did not seem as important then", and that compilers stayed tolerant of type errors because existing programs had to be adapted as the language changed. The link between arrays and pointers became one of C's most criticized features. A separate tool, lint, was written to report what the compiler let through.
+Ritchie writes that type safety "did not seem as important then", and that compilers stayed tolerant of type errors because existing programs had to be adapted as the language changed. The link between arrays and pointers became one of C's most criticized features. Steve Johnson wrote a separate tool, lint, to report what the compiler let through.
 
 ## Where it helps today
 
