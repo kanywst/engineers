@@ -470,7 +470,7 @@ html:lang(ja) .line {
   padding: 1.25rem var(--gutter) 0;
 }
 .hero .drawing {
-  height: clamp(17rem, 30vw, 24rem);
+  height: clamp(18rem, 36vw, 30rem);
 }
 .page {
   display: grid;
