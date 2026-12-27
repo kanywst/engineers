@@ -1,10 +1,10 @@
 # Engineers
 
-![The list: what engineers decided on the left, what they gave up on the right, and their faces between the two](public/og/en/site.jpg)
+![The list: names on the left; for the chosen person a drawing of the decision, a portrait, what they decided in black and what they gave up in red](public/og/en/site.jpg)
 
 Barbara Liskov designed a language around data types and left out inheritance. Ken Thompson took simplicity over speed. Tim Berners-Lee let links break so that the web could grow.
 
-This site looks up engineers by one decision each: what they chose, what it cost them, and where the same choice turns up in work today. Every page links to its sources, papers and first-hand accounts where they exist.
+This site looks up engineers by one decision each: what they chose, what it cost them, and where the same choice turns up in work today. Each decision has a drawing: black is what was decided, red is what was given up. Every page links to its sources, papers and first-hand accounts where they exist.
 
 **Site: <https://kanywst.github.io/engineers/>** (English, with Japanese at [/ja/](https://kanywst.github.io/engineers/ja/))
 
@@ -82,9 +82,31 @@ todo:
 - Reuse the existing `field` and `tags` where one fits. Give a new one its Japanese name in `src/data/labels.ja.json`; until then the Japanese page shows the English word.
 - The list runs from the earliest birth year to the latest, with unknown years last. It is not a ranking.
 
+### Drawing
+
+A drawing shows the decision itself, not the person. Save it as `lovelace.svg` next to the two text files, and add a `figure` line to both of them that says what is drawn and what the red part means:
+
+```yaml
+figure: "What the drawing shows. In red, what was given up."
+```
+
+The site colours the shapes, so the file holds classes and no colours of its own. Shapes without a class are drawn as a black line.
+
+| Class | Result |
+| --- | --- |
+| `fill` | filled |
+| `cut` | red: what was given up |
+| `dash` | dotted |
+| `thick` | a thick line |
+| `paper` | filled with the background colour |
+| `hole`, `gap` | cut out of the shape below |
+| `cutt`, `inv` (text) | red, background colour |
+
+Fit the `viewBox` to the drawing, and keep red for the cost only. A person without a drawing still gets a page.
+
 ### Photos
 
-Use only photos with a free license. Check the author and license on the Wikimedia Commons file page, put the image in `src/assets/people/`, and add this to the English file. Without a photo, the page shows initials. No AI-generated portraits.
+Use only photos with a free license. Check the author and license on the Wikimedia Commons file page, put the image in `src/assets/people/`, and add this to the English file. Without a photo, the space holds only the drawing's caption. No AI-generated portraits.
 
 ```yaml
 photo:
