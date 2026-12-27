@@ -29,6 +29,11 @@ async function behaviour() {
   const shown = () => page.locator('.person:visible').count();
   const search = async (text) => (await page.fill('[name=q]', text), shown());
 
+  const follow = async (selector, url) => {
+    await page.locator(selector).first().click();
+    await page.waitForURL(url);
+  };
+
   await page.goto(base);
   check('list shows everyone', (await shown()) === total);
   check('count matches', (await page.locator('#count').textContent()).startsWith(`${total} of ${total}`));
@@ -41,7 +46,7 @@ async function behaviour() {
   await page.selectOption('[name=field]', { index: 1 });
   const byField = await shown();
   check('field filter narrows the list', byField > 0 && byField < total);
-  await page.click('#lang');
+  await follow('#lang', /\/ja\//);
   check('language switch keeps the filter', page.url().includes('/ja/?field=') && (await shown()) === byField, page.url());
   await page.goto(`${base}?field=nothing`);
   check('an unknown filter in the address is ignored', (await shown()) === total);
@@ -50,9 +55,9 @@ async function behaviour() {
   await page.click('#clear');
   check('clear brings everyone back', (await shown()) === total && !page.url().includes('?'));
 
-  await page.locator('.person a').first().click();
-  check('a row opens that person', /\/people\/[^/]+\/$/.test(page.url()));
-  await page.locator('.tags a').first().click();
+  await follow('.person a', /\/people\/[^/]+\/$/);
+  check('a row opens that person', await page.locator('h1').isVisible());
+  await follow('.tags a', /\?tag=/);
   const byTag = await shown();
   check('a tag opens the filtered list', byTag > 0 && byTag < total && page.url().includes('?tag='), page.url());
 
