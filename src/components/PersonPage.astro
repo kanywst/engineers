@@ -20,9 +20,9 @@ const related = (await getPeople(lang))
   .slice(0, 3);
 ---
 
-<Base lang={lang} title={`${p.name} | ${t.site}`} description={`${t.chose}: ${p.decision}. ${t.gaveUp}: ${p.gaveUp}.`} path={`people/${p.id}/`}>
+<Base lang={lang} title={`${p.name} | ${t.site}`} description={`${t.chose}: ${p.decision}. ${t.gaveUp}: ${p.gaveUp}.`} path={`people/${p.id}/`} card={p.id}>
   <nav class="tools" slot="tools"><a href={link(lang)}>{t.all}</a></nav>
-  <main>
+  <main id="main">
     <div class="split hero">
       <div class="row">
         <div class="chose">

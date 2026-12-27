@@ -9,6 +9,8 @@ export const headings: Record<Lang, [string, string, string]> = {
 
 const en = {
   site: 'Engineers',
+  homeTitle: 'Engineers: what they decided, what they gave up',
+  skip: 'Skip to content',
   description: 'Look up engineers by what they decided and what they gave up for it.',
   listHead: 'What engineers decided',
   chose: 'What they decided',
@@ -40,6 +42,8 @@ const en = {
 
 const ja: typeof en = {
   site: 'Engineers',
+  homeTitle: 'Engineers: 何を決め、何を捨てたか',
+  skip: '本文へ移動',
   description: '何を決め、代わりに何を捨てたかでエンジニアを引けるサイト。',
   listHead: '何を決めたか',
   chose: '何を決めたか',

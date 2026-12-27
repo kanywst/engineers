@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { fold } from './fold';
 import { headings, type Lang } from './i18n';
 
 export interface Person {
@@ -22,6 +23,14 @@ function checkBody(file: string, body: string | undefined, lang: Lang) {
   }
 }
 
+// Markdown bodies get curly quotes from Astro; frontmatter does not.
+const curly = (text: string) =>
+  text
+    .replace(/(^|[\s(])"/g, '$1“')
+    .replace(/"/g, '”')
+    .replace(/(^|[\s(])'/g, '$1‘')
+    .replace(/'/g, '’');
+
 export async function getPeople(lang: Lang): Promise<Person[]> {
   const en = await getCollection('people');
   const ja = new Map((await getCollection('peopleJa')).map((e) => [e.id, e]));
@@ -31,7 +40,7 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
   }
 
   return en
-    .sort((a, b) => a.id.localeCompare(b.id, 'en'))
+    .sort((a, b) => (a.data.born ?? Infinity) - (b.data.born ?? Infinity) || a.id.localeCompare(b.id, 'en'))
     .map((e) => {
       const j = ja.get(e.id);
       if (!j) throw new Error(`${e.id}.md has no ${e.id}.ja.md next to it.`);
@@ -49,14 +58,14 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
         id: e.id,
         name: isJa ? d.nameJa : d.name,
         otherName: isJa ? d.name : d.nameJa,
-        decision: isJa ? j.data.decision : d.decision,
-        gaveUp: isJa ? j.data.gaveUp : d.gaveUp,
-        timeline: d.timeline.map((t, i) => (isJa ? { year: t.year, text: j.data.timeline[i] } : t)),
-        awards: d.awards.map((a, i) => (isJa ? { year: a.year, name: j.data.awards[i] } : a)),
-        todo: isJa ? j.data.todo : d.todo,
-        shared: d,
+        decision: isJa ? j.data.decision : curly(d.decision),
+        gaveUp: isJa ? j.data.gaveUp : curly(d.gaveUp),
+        timeline: d.timeline.map((t, i) => (isJa ? { year: t.year, text: j.data.timeline[i] } : { ...t, text: curly(t.text) })),
+        awards: d.awards.map((a, i) => (isJa ? { year: a.year, name: j.data.awards[i] } : { ...a, name: curly(a.name) })),
+        todo: isJa ? j.data.todo : d.todo.map(curly),
+        shared: { ...d, sources: d.sources.map((s) => ({ ...s, title: curly(s.title) })) },
         entry: isJa ? j : e,
-        searchText: [d.name, d.nameJa, d.decision, d.gaveUp, j.data.decision, j.data.gaveUp].join(' ').normalize('NFKC').toLowerCase(),
+        searchText: [d.name, d.nameJa, d.decision, d.gaveUp, j.data.decision, j.data.gaveUp].map(fold).join(' '),
       };
     });
 }

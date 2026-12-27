@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/i18n';
+---
+
+<Base lang="en" title="Page not found | Engineers" description="There is no page at this address." path="" noindex>
+  <main class="split lost" id="main">
+    <div class="row">
+      <div class="chose">
+        <h1>There is no page here</h1>
+        <p><a href={link('en')}>See all people</a></p>
+      </div>
+      <span class="face initials" aria-hidden="true">404</span>
+      <div class="gave" lang="ja">
+        <p>ページが見つかりません。</p>
+        <p><a href={link('ja')} hreflang="ja">全員の一覧を見る</a></p>
+      </div>
+    </div>
+  </main>
+</Base>

@@ -70,6 +70,17 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
   white-space: nowrap;
 }
 
+.skip {
+  position: absolute;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--page);
+  transform: translateY(-110%);
+}
+.skip:focus {
+  transform: none;
+}
+
 /* Top bar */
 .bar {
   display: flex;
@@ -109,6 +120,7 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
 }
 .switches {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 0.75rem;
 }
@@ -241,6 +253,26 @@ html:lang(ja) body :is(h1, h2, h3, .big, .gave p, .heads p) {
   margin-top: 0.4rem;
 }
 
+/* Page not found */
+.lost {
+  text-align: right;
+}
+.lost .row {
+  min-height: 60vh;
+}
+.lost .gave {
+  text-align: left;
+}
+.lost h1 {
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 780;
+  font-stretch: 78%;
+  line-height: 1.05;
+}
+.lost .face {
+  font-size: calc(var(--face) * 0.5);
+}
+
 /* One person */
 .hero .row {
   --face: clamp(220px, 25vw, 340px);
@@ -361,9 +393,6 @@ dt {
   .tools select {
     flex: 1;
   }
-  .switches {
-    margin-left: auto;
-  }
   .page {
     grid-template-columns: minmax(0, 40rem);
   }
@@ -376,7 +405,7 @@ dt {
   }
   .bar form.tools {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tools input {
     grid-column: 1 / -1;
@@ -407,7 +436,7 @@ dt {
     padding: 0.4rem;
   }
   .person {
-    grid-template-columns: var(--face) 1fr;
+    grid-template-columns: var(--face) minmax(0, 1fr);
     align-items: stretch;
   }
   .person .face {
@@ -429,6 +458,13 @@ dt {
   }
   .person .name {
     font-size: 1.0625rem;
+  }
+  .lost .row {
+    align-items: stretch;
+    min-height: 0;
+  }
+  .lost .face {
+    height: 100%;
   }
   .hero .row {
     display: flex;

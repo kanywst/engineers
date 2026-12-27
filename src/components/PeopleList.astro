@@ -13,7 +13,7 @@ const fields = options(people.map((p) => p.shared.field));
 const tags = options(people.flatMap((p) => p.shared.tags));
 ---
 
-<Base lang={lang} title={t.site} description={t.description} path="">
+<Base lang={lang} title={t.homeTitle} description={t.description} path="">
   <form class="tools" slot="tools" role="search" id="filters">
     <input type="search" name="q" placeholder={t.search} aria-label={t.search} autocomplete="off" />
     <select name="field" aria-label={t.field}>
@@ -26,7 +26,7 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     </select>
   </form>
 
-  <main class="split">
+  <main class="split" id="main">
     <h1 class="visually-hidden">{t.description}</h1>
     <div class="row heads" aria-hidden="true">
       <p class="chose">{t.listHead}</p>
@@ -86,6 +86,8 @@ const tags = options(people.flatMap((p) => p.shared.tags));
 </Base>
 
 <script>
+  import { fold } from '../lib/fold';
+
   const form = document.querySelector<HTMLFormElement>('#filters')!;
   const rows = [...document.querySelectorAll<HTMLElement>('.person')];
   const count = document.querySelector<HTMLElement>('#count')!;
@@ -107,7 +109,7 @@ const tags = options(people.flatMap((p) => p.shared.tags));
   }
 
   function apply() {
-    const words = input('q').value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+    const words = fold(input('q').value).split(/\s+/).filter(Boolean);
     const field = input('field').value;
     const tag = input('tag').value;
     let shown = 0;
