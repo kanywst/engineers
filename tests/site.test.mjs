@@ -42,20 +42,54 @@ test('every internal link and asset exists', () => {
   }
 });
 
-test('every photo shows its author and license', () => {
-  for (const id of ids) {
-    const html = read(`people/${id}/index.html`);
-    const hero = html.slice(html.indexOf('split hero'), html.indexOf('<article'));
-    if (hero.includes('<img')) assert.match(html, /class="credit"[^>]*>\s*Photo: <a href="https:\/\/commons\.wikimedia\.org/, id);
-  }
-});
+const front = (id, suffix, key) =>
+  readFileSync(new URL(`../src/content/people/${id}${suffix}.md`, import.meta.url), 'utf8').match(new RegExp(`^${key}: (.+)$`, 'm'))?.[1];
+// Quotes and entities differ between the source and the page, so compare without them.
+const plain = (text) => text.replace(/&[^;]+;|["'“”‘’]/g, '');
 
-test('the "today" section is one or two sentences', () => {
-  for (const id of ids) {
-    for (const [suffix, end] of [['', /[.?!](?=\s|$)/g], ['.ja', /。(?!」)/g]]) {
-      const text = readFileSync(new URL(`../src/content/people/${id}${suffix}.md`, import.meta.url), 'utf8').split('## ').at(-1);
-      const count = text.match(end)?.length ?? 0;
-      assert.ok(count >= 1 && count <= 2, `${id}${suffix}.md has ${count}`);
+for (const [lang, { dir }] of Object.entries(langs)) {
+  const suffix = lang === 'ja' ? '.ja' : '';
+
+  test(`${lang}: pages show the text of their own language`, () => {
+    const list = plain(read(`${dir}index.html`));
+    for (const id of ids) {
+      const page = plain(read(`${dir}people/${id}/index.html`));
+      for (const key of ['decision', 'gaveUp']) {
+        const text = plain(front(id, suffix, key));
+        assert.ok(page.includes(text), `${id}: ${key} is missing from the page`);
+        assert.ok(list.includes(text), `${id}: ${key} is missing from the list`);
+      }
     }
-  }
-});
+  });
+
+  test(`${lang}: every photo is credited on the page and on the list`, () => {
+    const credits = read(`${dir}index.html`).split('<footer')[1];
+    for (const id of ids) {
+      const page = front(id, '', '  page')?.replaceAll('"', '');
+      if (!page) continue;
+      const credit = read(`${dir}people/${id}/index.html`).split('class="credit"')[1] ?? '';
+      assert.ok(credit.includes(`href="${page}"`), `${id}: no credit on the page`);
+      assert.ok(credits.includes(`href="${page}"`), `${id}: no credit on the list`);
+    }
+  });
+
+  test(`${lang}: search engines get the right address and translation`, () => {
+    const site = 'https://kanywst.github.io/engineers/';
+    for (const path of ['', ...ids.map((id) => `people/${id}/`)]) {
+      const html = read(`${dir}${path}index.html`);
+      assert.ok(html.includes(`rel="canonical" href="${site}${dir}${path}"`), path);
+      assert.ok(html.includes(`hreflang="en" href="${site}${path}"`), path);
+      assert.ok(html.includes(`hreflang="ja" href="${site}ja/${path}"`), path);
+    }
+  });
+
+  test(`${lang}: the "today" section is one or two sentences`, () => {
+    const sentences = new Intl.Segmenter(lang, { granularity: 'sentence' });
+    for (const id of ids) {
+      const text = readFileSync(new URL(`../src/content/people/${id}${suffix}.md`, import.meta.url), 'utf8').split('## ').at(-1);
+      const body = text.slice(text.indexOf('\n')).trim();
+      const found = [...sentences.segment(body)].map((s) => s.segment.trim());
+      assert.ok(found.length >= 1 && found.length <= 2, `${id}${suffix}.md: one or two sentences allowed, found ${found.length}: ${JSON.stringify(found)}`);
+    }
+  });
+}

@@ -57,6 +57,11 @@ async function behaviour() {
 
   await follow('.person a', /\/people\/[^/]+\/$/);
   check('a row opens that person', await page.locator('h1').isVisible());
+  await page.goto(base);
+  // force: the link lies over the tile, which is the point of this check.
+  await page.locator('.person .initials').first().click({ force: true });
+  await page.waitForURL(/\/people\//, { timeout: 3000 }).catch(() => {});
+  check('a tile without a photo is a link too', /\/people\//.test(page.url()), page.url());
   await follow('.tags a', /\?tag=/);
   const byTag = await shown();
   check('a tag opens the filtered list', byTag > 0 && byTag < total && page.url().includes('?tag='), page.url());
@@ -108,17 +113,40 @@ function lowContrast() {
   return bad;
 }
 
+// On wide screens the colours split at the middle, so text must stay in its own half.
+function strays() {
+  if (innerWidth <= 700) return [];
+  const middle = document.documentElement.clientWidth / 2;
+  const bad = [];
+  for (const el of document.querySelectorAll('.split .row > :is(.chose, .gave) *')) {
+    if (el.closest('.visually-hidden')) continue;
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 3 || !node.data.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const box = range.getBoundingClientRect();
+      if (el.closest('.chose') ? box.right > middle : box.left < middle) bad.push(node.data.trim().slice(0, 30));
+    }
+  }
+  return bad;
+}
+
 async function layout(width, colorScheme) {
   const context = await open({ viewport: { width, height: 800 }, colorScheme });
   const page = await context.newPage();
-  for (const [name, path] of [['list', ''], ['photo', 'people/perlman/'], ['initials', 'people/bainbridge/'], ['lost', 'nowhere/']]) {
+  for (const [name, path] of [['list', ''], ['photo', 'people/torvalds/'], ['initials', 'people/bainbridge/'], ['lost', 'nowhere/']]) {
     for (const lang of name === 'lost' ? [''] : ['', 'ja/']) {
       await page.goto(base + lang + path);
       await page.evaluate(() => document.fonts.ready);
       const label = `${lang ? 'ja' : 'en'} ${name} ${width}px ${colorScheme}`;
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       const bad = await page.evaluate(lowContrast);
-      check(`${label}: fits and is readable`, wide <= 0 && bad.length === 0, `overflow ${wide}, contrast ${bad.slice(0, 3)}`);
+      const astray = await page.evaluate(strays);
+      check(
+        `${label}: fits and is readable`,
+        wide <= 0 && bad.length === 0 && astray.length === 0,
+        `overflow ${wide}, contrast ${bad.slice(0, 3)}, wrong half ${astray.slice(0, 3)}`,
+      );
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${label.replaceAll(' ', '-')}.png`, fullPage: name !== 'list' });
     }
   }
@@ -128,11 +156,12 @@ async function layout(width, colorScheme) {
 async function withoutScripts() {
   const page = await (await open({ javaScriptEnabled: false })).newPage();
   await page.goto(base);
+  check('nothing dead is shown without JavaScript', !(await page.locator('#filters').isVisible()) && !(await page.locator('#theme').isVisible()));
   check('the list is readable without JavaScript', (await page.locator('.person:visible').count()) === total);
 }
 
 try {
-  await Promise.all([behaviour(), withoutScripts(), ...[1280, 768, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
+  await Promise.all([behaviour(), withoutScripts(), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
 } finally {
   await browser.close();
   stop();
