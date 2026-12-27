@@ -23,7 +23,7 @@ const card = `
   .hero .line { font-size: 34px; }
   .hero header p { font-size: 22px; }
   .browse { padding: 24px 48px 0; }
-  .js .names, .js .stage article { height: 606px; }
+  .js .stage article { height: 606px; min-height: 0; }
 `;
 
 const { base, stop } = await serve();
