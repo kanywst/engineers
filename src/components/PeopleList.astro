@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Face from './Face.astro';
+import { getPeople } from '../lib/people';
+import { label, link, ui, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const people = await getPeople(lang);
+const options = (keys: string[]) =>
+  [...new Set(keys)].map((k) => [k, label(lang, k)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+const fields = options(people.map((p) => p.shared.field));
+const tags = options(people.flatMap((p) => p.shared.tags));
+---
+
+<Base lang={lang} title={t.site} description={t.description} path="">
+  <form class="tools" slot="tools" role="search" id="filters">
+    <input type="search" name="q" placeholder={t.search} aria-label={t.search} autocomplete="off" />
+    <select name="field" aria-label={t.field}>
+      <option value="">{t.allFields}</option>
+      {fields.map(([k, l]) => <option value={k}>{l}</option>)}
+    </select>
+    <select name="tag" aria-label={t.tag}>
+      <option value="">{t.allTags}</option>
+      {tags.map(([k, l]) => <option value={k}>{l}</option>)}
+    </select>
+  </form>
+
+  <main class="split">
+    <h1 class="visually-hidden">{t.description}</h1>
+    <div class="row heads" aria-hidden="true">
+      <p class="chose">{t.listHead}</p>
+      <p class="count" id="count" data-template={t.count}></p>
+      <p class="gave">{t.gaveUp}</p>
+    </div>
+    <p class="visually-hidden" role="status" id="status"></p>
+    <ul class="people">
+      {
+        people.map((p, i) => (
+          <li class="row person" data-search={p.searchText} data-field={p.shared.field} data-tags={p.shared.tags.join('|')}>
+            <div class="chose">
+              <p class="name">{p.name}</p>
+              <h2>
+                <a href={link(lang, `people/${p.id}/`)}>
+                  <span class="visually-hidden">{p.name}: </span>
+                  {p.decision}
+                </a>
+              </h2>
+            </div>
+            <Face person={p} size={148} eager={i < 6} />
+            <div class="gave">
+              <p>
+                <span class="visually-hidden">{t.gaveUp}: </span>
+                {p.gaveUp}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="none" id="none" hidden>
+      <p>{t.none}</p>
+      <button type="button" id="clear">{t.clear}</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <details>
+      <summary>{t.credits}</summary>
+      <ul>
+        {
+          people.map(
+            ({ name, shared: { photo } }) =>
+              photo && (
+                <li>
+                  {name}: <a href={photo.page}>{photo.author}</a>,{' '}
+                  {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license} ({t.resized})
+                </li>
+              ),
+          )
+        }
+      </ul>
+    </details>
+    <a href="https://github.com/kanywst/engineers">GitHub</a>
+  </footer>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.person')];
+  const count = document.querySelector<HTMLElement>('#count')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const none = document.querySelector<HTMLElement>('#none')!;
+  const lang = document.querySelector<HTMLAnchorElement>('#lang')!;
+  const langPath = lang.pathname;
+  const keys = ['q', 'field', 'tag'] as const;
+  const input = (k: string) => form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement;
+
+  function read() {
+    const params = new URLSearchParams(location.search);
+    for (const k of keys) input(k).value = params.get(k) ?? '';
+    // An unknown field or tag in the URL leaves a select blank, so fall back to "all".
+    for (const k of ['field', 'tag']) {
+      const select = input(k) as HTMLSelectElement;
+      if (select.selectedIndex < 0) select.value = '';
+    }
+  }
+
+  function apply() {
+    const words = input('q').value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+    const field = input('field').value;
+    const tag = input('tag').value;
+    let shown = 0;
+    for (const row of rows) {
+      const ok =
+        words.every((w) => row.dataset.search!.includes(w)) &&
+        (!field || row.dataset.field === field) &&
+        (!tag || row.dataset.tags!.split('|').includes(tag));
+      row.hidden = !ok;
+      if (ok) shown++;
+    }
+    const text = count.dataset.template!.replace('{n}', String(shown)).replace('{total}', String(rows.length));
+    count.textContent = text;
+    status.textContent = text;
+    none.hidden = shown > 0;
+
+    const params = new URLSearchParams();
+    for (const k of keys) if (input(k).value.trim()) params.set(k, input(k).value.trim());
+    const query = params.size ? `?${params}` : '';
+    history.replaceState(null, '', location.pathname + query);
+    lang.href = langPath + query;
+  }
+
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('#clear')!.addEventListener('click', () => {
+    for (const k of keys) input(k).value = '';
+    apply();
+    input('q').focus();
+  });
+  read();
+  apply();
+</script>

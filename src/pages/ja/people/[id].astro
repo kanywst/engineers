@@ -1,0 +1,10 @@
+---
+import PersonPage from '../../../components/PersonPage.astro';
+import { getPeople } from '../../../lib/people';
+
+export async function getStaticPaths() {
+  return (await getPeople('ja')).map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+---
+
+<PersonPage lang="ja" person={Astro.props.person} />

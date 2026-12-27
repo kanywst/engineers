@@ -1,0 +1,134 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Face from './Face.astro';
+import { getPeople, type Person } from '../lib/people';
+import { label, link, ui, type Lang } from '../lib/i18n';
+
+const { lang, person: p } = Astro.props as { lang: Lang; person: Person };
+const t = ui[lang];
+const { Content } = await render(p.entry);
+const { born, died, field, tags, sources, photo } = p.shared;
+const years = born ? (died ? `${born}–${died}` : t.bornIn.replace('{y}', String(born))) : t.noDates;
+const filter = (key: string, value: string) => `${link(lang)}?${key}=${encodeURIComponent(value).replace(/%20/g, '+')}`;
+
+const related = (await getPeople(lang))
+  .filter((o) => o.id !== p.id)
+  .map((o) => ({ o, shared: o.shared.tags.filter((x) => tags.includes(x)) }))
+  .filter((r) => r.shared.length > 0)
+  .sort((a, b) => b.shared.length - a.shared.length)
+  .slice(0, 3);
+---
+
+<Base lang={lang} title={`${p.name} | ${t.site}`} description={`${t.chose}: ${p.decision}. ${t.gaveUp}: ${p.gaveUp}.`} path={`people/${p.id}/`}>
+  <nav class="tools" slot="tools"><a href={link(lang)}>{t.all}</a></nav>
+  <main>
+    <div class="split hero">
+      <div class="row">
+        <div class="chose">
+          <h1>{p.name}</h1>
+          <p class="years">{lang === 'ja' && <>{p.otherName}<br /></>}{years}</p>
+          <p class="label">{t.chose}</p>
+          <p class="big">{p.decision}</p>
+        </div>
+        <Face person={p} size={320} eager />
+        <div class="gave">
+          <p class="label">{t.gaveUp}</p>
+          <p class="big">{p.gaveUp}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <article>
+        <Content />
+        <h2 id="sources">{t.sources}</h2>
+        {sources.every((s) => s.kind === 'secondary') && <p>{t.secondaryOnly}</p>}
+        <ul class="sources">
+          {
+            sources.map((s) => (
+              <li>
+                <a href={s.url}>{s.title}</a>
+                {s.kind && <span>{t.kind[s.kind]}</span>}
+              </li>
+            ))
+          }
+        </ul>
+        {
+          p.todo.length > 0 && (
+            <>
+              <h3>{t.todo}</h3>
+              <ul>
+                {p.todo.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </article>
+
+      <aside>
+        <h2>{t.timeline}</h2>
+        <dl>{p.timeline.map((x) => (<div><dt>{x.year}</dt><dd>{x.text}</dd></div>))}</dl>
+        {
+          p.awards.length > 0 && (
+            <>
+              <h2>{t.awards}</h2>
+              <dl>
+                {p.awards.map((x) => (
+                  <div>
+                    <dt>{x.year}</dt>
+                    <dd>{x.name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )
+        }
+        <h2>{t.field}</h2>
+        <p><a href={filter('field', field)}>{label(lang, field)}</a></p>
+        <h2>{t.tag}</h2>
+        <ul class="tags">{tags.map((x) => (<li><a href={filter('tag', x)}>{label(lang, x)}</a></li>))}</ul>
+        {
+          photo && (
+            <p class="credit">
+              {t.photo}: <a href={photo.page}>{photo.author}</a>,{' '}
+              {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license} ({t.resized})
+            </p>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="split related">
+          <h2>{t.related}</h2>
+          <ul class="people">
+            {related.map(({ o }) => (
+              <li class="row person">
+                <div class="chose">
+                  <p class="name">{o.name}</p>
+                  <h3>
+                    <a href={link(lang, `people/${o.id}/`)}>
+                      <span class="visually-hidden">{o.name}: </span>
+                      {o.decision}
+                    </a>
+                  </h3>
+                </div>
+                <Face person={o} size={148} />
+                <div class="gave">
+                  <p>
+                    <span class="visually-hidden">{t.gaveUp}: </span>
+                    {o.gaveUp}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </main>
+</Base>

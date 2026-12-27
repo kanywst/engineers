@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { initials, type Person } from '../lib/people';
+
+interface Props {
+  person: Person;
+  size: number;
+  eager?: boolean;
+}
+const { person, size, eager = false } = Astro.props;
+const { photo, name } = person.shared;
+---
+
+{
+  photo ? (
+    <Image
+      class="face"
+      src={photo.src}
+      alt=""
+      width={size}
+      height={size}
+      densities={[1, 2]}
+      fit="cover"
+      position="top"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  ) : (
+    <span class="face initials" aria-hidden="true">
+      {initials(name)}
+    </span>
+  )
+}
