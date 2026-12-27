@@ -23,7 +23,7 @@ sources:
     url: https://en.wikipedia.org/wiki/John_von_Neumann
     kind: secondary
 timeline:
-  - { year: 1928, text: "Begins lecturing at the University of Berlin" }
+  - { year: 1927, text: "Qualifies as a lecturer at the University of Berlin" }
   - { year: 1944, text: "Publishes Theory of Games and Economic Behavior with Oskar Morgenstern" }
   - { year: 1945, text: "Writes the First Draft while consulting on the EDVAC project" }
 awards:

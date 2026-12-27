@@ -26,7 +26,7 @@ timeline:
   - { year: 1972, text: "Receives a PhD from UCLA and joins Stanford" }
   - { year: 1974, text: "Publishes the internetworking paper with Robert Kahn" }
   - { year: 1982, text: "Moves to MCI and leads the engineering of MCI Mail" }
-  - { year: 1992, text: "Co-founds the Internet Society" }
+  - { year: 1992, text: "Becomes founding president of the Internet Society" }
   - { year: 2005, text: "Joins Google" }
   - { year: 2026, text: "Leaves Google" }
 awards:
