@@ -100,6 +100,17 @@ html:lang(ja) :is(h1, h2, h3, .line) {
   font-weight: 600;
   text-decoration: none;
 }
+.tagline {
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+/* With a tagline, the space opens after it and not after the name. */
+.logo:has(+ .tagline) {
+  margin-right: -0.5rem;
+}
+.tagline {
+  margin-right: auto;
+}
 .tools {
   display: flex;
   gap: 1.75rem;
@@ -274,6 +285,8 @@ html:lang(ja) .plate header :is(h1, h2) {
   filter: grayscale(1);
 }
 .caption {
+  /* Down beside the drawing it explains, clear of the portrait. */
+  margin-top: auto;
   line-height: 1.45;
 }
 html:lang(ja) .caption {
@@ -324,8 +337,7 @@ html:lang(ja) .line {
 .none {
   padding: 3rem 0;
 }
-.none button {
-  margin-top: 1rem;
+:is(.none button, #names) {
   padding: 0;
   border: 0;
   background: none;
@@ -334,6 +346,9 @@ html:lang(ja) .line {
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
+}
+.none button {
+  margin-top: 1rem;
 }
 .stage {
   min-width: 0;
@@ -369,6 +384,9 @@ html:lang(ja) .line {
     text-decoration-thickness: 3px;
     text-underline-offset: 0.22em;
   }
+  #names {
+    display: none;
+  }
   .names #count {
     margin-top: 0.75rem;
   }
@@ -402,6 +420,10 @@ html:lang(ja) .line {
   justify-content: space-between;
   gap: 2rem;
   padding: 1.5rem var(--gutter) 3rem;
+}
+.next {
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 .foot summary {
   cursor: pointer;
@@ -542,10 +564,23 @@ dt {
     flex: 1;
   }
   .names {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     padding: 0.5rem var(--gutter) 0;
   }
-  /* The plates below are the list, so only the count is needed here. */
-  .js .names ol {
+  .names ol {
+    order: 1;
+    flex-basis: 100%;
+    padding-top: 0.75rem;
+    columns: 9.5rem;
+  }
+  .names a {
+    display: block;
+    padding: 0.4rem 0;
+  }
+  html:not(.js) #names,
+  .js .names:has(#names[aria-expanded='false']) ol {
     display: none;
   }
   .stage {
@@ -559,7 +594,22 @@ dt {
   }
 }
 
+@media (min-width: 1000px) and (max-width: 1219px) {
+  .tagline {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 700px) {
+  .tagline {
+    order: 1;
+    flex-basis: 100%;
+    margin-top: -0.75rem;
+  }
+  .logo:has(+ .tagline) {
+    margin-right: auto;
+  }
   .bar form.tools {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -587,6 +637,9 @@ dt {
   }
   .side {
     display: contents;
+  }
+  .foot {
+    flex-wrap: wrap;
   }
   .portrait {
     grid-area: photo;

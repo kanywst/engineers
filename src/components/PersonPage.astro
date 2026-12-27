@@ -11,7 +11,10 @@ const [chose, gaveUp, today] = p.entry.rendered!.html.split(/<h2[^>]*>.*?<\/h2>/
 const { field, tags, sources, photo } = p.shared;
 const filter = (key: string, value: string) => `${link(lang)}?${key}=${encodeURIComponent(value).replace(/%20/g, '+')}`;
 
-const related = (await getPeople(lang))
+const everyone = await getPeople(lang);
+const next = everyone[(everyone.findIndex((o) => o.id === p.id) + 1) % everyone.length];
+
+const related = everyone
   .filter((o) => o.id !== p.id)
   .map((o) => ({ o, shared: o.shared.tags.filter((x) => tags.includes(x)) }))
   .filter((r) => r.shared.length > 0)
@@ -115,8 +118,7 @@ const related = (await getPeople(lang))
                 </h3>
                 <p>{o.decision}</p>
                 <p class="lost">
-                  <span class="visually-hidden">{t.gaveUp}: </span>
-                  {o.gaveUp}
+                  {t.gaveUp}: {o.gaveUp}
                 </p>
                 <p>{t.shared.replace('{tags}', shared.map((x) => label(lang, x)).join(lang === 'ja' ? '、' : ', '))}</p>
               </li>
@@ -128,6 +130,7 @@ const related = (await getPeople(lang))
   </main>
 
   <footer class="foot">
+    <a class="next" href={link(lang, `people/${next.id}/`)}>{t.next.replace('{name}', next.name)}</a>
     <a href={`https://github.com/kanywst/engineers/blob/main/src/content/people/${p.id}${lang === 'ja' ? '.ja' : ''}.md`}>{t.fix}</a>
   </footer>
 </Base>

@@ -153,6 +153,9 @@ async function phone() {
   const page = await (await open(playwright.devices['iPhone 15'])).newPage();
   await page.goto(base);
   check('iPhone: everyone is in one column', (await page.locator('.stage article:visible').count()) === total);
+  check('iPhone: names are folded at first', !(await page.locator('.names li').first().isVisible()));
+  await page.locator('#names').tap();
+  check('iPhone: the button shows all names', (await page.locator('.names li:visible').count()) === total);
   await page.fill('[name=q]', 'perlman');
   check('iPhone: search narrows the column', (await page.locator('.stage article:visible').count()) === 1);
   await page.locator('.stage article:visible .portrait').tap({ force: true });

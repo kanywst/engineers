@@ -10,6 +10,7 @@ export const headings: Record<Lang, [string, string, string]> = {
 const en = {
   site: 'Engineers',
   homeTitle: 'Engineers: what they decided, what they gave up',
+  tagline: 'What they decided, what they gave up',
   skip: 'Skip to content',
   description: 'Look up engineers by what they decided and what they gave up for it.',
   chose: 'What they decided',
@@ -23,6 +24,8 @@ const en = {
   everyone: '{total} people',
   more: 'Read about this decision',
   people: 'People',
+  names: 'All names',
+  next: 'Next: {name}',
   none: 'No one matches. Try a shorter word, or clear the filters.',
   clear: 'Clear filters',
   dark: 'Dark mode',
@@ -48,6 +51,7 @@ const en = {
 const ja: typeof en = {
   site: 'Engineers',
   homeTitle: 'Engineers: 何を決め、何を捨てたか',
+  tagline: '何を決め、何を捨てたか',
   skip: '本文へ移動',
   description: '何を決め、代わりに何を捨てたかでエンジニアを引けるサイト。',
   chose: '何を決めたか',
@@ -61,6 +65,8 @@ const ja: typeof en = {
   everyone: '{total}人',
   more: 'この決定を詳しく読む',
   people: '人物',
+  names: '名前の一覧',
+  next: '次の人: {name}',
   none: '該当する人がいません。短い言葉で試すか、絞り込みを解除してください。',
   clear: '絞り込みを解除',
   dark: 'ダークモード',

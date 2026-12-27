@@ -14,6 +14,7 @@ const tags = options(people.flatMap((p) => p.shared.tags));
 ---
 
 <Base lang={lang} title={t.homeTitle} description={t.description} path="">
+  <h1 class="tagline" slot="tools">{t.tagline}</h1>
   <form class="tools" slot="tools" role="search" id="filters">
     <input type="search" name="q" placeholder={t.search} aria-label={t.search} autocomplete="off" />
     <select name="field" aria-label={t.field}>
@@ -27,9 +28,8 @@ const tags = options(people.flatMap((p) => p.shared.tags));
   </form>
 
   <main class="browse" id="main">
-    <h1 class="visually-hidden">{t.description}</h1>
     <nav class="names" aria-label={t.people}>
-      <ol>
+      <ol id="people">
         {
           people.map((p) => (
             <li data-search={p.searchText} data-field={p.shared.field} data-tags={p.shared.tags.join('|')}>
@@ -39,6 +39,7 @@ const tags = options(people.flatMap((p) => p.shared.tags));
         }
       </ol>
       <p id="count" role="status" data-some={t.count} data-all={t.everyone}></p>
+      <button type="button" id="names" aria-expanded="false" aria-controls="people">{t.names}</button>
     </nav>
     <div class="stage">
       {people.map((p, i) => <article id={p.id}><Plate person={p} lang={lang} eager={i === 0} /></article>)}
@@ -125,6 +126,10 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     if (next) next.focus();
     e.preventDefault();
   });
+
+  // On small screens the names stay folded until asked for.
+  const toggle = document.querySelector<HTMLButtonElement>('#names')!;
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.ariaExpanded !== 'true')));
 
   function apply() {
     const words = fold(input('q').value).split(/\s+/).filter(Boolean);
