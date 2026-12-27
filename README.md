@@ -1,23 +1,18 @@
-# engineers
+# Engineers
 
-エンジニアを「何を決め、何を捨てたか」で引けるサイト。英語が既定で、日本語に切り替えられる。
+![The list: what engineers decided on the left, what they gave up on the right, and their faces between the two](public/og/en/site.jpg)
 
-## 動かす
+Barbara Liskov designed a language around data types and left out inheritance. Ken Thompson took simplicity over speed. Tim Berners-Lee let links break so that the web could grow.
 
-```sh
-npm install
-npm run dev      # http://localhost:4321/engineers/
-npm run build    # 型と内容の検査、dist/ への出力
-npm test         # dist/ の検査。build のあとに実行する
-```
+This site looks up engineers by one decision each: what they chose, what it cost them, and where the same choice turns up in work today. Every page links to its sources, papers and first-hand accounts where they exist.
 
-`main` に push すると GitHub Actions が GitHub Pages に公開する。リポジトリの Settings で Pages の Source を GitHub Actions にしておく。
+**Site: <https://kanywst.github.io/engineers/>** (English, with Japanese at [/ja/](https://kanywst.github.io/engineers/ja/))
 
-## 人物を追加する
+## Adding a person
 
-`src/content/people/` に 2 つのファイルを置く。コードの変更は要らない。
+Put two files in `src/content/people/`. No code needs to change.
 
-`lovelace.md` (英語と、両言語で共通のデータ):
+`lovelace.md` holds the English text and everything the two languages share:
 
 ```markdown
 ---
@@ -43,40 +38,53 @@ todo:
 
 ## What they decided
 
+Text.
+
 ## What they gave up
 
+Text.
+
 ## Where it helps today
+
+Text.
 ```
 
-`lovelace.ja.md` (日本語の文だけ):
+`lovelace.ja.md` holds the Japanese text only, with lists in the same order as the English file:
 
 ```markdown
 ---
-decision: 何を選んだかを 1 行で
-gaveUp: 代わりに何を捨てたかを 1 行で
+decision: 何を選んだかを1行で
+gaveUp: 代わりに何を捨てたかを1行で
 timeline:
-  - 英語版と同じ順番で
+  - 何が起きたか
 awards:
-  - 英語版と同じ順番で
+  - 賞の名前
 todo:
-  - 英語版と同じ順番で
+  - まだ確認できていないこと。
 ---
 
 ## 何を決めたか
 
+本文。
+
 ## 何を捨てたか
 
+本文。
+
 ## 今の仕事のどこに効くか
+
+本文。
 ```
 
-- `born`、`died`、`photo`、`timeline`、`awards`、`todo` は省略できる。分からない年は書かない。
-- `sources` の `kind` は `primary` (原典)、`own-words` (本人が後から語ったもの)、`secondary` (二次情報)。URL の文字列だけでもよい。
-- 見出しの文言と順番は固定。違っていたり、英日で項目数が合わなかったり、片方のファイルがなかったりするとビルドが止まる。
-- 既存の `field` と `tags` を優先して使う。新しいものを足したら `src/data/labels.ja.json` に日本語名を書く。なければ英語のまま表示される。
+- `born`, `died`, `photo`, `timeline`, `awards` and `todo` are optional. Leave out a year you cannot confirm.
+- `kind` is `primary` (the paper, code or document itself), `own-words` (the person looking back) or `secondary`. A source can also be a bare URL.
+- The headings and their order are fixed. The build stops if they differ, if one of the two files is missing, or if the lists differ in length.
+- Reuse the existing `field` and `tags` where one fits. Give a new one its Japanese name in `src/data/labels.ja.json`; until then the Japanese page shows the English word.
+- The list runs from the earliest birth year to the latest, with unknown years last. It is not a ranking.
 
-### 写真
+### Photos
 
-自由なライセンスの写真だけを使う。Wikimedia Commons のファイルページで撮影者とライセンスを確認し、画像を `src/assets/people/` に置いて、英語のファイルに次を足す。なければ省略する。イニシャルが表示される。
+Use only photos with a free license. Check the author and license on the Wikimedia Commons file page, put the image in `src/assets/people/`, and add this to the English file. Without a photo, the page shows initials. No AI-generated portraits.
 
 ```yaml
 photo:
@@ -84,26 +92,41 @@ photo:
   author: "Photographer"
   license: "CC BY-SA 4.0"
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0
-  page: "https://commons.wikimedia.org/wiki/File:..."
+  page: "https://commons.wikimedia.org/wiki/File:Example.jpg"
 ```
 
-AI で生成した肖像は使わない。
+## Writing criteria
 
-## 書き方の基準
+1. **What they decided**: one decision, design or claim. Not a career summary.
+2. **What they gave up**: what the decision cost, or who objected and why. If the person admitted the cost, use that.
+3. **Where it helps today**: a concrete situation, in one or two sentences.
+4. **Sources**: link to the original paper or the person's own words. If only secondary sources exist, mark them all `secondary` and the page says so.
 
-1. **何を決めたか**: 代表的な判断、設計、主張を 1 つだけ選ぶ。経歴の要約にしない。
-2. **何を捨てたか**: その判断と引き換えに諦めたもの、反対された点を書く。本人が代償を認めている文があれば、それを優先する。
-3. **今の仕事のどこに効くか**: 具体的な場面で 1〜2 文。
-4. **出典**: 原典、論文、本人の文章にリンクする。二次情報しかなければすべて `secondary` にする。その旨がページに自動で出る。
+Also:
 
-守ること:
+- Write only what a source confirms. Put the rest in `todo`.
+- Copy quotes exactly. No quote without a source.
+- Label a famous story that cannot be confirmed as a story people tell (「逸話として知られる」 in Japanese).
+- Name the people who shared the work or the award.
+- Do not rank people.
 
-- 出典で確認できたことだけを書く。確認できないことは `todo` に残す。
-- 引用は出典の文字どおりに写す。出典のない名言は載せない。
-- 裏の取れない有名な話は「逸話として知られる」と明記する。
-- 共同の成果は、共同だと書く。
-- 人物に順位を付けない。一覧はファイル名の順に並ぶ。
+Corrections are welcome as issues or pull requests, especially a source that contradicts a page.
 
-## 写真の権利
+## Working on the site
 
-`src/assets/people/` の写真は、それぞれの撮影者のライセンスに従う。撮影者とライセンスは各人物のページと一覧の末尾に出る。
+Needs Node.js 22.23.4 or later.
+
+```sh
+npm ci
+npm run dev                      # http://localhost:4321/engineers/
+npm run ci                       # types, content rules, build, page checks
+npx playwright install chromium  # once, for the two below
+npm run e2e                      # browser checks against dist/
+npm run og                       # redraw the share cards from dist/ (add -- lovelace for one person)
+```
+
+A push to `main` publishes the site.
+
+## License
+
+Text under [CC BY-SA 4.0](LICENSE-CONTENT). Code under [MIT](LICENSE). Each photo in `src/assets/people/`, and the share cards made from them in `public/og/`, keep the photographer's license, shown on that person's page.
