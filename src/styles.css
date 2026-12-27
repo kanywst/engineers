@@ -7,7 +7,7 @@
   --gave-bg: #16161d;
   --gave-ink: #fff;
   --line: #000;
-  --face: 148px;
+  --face: 118px;
   --font: 'Archivo Variable', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
   color-scheme: light;
 }
@@ -151,12 +151,12 @@ html:not(.js) :is(#filters, #theme) {
   align-items: center;
 }
 .chose {
-  padding: 0.75rem 1.75rem;
+  padding: 0.5rem 1.75rem;
   color: var(--chose-ink);
   text-align: right;
 }
 .gave {
-  padding: 0.75rem 1.75rem;
+  padding: 0.5rem 1.75rem;
   color: var(--gave-ink);
 }
 .heads p {
@@ -187,16 +187,16 @@ html:not(.js) :is(#filters, #theme) {
 }
 .person :is(h2, h3),
 .person .gave p {
-  font-size: clamp(1.2rem, 1.95vw, 1.6rem);
+  font-size: clamp(1.2rem, 1.75vw, 1.5rem);
   font-weight: 620;
   font-stretch: 88%;
   line-height: 1.25;
   text-wrap: balance;
 }
 .person .name {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 750;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .person a {
   text-decoration-thickness: 0.05em;
