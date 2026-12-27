@@ -20,7 +20,7 @@ jobs:
       - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
           node-version: 24
-          build-cmd: npm run ci
+          build-cmd: npm run ci && npx playwright install --with-deps --only-shell chromium && npm run e2e
 
   deploy:
     needs: build

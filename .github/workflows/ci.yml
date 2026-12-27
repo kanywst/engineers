@@ -1,9 +1,8 @@
 name: CI
 
 on:
+  # Pushes to main run the same checks in deploy.yml before publishing.
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
