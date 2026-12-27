@@ -1,8 +1,8 @@
 // Browser checks against dist/: search, filters, language, theme, keyboard, small screens, contrast.
 //   npm run build && npm run e2e
-// Needs `npx playwright install chromium` once. SHOTS=<folder> also saves screenshots there.
+// Needs `npx playwright install chromium` once. BROWSER=webkit or firefox uses that engine instead. SHOTS=<folder> also saves screenshots there.
 import { readdirSync } from 'node:fs';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import { serve } from '../scripts/serve.mjs';
 
 const total = readdirSync('src/content/people').filter((f) => f.endsWith('.ja.md')).length;
@@ -13,7 +13,7 @@ const check = (name, pass, detail = '') => {
 };
 
 const { base, stop } = await serve();
-const browser = await chromium.launch();
+const browser = await playwright[process.env.BROWSER ?? 'chromium'].launch();
 const open = async (options) => {
   const context = await browser.newContext(options);
   // Keep test runs out of the page counts.
@@ -71,7 +71,8 @@ async function behaviour() {
   check('dark mode is remembered', (await page.locator('html').getAttribute('data-theme')) === 'dark');
 
   await page.goto(base);
-  await page.keyboard.press('Tab');
+  // Safari moves to links with Option+Tab unless the user changes a setting.
+  await page.keyboard.press(process.env.BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab');
   await page.keyboard.press('Enter');
   check('the skip link jumps to the list', page.url().endsWith('#main'));
 
@@ -153,6 +154,22 @@ async function layout(width, colorScheme) {
   await context.close();
 }
 
+async function phone() {
+  if (process.env.BROWSER === 'firefox') return;
+  const page = await (await open(playwright.devices['iPhone 15'])).newPage();
+  for (const tile of ['img.face', '.initials']) {
+    await page.goto(base);
+    await page.locator(`.person ${tile}`).first().tap({ force: true });
+    await page.waitForURL(/\/people\//, { timeout: 3000 }).catch(() => {});
+    check(`iPhone: tapping ${tile} opens the person`, /\/people\//.test(page.url()));
+  }
+  await page.goto(base);
+  await page.locator('#theme').tap();
+  check('iPhone: the theme button works', (await page.locator('html').getAttribute('data-theme')) === 'dark');
+  const small = await page.evaluate(() => [...document.querySelectorAll('input, select')].filter((el) => parseFloat(getComputedStyle(el).fontSize) < 16).length);
+  check('iPhone: fields do not make Safari zoom in', small === 0);
+}
+
 async function withoutScripts() {
   const page = await (await open({ javaScriptEnabled: false })).newPage();
   await page.goto(base);
@@ -161,7 +178,7 @@ async function withoutScripts() {
 }
 
 try {
-  await Promise.all([behaviour(), withoutScripts(), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
+  await Promise.all([behaviour(), phone(), withoutScripts(), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
 } finally {
   await browser.close();
   stop();
