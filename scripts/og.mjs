@@ -14,17 +14,16 @@ const ids = readdirSync('src/content/people')
 if (!ids.length) throw new Error(`No person called "${only}".`);
 
 const card = `
-  .bar, .page, .related, .foot { display: none !important; }
+  .bar, .page, .related, .foot, .caption, .more, .line ~ p, #count { display: none !important; }
   body { overflow: hidden; }
-  .hero .row { --face: 400px; height: 630px; }
-  .hero .face { width: 400px; height: 630px; aspect-ratio: auto; }
-  .hero .chose, .hero .gave { padding: 40px 36px; }
-  .hero h1 { font-size: 64px; }
-  .hero .big { font-size: 35px; min-height: 0; }
-  .hero .label, .hero .years { font-size: 23px; }
-  .split > .heads p { font-size: 48px; }
-  .split > .heads { height: 100px; }
-  .split > .heads .count { font-size: 26px; font-weight: 750; }
+  .hero { padding: 40px 48px; max-width: none; }
+  .hero .plate { height: 550px; gap: 28px 36px; }
+  .hero .drawing { height: 100%; }
+  .hero .label { font-size: 22px; }
+  .hero .line { font-size: 34px; }
+  .hero header p { font-size: 22px; }
+  .browse { padding: 24px 48px 0; }
+  .js .names, .js .stage article { height: 606px; }
 `;
 
 const { base, stop } = await serve();
@@ -35,8 +34,6 @@ try {
     await page.goto(base + url);
     await page.addStyleTag({ content: card });
     await page.evaluate(async () => {
-      const count = document.querySelector('#count');
-      if (count) count.textContent = 'Engineers';
       await document.fonts.ready;
       await Promise.all([...document.images].filter((i) => i.loading !== 'lazy').map((i) => i.decode()));
     });
