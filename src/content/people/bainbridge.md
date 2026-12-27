@@ -13,6 +13,9 @@ sources:
   - title: CV and bibliography on the author's site
     url: https://www.complexcognition.co.uk/2022/01/cv-bibliography.html
     kind: own-words
+  - title: Award recipients since the 1970s, Chartered Institute of Ergonomics and Human Factors
+    url: https://ergonomics.org.uk/professional-development/awards/lifetime-achievement-award-for-academic-research.html
+    kind: secondary
 timeline:
   - { year: 1968, text: "Leaves a research post and starts teaching psychology at the University of Reading" }
   - { year: 1972, text: "Receives a PhD from the University of Bristol" }
@@ -23,7 +26,6 @@ awards:
   - { year: 1976, name: "Bartlett Medal, Ergonomics Research Society" }
 todo:
   - Year of birth. No reliable source found.
-  - The Bartlett Medal. Only the author's own CV mentions it.
   - A photo with a free license.
 ---
 

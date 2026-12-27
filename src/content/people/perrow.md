@@ -15,6 +15,9 @@ sources:
   - title: Shrivastava, Sonpar and Pazzaglia, Normal Accident Theory versus High Reliability Theory, Human Relations (2009)
     url: https://maritimesafetyinnovationlab.org/wp-content/uploads/2026/05/Normal-Accident-Theory-Versus-High-Reliability-Theory-A-Resolution-and-Call-for-an-Open-Systems-View-of-Accidents.pdf
     kind: secondary
+  - title: Review of Normal Accidents with page numbers, Safetymatters (2013)
+    url: https://www.safetymattersblog.com/2013/08/normal-accidents-by-charles-perrow.html
+    kind: secondary
   - title: Normal Accidents, Wikipedia
     url: https://en.wikipedia.org/wiki/Normal_Accidents
     kind: secondary
@@ -36,7 +39,7 @@ awards:
   - { year: 2003, name: "Max Weber Book Award, American Sociological Association section on organizations and work (for Organizing America)" }
   - { year: 2019, name: "Distinguished Career Award, same section" }
 todo:
-  - Check this page against the book Normal Accidents (1984). The account of the book rests on secondary sources.
+  - Check this page against the book Normal Accidents (1984). The quotes from the book come from a review that gives page numbers.
   - A photo with a free license.
 ---
 
@@ -46,7 +49,7 @@ After the Three Mile Island accident, Perrow named two properties to look for. C
 
 ## What they gave up
 
-Perrow argued that redundancy can add complexity and new ways to fail, so more safeguards are not always the answer. Some systems, he suggested, should be radically redesigned or, failing that, abandoned. Researchers of high-reliability organizations disagree: they study aircraft carriers and air traffic control, and argue that good organization can prevent such accidents. Critics also say neither theory can be tested, since each can explain away any outcome.
+Perrow argued that redundancy can add complexity and new ways to fail, so more safeguards are not always the answer. Some systems should be radically redesigned or, failing that, given up. The book counts nuclear power among those that "should be abandoned because the inevitable risks outweigh any reasonable benefits". It also admits a weakness: where each system sits on the chart is "based entirely on subjective judgments on my part". Researchers of high-reliability organizations disagree: they study aircraft carriers and air traffic control, and argue that good organization can prevent such accidents. Critics also say neither theory can be tested, since each can explain away any outcome.
 
 ## Where it helps today
 
