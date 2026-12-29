@@ -12,6 +12,9 @@ sources:
   - title: Error Detecting and Error Correcting Codes (1950)
     url: https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf
     kind: primary
+  - title: Error Control Coding, lecture slides, CERN (quotes the 1977 interview printed in T. Thompson's book, p. 17)
+    url: https://indico.cern.ch/event/48127/attachments/956600/1357608/Error_Control_Coding.pdf
+    kind: secondary
   - title: Richard W. Hamming, ACM Turing Award biography
     url: https://amturing.acm.org/award_winners/hamming_1000652.cfm
     kind: secondary
@@ -30,12 +33,12 @@ awards:
   - { year: 1988, name: "IEEE Richard W. Hamming Medal" }
 todo:
   - A photo with a free license.
-  - The story that Hamming got angry when a weekend job stopped is told as an anecdote. The 1950 paper only says that unattended night and weekend runs often came to a halt.
+  - Check the 1977 interview against Thompson's book. The quote comes from lecture slides that cite page 17.
 ---
 
 ## What they decided
 
-The relay computers at Bell Labs could detect an error but not fix it. On nights and weekends nobody was there to step in, so a calculation often stopped, though the machine might move on to another problem. Hamming added check bits placed so that, when one bit is wrong, the checks spell out its position. The machine flips that bit and carries on.
+The relay computers at Bell Labs could detect an error but not fix it. On nights and weekends nobody was there to step in, so a calculation often stopped, though the machine might move on to another problem. In a 1977 interview Hamming recalled being annoyed after finding the work dumped two weekends in a row: "I wanted those answers and two weekends had been lost." Hamming added check bits placed so that, when one bit is wrong, the checks spell out its position. The machine flips that bit and carries on.
 
 ## What they gave up
 
