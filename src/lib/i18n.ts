@@ -43,7 +43,7 @@ const en = {
   resized: 'resized, shown in black and white',
   credits: 'Photo credits',
   all: 'All people',
-  noDates: 'Dates not confirmed',
+  noDates: 'No source found for birth year',
   bornIn: 'born {y}',
   diedIn: 'died {y}',
 };
@@ -84,7 +84,7 @@ const ja: typeof en = {
   resized: '縮小し、白黒で表示',
   credits: '写真のクレジット',
   all: '全員の一覧',
-  noDates: '生没年は未確認',
+  noDates: '生年の出典が見つからない',
   bornIn: '{y}年生まれ',
   diedIn: '{y}年没',
 };
