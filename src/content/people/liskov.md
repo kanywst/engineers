@@ -5,6 +5,10 @@ born: 1939
 field: Programming languages
 decision: Let only a type's own operations touch its data
 gaveUp: Inheritance
+moment: "You are designing a language called CLU. An earlier one, Simula, has shown you inheritance."
+refused: "Add inheritance"
+why: "Callers depend only on what a type does, so the way it stores things can change without breaking them."
+ground: "#a9d3d2"
 figure: "Data inside a ring of operations, the only way in. In red, the family of subtypes that CLU left out."
 tags: [abstraction, language design]
 photo:

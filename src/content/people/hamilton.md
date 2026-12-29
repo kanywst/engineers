@@ -6,14 +6,19 @@ died: 2026
 field: Software engineering
 decision: Write flight software that expects people and hardware to make mistakes
 gaveUp: The simpler program that trusts a trained crew
+moment: "An astronaut could start the pre-launch program in mid-flight. You are told that a trained crew would never do that."
+refused: "Trust the crew, and keep the program simple"
+why: "Hamilton’s daughter had already crashed a simulation that way. On Apollo 8 an astronaut did select that program in flight."
+objectCaption: "Hamilton beside printouts of the Apollo software that she and her team at MIT wrote, 1969."
+object:
+  src: ../../assets/objects/hamilton.jpg
+  author: "Draper Laboratory, restored by Adam Cuerden"
+  license: "Public domain"
+  page: "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg"
+  focus: "50% 10%"
+ground: "#c6cbca"
 figure: "Jobs before and after a restart. The vital ones carry on; in red, the ones that are dropped."
 tags: [failure, human error, reliability]
-photo:
-  src: ../../assets/people/hamilton.jpg
-  author: "Daphne Weld Nichols"
-  license: "CC BY-SA 3.0"
-  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
-  page: "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_1995.jpg"
 sources:
   - title: "In Their Own Words: Margaret Hamilton on Her Daughter's Simulation, Hack the Moon"
     url: https://wehackthemoon.com/people/margaret-hamilton-her-daughters-simulation

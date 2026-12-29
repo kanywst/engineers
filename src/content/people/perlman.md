@@ -5,6 +5,17 @@ born: 1951
 field: Networks and the web
 decision: Have bridges switch off loops by themselves, with nothing to configure
 gaveUp: The shortest path, and the use of spare links
+moment: "Two networks are joined in a loop, and packets can go round forever. No one may be asked to configure anything."
+refused: "Use every link, and always the shortest path"
+why: "The bridges agree among themselves on a set of links with no loop in it. Perlman expected this to last a few months; in 2019 it was still widely deployed."
+objectCaption: "A tap for thick yellow Ethernet cable. Its pins pierce the cable to reach the wire."
+object:
+  src: ../../assets/objects/perlman.jpg
+  author: "Alistair1978"
+  license: "CC BY-SA 2.5"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/2.5/
+  page: "https://commons.wikimedia.org/wiki/File:VampireTap.jpg"
+ground: "#86b6ee"
 figure: "The bridges keep a tree of links with no loop in it. In red, the spare links they switch off."
 tags: [automation, failure, compatibility]
 photo:

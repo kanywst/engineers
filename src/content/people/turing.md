@@ -6,6 +6,17 @@ died: 1954
 field: Theory
 decision: Replace "can machines think?" with a test of a machine's answers
 gaveUp: An answer to what thinking is
+moment: "1950. You want to know whether machines can think. The answer depends on what “machine” and “think” mean."
+refused: "Settle what thinking is first"
+why: "Turing called the question of whether machines can think “too meaningless to deserve discussion”, and swapped it for a test you can run."
+objectCaption: "A Creed 7 teleprinter without its cover. For the test, Turing wanted a teleprinter to link the two rooms."
+object:
+  src: ../../assets/objects/turing.jpg
+  author: "Cerevisae"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Teleprinter_Creed_7_in_Telegraph_Museum,_Taiping.jpg"
+ground: "#93c9b6"
 figure: "Two sets of written answers come through the wall. In red, what goes on behind it, which the test does not settle."
 tags: [testing, definitions]
 photo:

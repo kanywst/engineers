@@ -6,6 +6,18 @@ died: 2011
 field: Programming languages
 decision: Add types to B while keeping most existing B code working
 gaveUp: Strict type checking
+moment: "1971. You are adding types to a language called B, and people already have programs written in it."
+refused: "Check types strictly, and have the old programs rewritten"
+why: "One rule carried the old programs across: an array’s name, used in an expression, turns into a pointer to its first element."
+objectCaption: "A PDP-11/40. C and Unix became popular on the PDP-11 family."
+object:
+  src: ../../assets/objects/ritchie.jpg
+  author: "Stefan Kögl"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:Pdp-11-40.jpg"
+  focus: "50% 85%"
+ground: "#ee8fae"
 figure: "The name of an array becomes a pointer to its first element. In red, a pointer past the end, which the language allows you to write."
 tags: [compatibility, language design]
 photo:

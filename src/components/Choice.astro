@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Thing from './Thing.astro';
+import type { Person } from '../lib/people';
+import { link, ui, type Lang } from '../lib/i18n';
+
+/** Puts the visitor in front of one decision at a time, then says what the engineer did. */
+interface Props {
+  people: Person[];
+  lang: Lang;
+}
+const { people, lang } = Astro.props;
+const t = ui[lang];
+const FIRST = 'dijkstra';
+const start = Math.max(0, people.findIndex((p) => p.id === FIRST));
+const cases = [...people.slice(start), ...people.slice(0, start)];
+---
+
+<section class="choice" aria-label={t.ask}>
+  {
+    cases.map((p, i) => {
+      const doors = [
+        { text: p.decision, took: true },
+        { text: p.refused, took: false },
+      ];
+      // The answer must not always be on the same side.
+      if (p.id.length % 2 === 0) doors.reverse();
+      return (
+        <article class="case" data-id={p.id} style={`--ground: ${p.shared.ground}`} hidden={i > 0}>
+          <figure>
+            <Thing person={p} half eager={i === 0} />
+            {p.objectCaption && <figcaption>{p.objectCaption}</figcaption>}
+          </figure>
+          <div class="ask">
+            <h2 tabindex="-1">{p.moment}</h2>
+            <p>{t.ask}</p>
+          </div>
+          <div class="verdict" tabindex="-1" hidden>
+            {p.shared.photo && <Image class="face" src={p.shared.photo.src} alt="" width={184} height={230} densities={[1, 2]} fit="cover" position="top" />}
+            <div>
+              <p class="who" data-same={t.same.replace('{name}', p.name)} data-different={t.different.replace('{name}', p.name)} />
+              <p>{p.why}</p>
+              <p class="cost">
+                {t.cost.replace('{what}', p.gaveUp)}
+              </p>
+              <p class="on">
+                <a href={link(lang, `people/${p.id}/`)}>{t.read}</a>
+                <button type="button" class="next-case">{t.nextCase}</button>
+              </p>
+            </div>
+          </div>
+          <div class="doors">
+            {doors.map((d) => (
+              <button type="button" data-took={d.took ? '' : undefined}>
+                <b><span>{d.text}</span></b>
+                <i class="box" />
+              </button>
+            ))}
+          </div>
+          <a class="without" href={link(lang, `people/${p.id}/`)}>{t.read}</a>
+        </article>
+      );
+    })
+  }
+</section>
+
+<script>
+  const cases = [...document.querySelectorAll<HTMLElement>('.case')];
+  cases.forEach((one, i) => {
+    const get = <T extends HTMLElement>(s: string) => one.querySelector<T>(s)!;
+    const doors = [...one.querySelectorAll<HTMLButtonElement>('.doors button')];
+    const [ask, verdict, who] = [get('.ask'), get('.verdict'), get('.who')];
+
+    const answer = (picked?: HTMLButtonElement) => {
+      const done = Boolean(picked);
+      one.toggleAttribute('data-done', done);
+      ask.hidden = done;
+      verdict.hidden = !done;
+      for (const d of doors) {
+        d.toggleAttribute('data-picked', d === picked);
+        d.setAttribute('aria-pressed', String(d === picked));
+      }
+      if (!picked) return;
+      who.textContent = ('took' in picked.dataset ? who.dataset.same : who.dataset.different)!;
+      verdict.focus({ preventScroll: true });
+    };
+    for (const d of doors) d.addEventListener('click', () => answer(d));
+
+    get('.next-case').addEventListener('click', () => {
+      const next = cases[(i + 1) % cases.length];
+      one.hidden = true;
+      answer();
+      next.hidden = false;
+      const top = next.getBoundingClientRect().top;
+      if (top < 0) scrollBy({ top });
+      next.querySelector<HTMLElement>('.ask h2')!.focus({ preventScroll: true });
+    });
+  });
+</script>

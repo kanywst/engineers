@@ -20,6 +20,13 @@ const source = z.union(
 );
 
 // English text plus everything that is the same in both languages.
+const picture = {
+  author: z.string(),
+  license: z.string(),
+  licenseUrl: webUrl.optional(),
+  page: webUrl,
+};
+
 const people = defineCollection({
   loader: glob({ base, pattern: ['*.md', '!*.ja.md'], generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: ({ image }) =>
@@ -35,14 +42,28 @@ const people = defineCollection({
       figure: z.string().optional(),
       tags: z.array(z.string()).min(1),
       photo: z
+        .strictObject({ src: image(), ...picture })
+        .optional(),
+      // The situation before the decision, and the option that was turned down.
+      moment: z.string(),
+      refused: z.string(),
+      // Shown after the visitor has picked an option.
+      why: z.string(),
+      // A photo of a real thing from the story.
+      object: z
         .strictObject({
           src: image(),
-          author: z.string(),
-          license: z.string(),
-          licenseUrl: webUrl.optional(),
-          page: webUrl,
+          ...picture,
+          // The background was removed, which the credit has to say.
+          cutout: z.boolean().default(false),
+          // Large photos fill their half of the page. contain shows all of it instead; focus is the part to keep.
+          fit: z.enum(['cover', 'contain']).default('cover'),
+          focus: z.string().regex(/^\d+% \d+%$/).default('50% 50%'),
         })
         .optional(),
+      objectCaption: z.string().optional(),
+      // A colour from the photo. Black text is set on it, so keep it light.
+      ground: z.string().regex(/^#[0-9a-f]{6}$/),
       sources: z.array(source).min(1),
       timeline: z.array(z.strictObject({ year: z.number().int(), text: z.string() })).default([]),
       awards: z.array(z.strictObject({ year: z.number().int(), name: z.string() })).default([]),
@@ -60,6 +81,10 @@ const peopleJa = defineCollection({
   schema: z.strictObject({
     decision: z.string(),
     gaveUp: z.string(),
+    moment: z.string(),
+    refused: z.string(),
+    why: z.string(),
+    objectCaption: z.string().optional(),
     figure: z.string().optional(),
     timeline: z.array(z.string()).default([]),
     awards: z.array(z.string()).default([]),

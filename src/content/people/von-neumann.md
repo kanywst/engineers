@@ -6,13 +6,19 @@ died: 1957
 field: Computer architecture
 decision: Keep instructions and data in one memory, and do one operation at a time
 gaveUp: Speed from doing things in parallel
+moment: "1945. You are drafting a computer called EDVAC. It has to keep instructions and numbers somewhere."
+refused: "Run several operations at once, for speed"
+why: "The draft wanted as few parts as possible, and called it “tempting to treat the entire memory as one organ”."
+objectCaption: "J. Robert Oppenheimer and von Neumann (right) with the computer of the Institute for Advanced Study, 1952."
+object:
+  src: ../../assets/objects/von-neumann.jpg
+  author: "Jeremy Norman Collection of Images"
+  license: "CC BY 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Oppenheimer_and_von_Neumann_in_front_of_the_IAS_machine.jpg"
+ground: "#c9c3b4"
 figure: "Instructions and numbers share one memory, with one path to the processor. In red, the parallel paths the design does without."
 tags: [simplicity, performance]
-photo:
-  src: ../../assets/people/von-neumann.png
-  author: "Los Alamos National Laboratory"
-  license: "Attribution"
-  page: "https://commons.wikimedia.org/wiki/File:JohnvonNeumann-LosAlamos.gif"
 sources:
   - title: First Draft of a Report on the EDVAC (1945), archive.org scan
     url: https://archive.org/stream/firstdraftofrepo00vonn/firstdraftofrepo00vonn_djvu.txt

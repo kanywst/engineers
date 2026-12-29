@@ -6,6 +6,19 @@ died: 2025
 field: Safety and human error
 decision: Look for the holes in the system before blaming the person
 gaveUp: The satisfaction of naming a culprit
+moment: "Something has gone badly wrong, and it is easy to name the last person who touched it."
+refused: "Name the culprit"
+why: "Harm happens when the holes in every layer line up for a moment. Some were built in long before, by designers and managers."
+objectCaption: "Slices of Emmental, a Swiss cheese. An accident needs a hole in every slice, all in line."
+object:
+  src: ../../assets/objects/reason.webp
+  author: "Tiia Monto"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Emmental_slices.jpg"
+  cutout: true
+  fit: contain
+ground: "#ecca3a"
 figure: "Holes in every layer line up and let the failure through. In red, the person at the end, who would be easy to blame."
 tags: [human error, failure, reliability]
 sources:

@@ -6,6 +6,18 @@ died: 2022
 field: Software engineering
 decision: Tell the industry that no single tool will make it ten times better
 gaveUp: The hope of a sudden breakthrough
+moment: "1986. The industry is hoping for one tool that will make software ten times easier to build."
+refused: "Name the tool that will do it"
+why: "Tools only remove the difficulty of producing software. Working out what it should do stays just as hard."
+objectCaption: "The console of an IBM System/360 Model 65. Brooks managed the development of the System/360 family."
+object:
+  src: ../../assets/objects/brooks.jpg
+  author: "Living Computers: Museum+Labs"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Console,_IBM_System_360_Model_65.jpg"
+  focus: "50% 60%"
+ground: "#94bce4"
 figure: "Progress in small steps. In red, the leap that people hoped one tool would bring. A sketch, not measured data."
 tags: [estimation, definitions]
 photo:

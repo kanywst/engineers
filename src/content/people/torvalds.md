@@ -3,8 +3,20 @@ name: Linus Torvalds
 nameJa: リーナス・トーバルズ
 born: 1969
 field: Operating systems
-decision: Ship a monolithic kernel that works now
+decision: Keep the monolithic kernel that works now
 gaveUp: The cleaner microkernel design
+moment: "1992. Andrew Tanenbaum tells you in public that your kernel is “a giant step back into the 1970s”."
+refused: "Rebuild it as a cleaner microkernel"
+why: "Torvalds agreed that “microkernels are nicer”, but answered that Linux “wins heavily on points of being available now”."
+objectCaption: "Floppy disks with Linux 0.12, made for distribution in Australia."
+object:
+  src: ../../assets/objects/torvalds.jpg
+  author: "Shermozle"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:Linux_0_12.jpg"
+  focus: "50% 0%"
+ground: "#e0a562"
 figure: "The whole kernel in one block. In red, the same parts as separate servers around a small core."
 tags: [simplicity, shipping]
 photo:

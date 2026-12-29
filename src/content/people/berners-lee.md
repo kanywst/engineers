@@ -5,6 +5,18 @@ born: 1955
 field: Networks and the web
 decision: Let anyone link to anything, with no central database of links
 gaveUp: The guarantee that a link still works
+moment: "1989. You want documents on every kind of system to link to each other. Some of those documents will vanish."
+refused: "Keep a central database, so that no link ever breaks"
+why: "Dropping the link database allowed “the system to scale, but allowing for dangling links”."
+objectCaption: "The NeXT computer that was the first web server. The label asks people not to power it down."
+object:
+  src: ../../assets/objects/berners-lee.jpg
+  author: "Coolcaesar"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg"
+  focus: "100% 50%"
+ground: "#63b9c0"
 figure: "Pages link to each other in any direction. In red, a link to a page that is gone."
 tags: [scale, simplicity]
 photo:

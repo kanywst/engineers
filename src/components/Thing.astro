@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { Person } from '../lib/people';
+
+/** The photo of the object. A person without one is shown by their portrait. */
+interface Props {
+  person: Person;
+  /** Fills half of the page, instead of a place in a row. */
+  half?: boolean;
+  eager?: boolean;
+}
+const { person: p, half = false, eager = false } = Astro.props;
+const { src, fit, focus } = p.shared.object ?? { src: p.shared.photo!.src, fit: 'cover', focus: '50% 15%' };
+// A wide photo that fills its half is cut at the sides, so it is drawn wider than the half.
+const wide = half && fit === 'cover' ? Math.max(1, src.width / src.height / 1.2) : 1;
+const sizes = half ? `(min-width: 56em) ${Math.round(50 * wide)}vw, ${Math.round(100 * wide)}vw` : '(min-width: 44em) 30vw, 100vw';
+const widths = [400, 800, 1200, 1800, 2600].filter((w) => w < src.width && w <= (half ? 1200 * wide + 400 : 800));
+if (widths.length < 2 || (half && src.width < 1800)) widths.push(src.width);
+---
+
+<Image
+  class:list={['thing', { whole: fit === 'contain' }]}
+  style={`object-position: ${focus}`}
+  src={src}
+  alt={p.objectCaption ?? p.name}
+  widths={widths}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+/>

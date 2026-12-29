@@ -5,6 +5,17 @@ born: 1938
 field: Software engineering
 decision: Freeze TeX, except for extremely serious bugs
 gaveUp: Improving TeX itself any further
+moment: "1990. TeX works, and like any complex system it could still be improved."
+refused: "Keep improving it"
+why: "He wanted TeX to give the same results a hundred years later."
+objectCaption: "A reward cheque that Knuth signed in 1999. The payee is blurred and the bank numbers are changed."
+object:
+  src: ../../assets/objects/knuth.jpg
+  author: "Donald Knuth"
+  license: "Public domain"
+  page: "https://commons.wikimedia.org/wiki/File:Knuth-check2.png"
+  fit: contain
+ground: "#b9c4ee"
 figure: "TeX's version numbers, one digit closer to π each time. In red, the new versions that will never come."
 tags: [compatibility, reliability]
 photo:

@@ -5,6 +5,17 @@ born: 1943
 field: Networks and the web
 decision: Make the computers at each end responsible for reliable delivery
 gaveUp: A network that promises delivery
+moment: "1974. You are joining networks that all work differently, and some packets will be lost on the way."
+refused: "Make the network promise delivery"
+why: "“No transmission can be 100 percent reliable”, so the sender waits for an acknowledgement and sends again if none arrives."
+objectCaption: "The front panel of the first Interface Message Processor, the ARPANET’s packet switch, at UCLA."
+object:
+  src: ../../assets/objects/cerf.jpg
+  author: "FastLizard4"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg"
+ground: "#c9d655"
 figure: "The two ends confirm and resend across a simple network. In red, a packet the network lost."
 tags: [failure, simplicity, scale]
 photo:

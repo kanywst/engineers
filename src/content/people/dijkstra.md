@@ -6,6 +6,19 @@ died: 2002
 field: Programming languages
 decision: Remove go to from high-level languages
 gaveUp: The freedom to jump anywhere
+moment: "1968. With go to, a program can jump to any line. It gets hard to tell how it reached the one it is on."
+refused: "Keep go to, and the freedom to jump anywhere"
+why: "With only sequence, conditions, loops and calls, you can say where a run has got to by pointing at the text and a few counters."
+objectCaption: "One line of Fortran on a punched card, early 1970s: IF(AA(J,J).NE.0.0) GOTO 43."
+object:
+  src: ../../assets/objects/dijkstra.webp
+  author: "Harke"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:Punch_card_Fortran_Uni_Stuttgart_(4).jpg"
+  cutout: true
+  focus: "0% 0%"
+ground: "#f58d8f"
 figure: "Code that reads from top to bottom. In red, the jumps that make it hard to say how a run got here."
 tags: [language design, simplicity]
 photo:

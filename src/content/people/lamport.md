@@ -5,6 +5,18 @@ born: 1941
 field: Distributed systems
 decision: Order events by which could have affected which
 gaveUp: One true time for the whole system
+moment: "1978. Three computers have three clocks, and you need one order for everything that happened."
+refused: "Rely on one true time for the whole system"
+why: "Counters carried on the messages are enough for every machine to agree on one sequence, without a shared clock."
+objectCaption: "Clocks at Kraków airport, 2010. The minute hands do not agree."
+object:
+  src: ../../assets/objects/lamport.jpg
+  author: "Piotrus"
+  license: "CC BY-SA 3.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+  page: "https://commons.wikimedia.org/wiki/File:John_Paul_II_Airport_in_Balice-Krak%C3%B3w_-_broken_clocks.JPG"
+  fit: contain
+ground: "#e2bf93"
 figure: "Three machines and the messages between them, time running down. In red, the shared clock they do not have."
 tags: [scale, definitions]
 photo:

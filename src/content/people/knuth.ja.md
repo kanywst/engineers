@@ -1,6 +1,10 @@
 ---
 decision: きわめて深刻なバグの修正を除き、TeX の変更をやめる
 gaveUp: TeX 本体のこれ以上の改良
+moment: "1990年。TeX はきちんと動いている。だが、複雑なシステムにはいつでも改良の余地がある。"
+refused: "改良を続ける"
+why: "100年後にも、TeX が同じ結果を出すことを望んだからだ。"
+objectCaption: "クヌースが1999年に署名した報奨金の小切手。受取人はぼかされ、口座の番号は書き換えてある。"
 figure: "TeX のバージョン番号。1桁ずつ π に近づく。赤は、出ることのない新しい版。"
 timeline:
   - 博士論文「Finite Semifields and Projective Planes」を完成

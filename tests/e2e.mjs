@@ -26,8 +26,7 @@ async function behaviour() {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !/integrity/.test(m.text()) && errors.push(m.text()));
-  const shown = () => page.locator('.names li:visible').count();
-  const onStage = () => page.locator('.stage article:visible').evaluateAll((all) => all.map((a) => a.id).join());
+  const shown = () => page.locator('.people li:visible').count();
   const search = async (text) => (await page.fill('[name=q]', text), shown());
 
   const follow = async (selector, url) => {
@@ -42,40 +41,49 @@ async function behaviour() {
   check('search in Japanese on the English page', (await search('クヌース')) === 1);
   check('search ignores the dots in Japanese names', (await search('フォンノイマン')) === 1);
   check('search ignores hyphens', (await search('berners lee')) === 1 && (await search('berners-lee')) === 1);
-  check('the stage shows the person found', (await onStage()) === 'berners-lee', await onStage());
   await search('');
 
-  const names = await page.locator('.names a').evaluateAll((all) => all.map((a) => a.dataset.id));
-  await page.hover(`.names a[data-id="${names[4]}"]`);
-  await page.waitForFunction((id) => document.getElementById(id).checkVisibility(), names[4]);
-  check('pointing at a name puts that person alone on the stage', (await onStage()) === names[4], await onStage());
-  await page.locator('.names a').first().focus();
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
-  check('arrow keys move through the names', (await onStage()) === names[2], await onStage());
+  const now = () => page.locator('.case:visible');
+  check('one decision at a time', (await now().count()) === 1);
+  const id = await now().getAttribute('data-id');
+  await now().locator('.doors button:not([data-took])').click();
+  const other = await now().locator('.who').textContent();
+  check('picking the other option says so', other.includes('chose the other one') && !(await now().locator('.ask').isVisible()), other);
+  check('what they gave up is crossed out', (await now().locator('.doors button:not([data-took]) span').evaluate((s) => getComputedStyle(s).backgroundSize)).startsWith('100%') || (await page.waitForTimeout(900), (await now().locator('.doors button:not([data-took]) span').evaluate((s) => getComputedStyle(s).backgroundSize)).startsWith('100%')));
+  await now().locator('[data-took]').click();
+  check('picking the same option says so', (await now().locator('.who').textContent()).includes('chose this too'));
+  const seen = new Set([id]);
+  for (let i = 1; i < total; i++) {
+    await now().locator('.doors button').first().click();
+    await now().locator('.next-case').click();
+    seen.add(await now().getAttribute('data-id'));
+  }
+  check('the next button goes through everyone', seen.size === total, String(seen.size));
+  await now().locator('.doors button').first().focus();
+  await page.keyboard.press('Enter');
+  check('a decision can be made with the keyboard', (await now().locator('.verdict').isVisible()) && (await now().locator('.verdict').evaluate((v) => v === document.activeElement)));
+  await now().locator('.next-case').click();
+  check('after the last one comes the first, unanswered', (await now().getAttribute('data-id')) === id && (await now().locator('.ask').isVisible()));
 
   await page.selectOption('[name=field]', { index: 1 });
   const byField = await shown();
   check('field filter narrows the list', byField > 0 && byField < total);
   await follow('#lang', /\/ja\//);
   check('language switch keeps the filter', page.url().includes('/ja/?field=') && (await shown()) === byField, page.url());
-  check('the stage follows the filter', (await onStage()) === (await page.locator('.names a:visible').first().getAttribute('data-id')));
   await page.goto(`${base}?field=nothing`);
   check('an unknown filter in the address is ignored', (await shown()) === total);
 
-  check('no match shows a way back', (await search('zzzz')) === 0 && (await page.locator('#none').isVisible()) && (await onStage()) === '');
+  check('no match shows a way back', (await search('zzzz')) === 0 && (await page.locator('#none').isVisible()));
   await page.click('#clear');
   check('clear brings everyone back', (await shown()) === total && !page.url().includes('?'));
 
-  await follow('.names a', /\/people\/[^/]+\/$/);
+  await follow('.people a', /\/people\/[^/]+\/$/);
   check('a name opens that person', await page.locator('h1').isVisible());
-  await page.goto(base);
-  await follow('.stage article:visible h2 a', /\/people\/[^/]+\/$/);
-  // force: the link lies over the drawing, which is the point of this check.
+  // force: the link lies over the photo, which is the point of this check.
   const first = page.url();
-  await page.locator('.related .drawing').first().click({ force: true });
+  await page.locator('.related .thing').first().click({ force: true });
   await page.waitForURL((url) => url.href !== first, { timeout: 3000 }).catch(() => {});
-  check('a related drawing is a link too', page.url() !== first && /\/people\//.test(page.url()), page.url());
+  check('a related photo is a link too', page.url() !== first && /\/people\//.test(page.url()), page.url());
   await follow('.tags a', /\?tag=/);
   const byTag = await shown();
   check('a tag opens the filtered list', byTag > 0 && byTag < total && page.url().includes('?tag='), page.url());
@@ -121,8 +129,7 @@ function lowContrast() {
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || !el.checkVisibility() || el.closest('script, style, option, svg')) continue;
     const [a, b] = [lum(rgb(getComputedStyle(el).color)), lum(behind(el))];
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    // Red text cannot reach 7 and still look red.
-    if (ratio < (el.closest('.lost') ? 4.5 : 7)) bad.push(`${el.tagName}.${el.className} ${ratio.toFixed(1)}`);
+    if (ratio < 7) bad.push(`${el.tagName}.${el.className} ${ratio.toFixed(1)}`);
   }
   return bad;
 }
@@ -148,56 +155,53 @@ async function layout(width, colorScheme) {
   await context.close();
 }
 
-// Every person on the stage: nothing squashed, nothing on top of anything else.
-async function stage(width, height, rootSize, lang) {
+// Every decision, asked and answered: no text cut off, nothing on top of anything else.
+async function decisions(width, height, rootSize, lang) {
   const context = await open({ viewport: { width, height } });
   const page = await context.newPage();
   await page.goto(base + lang);
   await page.evaluate(() => document.fonts.ready);
   if (rootSize !== 16) await page.addStyleTag({ content: `html { font-size: ${rootSize}px }` });
-  const bad = await page.evaluate(() => {
+  const bad = await page.evaluate((lowContrast) => {
+    const low = new Function(`return (${lowContrast})()`);
     const found = [];
-    const box = (el) => el?.getBoundingClientRect();
-    for (const a of document.querySelectorAll('.names a')) {
-      a.focus({ preventScroll: true });
-      const plate = document.getElementById(a.dataset.id);
-      const [name, drawing, photo, side, trade, foot] = ['h2', '.drawing', '.portrait', '.side', '.trade'].map((s) => box(plate.querySelector(s))).concat(box(document.querySelector('.foot')));
-      const wrong = {
-        'small drawing': drawing.height < 120,
-        'small photo': photo && photo.height < 120,
-        'name under photo': photo && name.right > photo.left + 1,
-        'side over text': side.bottom > trade.top + 1,
-        'drawing over text': drawing.bottom > trade.top + 1,
-        'text over footer': trade.bottom > foot.top + 1,
-      };
-      for (const [what, is] of Object.entries(wrong)) if (is) found.push(`${a.dataset.id}: ${what}`);
+    const box = (el) => el.getBoundingClientRect();
+    const cases = [...document.querySelectorAll('.case')];
+    for (const c of cases) {
+      for (const o of cases) o.hidden = o !== c;
+      const text = (s) => c.querySelector(s);
+      for (const answered of [false, true]) {
+        if (answered) c.querySelector('.doors button').click();
+        const doors = box(text('.doors'));
+        const last = answered ? text('.on') : text('.ask p');
+        const wrong = {
+          'text over the options': box(last).bottom > doors.top,
+          'title over question': !answered && box(text('.ask h2')).bottom > box(text('.ask p')).top,
+          'option cut off': [...c.querySelectorAll('.doors button')].some((b) => b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1),
+          'small photo': box(text('.thing')).height < 180,
+          'page too wide': document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          'low contrast': !answered && low().length > 0,
+        };
+        for (const [what, is] of Object.entries(wrong)) if (is) found.push(`${c.dataset.id}: ${what}`);
+      }
     }
     return found;
-  });
-  check(`every plate fits: ${lang || 'en/'} ${width}x${height}, ${rootSize}px text`, bad.length === 0, bad.slice(0, 5).join(', '));
+  }, lowContrast.toString());
+  check(`every decision fits: ${lang || 'en/'} ${width}x${height}, ${rootSize}px text`, bad.length === 0, bad.slice(0, 5).join(', '));
   await context.close();
-}
-
-async function tablet() {
-  if (process.env.BROWSER === 'firefox') return;
-  const page = await (await open({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true })).newPage();
-  await page.goto(base);
-  check('a wide touch screen shows everyone', (await page.locator('.stage article:visible').count()) === total);
 }
 
 async function phone() {
   if (process.env.BROWSER === 'firefox') return;
   const page = await (await open(playwright.devices['iPhone 15'])).newPage();
   await page.goto(base);
-  check('iPhone: everyone is in one column', (await page.locator('.stage article:visible').count()) === total);
-  check('iPhone: names are folded at first', !(await page.locator('.names li').first().isVisible()));
-  await page.locator('#names').tap();
-  check('iPhone: the button shows all names', (await page.locator('.names li:visible').count()) === total);
+  await page.locator('.doors button:visible').first().tap();
+  check('iPhone: a tap answers', await page.locator('.verdict:visible').isVisible());
   await page.fill('[name=q]', 'perlman');
-  check('iPhone: search narrows the column', (await page.locator('.stage article:visible').count()) === 1);
-  await page.locator('.stage article:visible .portrait').tap({ force: true });
+  check('iPhone: search narrows the list', (await page.locator('.people li:visible').count()) === 1);
+  await page.locator('.people li:visible .thing').tap({ force: true });
   await page.waitForURL(/\/people\/perlman\//, { timeout: 3000 }).catch(() => {});
-  check('iPhone: tapping a portrait opens the person', /\/people\/perlman\//.test(page.url()), page.url());
+  check('iPhone: tapping a photo opens the person', /\/people\/perlman\//.test(page.url()), page.url());
   await page.goto(base);
   await page.locator('#theme').tap();
   check('iPhone: the theme button works', (await page.locator('html').getAttribute('data-theme')) === 'dark');
@@ -208,12 +212,12 @@ async function phone() {
 async function withoutScripts() {
   const page = await (await open({ javaScriptEnabled: false })).newPage();
   await page.goto(base);
-  check('nothing dead is shown without JavaScript', !(await page.locator('#filters').isVisible()) && !(await page.locator('#theme').isVisible()));
-  check('the list is readable without JavaScript', (await page.locator('.stage article:visible').count()) === total);
+  check('nothing dead is shown without JavaScript', !(await page.locator('#filters').isVisible()) && !(await page.locator('#theme').isVisible()) && !(await page.locator('.doors:visible').count()));
+  check('the list is readable without JavaScript', (await page.locator('.people li:visible').count()) === total);
 }
 
 try {
-  await Promise.all([behaviour(), phone(), tablet(), withoutScripts(), ...['', 'ja/'].flatMap((lang) => [stage(1280, 800, 16, lang), stage(1000, 620, 16, lang), stage(1680, 1050, 20, lang)]), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
+  await Promise.all([behaviour(), phone(), withoutScripts(), ...['', 'ja/'].flatMap((lang) => [decisions(1280, 800, 16, lang), decisions(920, 620, 16, lang), decisions(1680, 1050, 20, lang), decisions(390, 844, 16, lang), decisions(320, 640, 16, lang)]), ...[1280, 768, 701, 390, 320].flatMap((w) => ['light', 'dark'].map((c) => layout(w, c)))]);
 } finally {
   await browser.close();
   stop();

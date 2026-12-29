@@ -1,14 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import Plate from './Plate.astro';
+import Credit from './Credit.astro';
+import Thing from './Thing.astro';
+import { Image } from 'astro:assets';
 import { getPeople, type Person } from '../lib/people';
-import { headings, label, link, ui, type Lang } from '../lib/i18n';
+import { headings, label, link, ui, years, type Lang } from '../lib/i18n';
 
 const { lang, person: p } = Astro.props as { lang: Lang; person: Person };
 const t = ui[lang];
 // The three sections of the text; people.ts has checked their headings.
 const [chose, gaveUp, today] = p.entry.rendered!.html.split(/<h2[^>]*>.*?<\/h2>/).slice(1);
-const { field, tags, sources, photo } = p.shared;
+const { field, tags, sources, photo, object, ground } = p.shared;
 const filter = (key: string, value: string) => `${link(lang)}?${key}=${encodeURIComponent(value).replace(/%20/g, '+')}`;
 
 const everyone = await getPeople(lang);
@@ -25,14 +27,48 @@ const related = everyone
 <Base lang={lang} title={`${p.name} | ${t.site}`} description={`${t.chose}: ${p.decision}. ${t.gaveUp}: ${p.gaveUp}.`} path={`people/${p.id}/`} card={p.id}>
   <nav class="tools" slot="tools"><a href={link(lang)}>{t.all}</a></nav>
   <main id="main">
-    <div class="hero">
-      <Plate person={p} lang={lang} text={[chose, gaveUp]} eager />
+    <div class="lead" style={`--ground: ${ground}`}>
+      <header>
+        <h1>{p.name}</h1>
+        <p>{lang === 'ja' && <>{p.otherName}<br /></>}{years(lang, p.shared)}</p>
+        {object && photo && <Image class="face" src={photo.src} alt="" width={176} height={220} densities={[1, 2]} fit="cover" position="top" loading="eager" />}
+        <p class="moment">{p.moment}</p>
+      </header>
+      <figure>
+        <Thing person={p} half eager />
+        {p.objectCaption && <figcaption>{p.objectCaption}</figcaption>}
+      </figure>
     </div>
+
+    <div class="trade">
+      <section>
+        <h2>{headings[lang][0]}</h2>
+        <p class="line">{p.decision}</p>
+        <Fragment set:html={chose} />
+      </section>
+      <section>
+        <h2>{headings[lang][1]}</h2>
+        <p class="line">{p.gaveUp}</p>
+        <Fragment set:html={gaveUp} />
+      </section>
+    </div>
+
+    {
+      p.drawing && (
+        <figure class="sketch">
+          <div class="drawing" set:html={p.drawing} />
+          <figcaption>{p.figure}</figcaption>
+        </figure>
+      )
+    }
+
+    <section class="today" style={`--ground: ${ground}`}>
+      <h2>{headings[lang][2]}</h2>
+      <Fragment set:html={today} />
+    </section>
 
     <div class="page">
       <article>
-        <h2>{headings[lang][2]}</h2>
-        <Fragment set:html={today} />
         <h2 id="sources">{t.sources}</h2>
         {sources.every((s) => s.kind === 'secondary') && <p>{t.secondaryOnly}</p>}
         <ul class="sources">
@@ -94,14 +130,10 @@ const related = everyone
         <p><a href={filter('field', field)}>{label(lang, field)}</a></p>
         <h2>{t.tag}</h2>
         <ul class="tags">{tags.map((x) => (<li><a href={filter('tag', x)}>{label(lang, x)}</a></li>))}</ul>
-        {
-          photo && (
-            <p class="credit">
-              {t.photo}: <a href={photo.page}>{photo.author}</a>,{' '}
-              {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license} ({t.resized})
-            </p>
-          )
-        }
+        <div class="credit">
+          {object && <p>{t.objectPhoto}: <Credit of={object} lang={lang} /></p>}
+          {photo && <p>{t.photo}: <Credit of={photo} lang={lang} /></p>}
+        </div>
       </aside>
     </div>
 
@@ -111,14 +143,14 @@ const related = everyone
           <h2>{t.related}</h2>
           <ul>
             {related.map(({ o, shared }) => (
-              <li>
-                {o.drawing && <div class="drawing" set:html={o.drawing} />}
+              <li style={`--ground: ${o.shared.ground}`}>
+                <Thing person={o} />
                 <h3>
                   <a href={link(lang, `people/${o.id}/`)}>{o.name}</a>
                 </h3>
                 <p>{o.decision}</p>
-                <p class="lost">
-                  {t.gaveUp}: {o.gaveUp}
+                <p>
+                  {t.cost.replace('{what}', o.gaveUp)}
                 </p>
                 <p>{t.shared.replace('{tags}', shared.map((x) => label(lang, x)).join(lang === 'ja' ? '、' : ', '))}</p>
               </li>

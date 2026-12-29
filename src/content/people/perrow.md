@@ -6,6 +6,16 @@ died: 2019
 field: Safety and human error
 decision: Treat some accidents as a normal result of how the system is built
 gaveUp: Some technologies altogether, if they cannot be redesigned
+moment: "1979. A reactor at Three Mile Island has failed in a way nobody foresaw."
+refused: "Keep the technology, and add more safety devices"
+why: "When parts affect each other in unexpected ways and there is no slack, Perrow argued, one more safeguard is not always the answer."
+objectCaption: "The Three Mile Island power station in 1979."
+object:
+  src: ../../assets/objects/perrow.jpg
+  author: "United States Department of Energy"
+  license: "Public domain"
+  page: "https://commons.wikimedia.org/wiki/File:Three_Mile_Island_(color).jpg"
+ground: "#dfa995"
 figure: "Left to right, interactions grow more complex; bottom to top, coupling gets tighter. In red, systems that are both."
 tags: [failure, reliability, scale]
 sources:

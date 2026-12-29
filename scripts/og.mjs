@@ -14,16 +14,13 @@ const ids = readdirSync('src/content/people')
 if (!ids.length) throw new Error(`No person called "${only}".`);
 
 const card = `
-  .bar, .page, .related, .foot, .caption, .more, .line ~ p, #count { display: none !important; }
+  .bar, .trade, .page, .related, .foot, .wall, figcaption { display: none !important; }
   body { overflow: hidden; }
-  .hero { padding: 40px 48px; max-width: none; }
-  .hero .plate { height: 550px; gap: 28px 36px; }
-  .hero .drawing { height: 100%; }
-  .hero .label { font-size: 22px; }
-  .hero .line { font-size: 34px; }
-  .hero header p { font-size: 22px; }
-  .browse { padding: 24px 48px 0; }
-  .js .stage article { height: 606px; min-height: 0; }
+  .case, .lead { height: 630px; min-height: 0; max-height: none; grid-template-rows: 1fr auto; }
+  .lead { grid-template-rows: 1fr; }
+  :is(.case, .lead) .thing.whole { inset: 0; height: 100%; padding: 40px; }
+  .ask, .lead header { padding: 40px 44px; }
+  .doors button { min-height: 200px; }
 `;
 
 const { base, stop } = await serve();

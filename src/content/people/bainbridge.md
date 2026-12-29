@@ -4,6 +4,17 @@ nameJa: リザンヌ・ベインブリッジ
 field: Safety and human error
 decision: Design automation around the person who must take over when it fails
 gaveUp: The idea that automating a job removes the need for skilled people
+moment: "1983. Machines are taking over the easy parts of the job. A person still has to step in when they fail."
+refused: "Automate the job, and stop training people for it"
+why: "Skills fade without practice, and what is left for the person is the hard part."
+objectCaption: "The autopilot controls of an Airbus A340."
+object:
+  src: ../../assets/objects/bainbridge.jpg
+  author: "Kiko Alario Salom"
+  license: "CC BY 2.0"
+  licenseUrl: https://creativecommons.org/licenses/by/2.0/
+  page: "https://commons.wikimedia.org/wiki/File:A340_FCU.jpg"
+ground: "#abb9d0"
 figure: "An automatic loop that still passes through a person. In red, the closed loop that would need nobody."
 tags: [automation, human error, failure]
 sources:

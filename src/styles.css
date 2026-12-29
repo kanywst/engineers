@@ -1,12 +1,12 @@
-/* Ink is what was decided. Red is what was given up, and nothing else is red. */
+/* The colour on a page comes from the photo of the object (--ground). Red is only used inside the drawings, for what was given up. */
 :root {
   --paper: #fff;
   --ink: #111;
   --red: #cc1f1a;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E");
-  --medium: 500;
+  --edge: #767676;
   --gutter: clamp(1rem, 2.5vw, 2.25rem);
-  --font: 'Schibsted Grotesk Variable', 'IBM Plex Sans JP', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font: 'Archivo Variable', 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   color-scheme: light;
 }
 [data-theme='dark'] {
@@ -28,9 +28,6 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.6 var(--font);
 }
-html:lang(ja) {
-  --medium: 600; /* one weight less to download */
-}
 html:lang(ja) body {
   line-height: 1.8;
 }
@@ -44,6 +41,9 @@ dl,
 dd {
   margin: 0;
   padding: 0;
+}
+figure {
+  margin: 0;
 }
 ol,
 ul {
@@ -64,16 +64,9 @@ a:hover {
 [hidden] {
   display: none !important;
 }
-html:lang(ja) :is(h1, h2, h3, .line) {
+html:lang(ja) :is(h1, h2, h3, .line, .moment, .doors, .who) {
   word-break: auto-phrase;
-}
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .skip {
   position: absolute;
@@ -84,89 +77,6 @@ html:lang(ja) :is(h1, h2, h3, .line) {
 }
 .skip:focus {
   transform: none;
-}
-
-/* Top bar */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.75rem;
-  padding: 0.9rem var(--gutter);
-}
-.logo {
-  margin-right: auto;
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.tagline {
-  font-size: 1.0625rem;
-  font-weight: 400;
-}
-/* With a tagline, the space opens after it and not after the name. */
-.logo:has(+ .tagline) {
-  margin-right: -0.5rem;
-}
-.tagline {
-  margin-right: auto;
-}
-.tools {
-  display: flex;
-  gap: 1.75rem;
-  min-width: 0;
-}
-.tools :is(input, select) {
-  min-width: 0;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1.3;
-}
-.tools input {
-  width: 15rem;
-  appearance: none;
-}
-.tools input::placeholder {
-  color: inherit;
-  opacity: 0.75;
-}
-.tools select {
-  max-width: 11rem;
-  padding-right: 1.3rem;
-  appearance: none;
-  background: var(--chevron) right center / 12px 8px no-repeat;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-.tools option {
-  background: var(--paper);
-}
-.switches {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.switches button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-right: -0.7rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-/* Without JavaScript these would do nothing. */
-html:not(.js) :is(#filters, #theme) {
-  display: none;
 }
 
 /* Drawings: the class names in the SVG files in src/content/people */
@@ -218,126 +128,400 @@ svg.drawing {
   fill: var(--paper);
 }
 
-/* One person: name, drawing and portrait, then the decision beside its cost */
-.plate {
-  display: grid;
-  grid-template: 'name side' auto 'draw side' minmax(0, 1fr) 'trade trade' auto / minmax(0, 1fr) minmax(0, 18.75rem);
-  gap: 1.75rem 2.25rem;
+/* Top bar */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.5rem var(--gutter);
 }
-.plate header {
-  grid-area: name;
-}
-.plate header p {
-  margin-top: 0.5rem;
-}
-.plate header :is(h1, h2) {
-  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
-  font-weight: var(--medium);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-html:lang(ja) .plate header :is(h1, h2) {
-  font-size: clamp(2rem, 3.7vw, 3.35rem);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-/* On the list, the whole plate opens the person. */
-.plate h2 a {
+.logo {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
-.plate h2 a::after {
-  content: '';
-  position: absolute;
-  z-index: 1; /* the portrait's filter would otherwise lift it above the link */
-  inset: 0;
+.tagline {
+  font-size: 1.0625rem;
+  font-weight: 400;
 }
-.stage .plate {
-  position: relative;
-}
-.stage .plate:hover h2 a {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
-}
-.plate .drawing {
-  grid-area: draw;
-  min-height: 0;
-}
-.side {
-  grid-area: side;
+.switches {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
-  min-height: 0;
+  margin-left: auto;
 }
-.side > * {
-  flex: none;
+.switches button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.7rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
 }
-.portrait {
-  flex: 0 1 auto;
+
+/* Condensed and heavy, for names, decisions and situations */
+h1:not(.tagline),
+h2,
+h3,
+.line,
+.moment,
+.doors button,
+.who {
+  font-stretch: 82%;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+html:lang(ja) :is(h1:not(.tagline), h2, h3, .line, .moment, .doors button, .who) {
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-wrap: wrap; /* balanced lines come out ragged when words are kept whole */
+}
+
+/* The photo of the object */
+.thing {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 0;
-  aspect-ratio: 4 / 5;
+}
+.face {
+  display: block;
   object-fit: cover;
-  object-position: top;
-  filter: grayscale(1);
 }
-.caption {
-  /* Down beside the drawing it explains, clear of the portrait. */
-  margin-top: auto;
-  line-height: 1.45;
+
+/* One decision to make. The text on the ground colour stays black in dark mode too. */
+.choice,
+.lead {
+  color: #111;
 }
-html:lang(ja) .caption {
-  line-height: 1.65;
-}
-.trade {
-  grid-area: trade;
+.case {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2.25rem;
+  grid-template: 'photo ask' 1fr 'photo doors' auto / minmax(0, 1fr) minmax(0, 1fr);
+  min-height: clamp(33rem, calc(100dvh - 8rem), 46rem);
+  background: var(--ground);
 }
-.label {
-  padding-top: 0.6rem;
-  border-top: 3px solid currentColor;
-  font-size: 1.0625rem;
-  font-weight: var(--medium);
+.case figure,
+.lead figure {
+  position: relative;
+  grid-area: photo;
+  min-height: 0;
 }
-.lost {
-  color: var(--red);
+:is(.case, .lead) .thing {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
 }
-.label.lost {
-  border-top-style: dotted;
+:is(.case, .lead) .thing.whole {
+  inset: 0 0 3rem;
+  height: calc(100% - 3rem);
+  padding: 2rem var(--gutter) 1rem;
+  object-fit: contain;
 }
-.line {
-  margin-top: 0.35rem;
-  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
-  font-weight: var(--medium);
-  letter-spacing: -0.012em;
-  line-height: 1.18;
-  text-wrap: balance;
-}
-html:lang(ja) .line {
-  font-size: clamp(1.3rem, 1.95vw, 1.7rem);
-  letter-spacing: 0;
+:is(.case, .lead) figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem var(--gutter);
+  background: var(--ground);
+  font-size: 1rem;
   line-height: 1.4;
 }
-
-/* The text under each line on a person's page */
-.line ~ p {
-  max-width: 36rem;
-  margin-top: 0.9rem;
+.ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ask,
+.verdict {
+  grid-area: ask;
+  padding: 2.25rem var(--gutter) 1.5rem 2.5rem;
+}
+:is(.ask h2, .verdict):focus {
+  outline: 0; /* focus is moved here so that it is read out */
+}
+.ask h2 {
+  max-width: 16em;
+  font-size: clamp(1.75rem, 3.7vw, 3.1rem);
+}
+html:lang(ja) .ask h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+}
+.ask p {
+  margin-top: 1.25rem;
+  font-size: 1.625rem;
+  font-stretch: 82%;
+  font-weight: 700;
+}
+html:lang(ja) .ask p {
+  font-size: 1.375rem;
+}
+.verdict {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+html:lang(ja) .verdict {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.verdict .cost {
+  margin-top: 0.7rem;
+  font-weight: 700;
+}
+.verdict .face {
+  flex: none;
+}
+.who {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+html:lang(ja) .who {
+  font-size: clamp(1.4rem, 2.2vw, 1.875rem);
+}
+.on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.4rem;
+}
+.on a {
+  font-weight: 700;
+}
+.next-case {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.next-case:hover {
+  background: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.doors {
+  grid-area: doors;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.doors button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  min-height: 12rem;
+  padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.doors button + button {
+  padding-left: 1.5rem;
+}
+html:lang(ja) .doors button {
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+}
+.case:not([data-done]) .doors button:hover {
+  background: #111;
+  color: #fff;
+}
+.doors button:focus-visible {
+  outline: 4px solid #111;
+  outline-offset: -8px;
+}
+.doors b {
+  font-weight: inherit;
+}
+/* Ticked for the option the visitor picked. */
+.box {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid currentColor;
+}
+[data-picked] .box {
+  background: linear-gradient(currentColor, currentColor) center / 0.85rem 0.85rem no-repeat;
+}
+/* What the engineer took turns black. What they gave up is crossed out, line by line. */
+[data-done] .doors button[data-took] {
+  background: #111;
+  color: #fff;
+}
+[data-done] .doors button[data-took]:focus-visible {
+  outline-color: #fff;
+}
+[data-done] .doors button:not([data-took]) {
+  background: none;
+}
+.doors span {
+  /* The span is inside a b, so that it stays inline and the line follows the text. */
+  background: linear-gradient(currentColor, currentColor) 0 56% / 0 0.1em no-repeat;
+}
+[data-done] .doors button:not([data-took]) span {
+  background-size: 100% 0.1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doors span {
+    transition: background-size 0.6s 0.1s ease-out;
+  }
+}
+.without,
+html:not(.js) :is(.doors, .ask p) {
+  display: none;
+}
+html:not(.js) .without {
+  display: block;
+  grid-area: doors;
+  padding: 0 2.5rem 2.5rem;
+  font-size: 1.25rem;
 }
 
-/* The list */
-.names a {
+/* Everyone. Each photo keeps its own shape, and a row is as wide as the page. */
+.wall {
+  padding: 3.5rem var(--gutter) 2rem;
+}
+.wall > h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+.wall > #count {
+  margin: 0.35rem 0 1.25rem;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+.bar .tools {
+  margin: 0;
+}
+.tools :is(input, select) {
+  min-width: 0;
+  height: 2.875rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.tools input {
+  flex: 0 1 24rem;
+  appearance: none;
+}
+.tools input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+.tools select {
+  flex: 0 1 14rem;
+  padding-right: 2.2rem;
+  appearance: none;
+  background: var(--chevron) right 0.9rem center / 12px 8px no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.tools option {
+  background: var(--paper);
+}
+/* Without JavaScript these would do nothing. */
+html:not(.js) :is(#filters, #theme) {
+  display: none;
+}
+.people {
+  --row: 14rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.75rem 1.5rem;
+}
+.people::after {
+  content: '';
+  flex: 1e4 1 0; /* the last row keeps its size */
+}
+.people li {
+  position: relative;
+  flex: var(--shape) 1 calc(var(--shape) * var(--row));
+  min-width: min(100%, 11.5rem);
+  max-width: calc(var(--shape) * var(--row) * 1.6);
+}
+.people .thing,
+.related .thing {
+  aspect-ratio: var(--shape);
+  object-fit: cover;
+}
+.related .thing.whole {
+  object-fit: contain;
+}
+.people h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.8rem 0 0.45rem;
+  font-size: 1.375rem;
+}
+html:lang(ja) .people h3 {
+  font-size: 1.1875rem;
+}
+.people h3 .face {
+  flex: none;
+}
+:is(.people, .related) h3 a {
   text-decoration: none;
 }
-.none {
-  padding: 3rem 0;
+:is(.people, .related) h3 a::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
 }
-:is(.none button, #names) {
+:is(.people, .related) li:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+:is(.people, .related) h3 a:focus-visible {
+  outline: 0;
+}
+:is(.people, .related) h3 a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+:is(.people, .related) li p {
+  max-width: 30rem;
+  line-height: 1.4;
+}
+html:lang(ja) :is(.people, .related) li p {
+  line-height: 1.65;
+}
+:is(.people, .related) li p + p {
+  margin-top: 0.4rem;
+}
+.none {
+  padding: 1rem 0 5rem;
+}
+.none button {
+  margin-top: 1rem;
   padding: 0;
   border: 0;
   background: none;
@@ -347,98 +531,17 @@ html:lang(ja) .line {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.none button {
-  margin-top: 1rem;
-}
-.stage {
-  min-width: 0;
-}
-.stage article {
-  padding: 0 0 4.5rem;
-}
-
-/* Breakpoints are in em, so that a larger text size gets the narrower layout. */
-@media (min-width: 62.5em) {
-  .browse {
-    display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr);
-    gap: 2.25rem;
-    padding: 0.5rem var(--gutter) 0;
-  }
-  .names {
-    display: flex;
-    flex-direction: column;
-  }
-  .names li {
-    font-size: 1.1875rem;
-    line-height: 1.55;
-  }
-  html:lang(ja) .names li {
-    font-size: 1.0625rem;
-    line-height: 1.73;
-  }
-  .names a {
-    display: inline-block;
-  }
-  #names {
-    display: none;
-  }
-  .names #count {
-    margin-top: 0.75rem;
-  }
-  /* Room for three lines, so that the two rules stay put from one person to the next. */
-  .stage .trade {
-    min-height: 9.25rem;
-  }
-}
-
-/* One person at a time needs a pointer to choose with. Touch screens get every plate, one below the other. */
-@media (min-width: 62.5em) and (hover: hover) {
-  .js .stage article {
-    display: grid;
-    min-height: clamp(39rem, calc(100dvh - 5.4rem), 56rem);
-    padding-bottom: 1.75rem;
-  }
-  .js .stage article:not([data-on]) {
-    display: none;
-  }
-  /* The drawing and the portrait take the height that is left; they do not set it. */
-  .js .stage .drawing {
-    position: relative;
-    min-height: 13rem;
-  }
-  .js .stage .drawing svg {
-    position: absolute;
-    inset: 0;
-  }
-  .js .stage .portrait {
-    flex: 1 0 auto;
-    height: 0;
-    min-height: 15rem;
-    max-height: 23.4375rem;
-    aspect-ratio: auto;
-  }
-  .js .names a[data-on] {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.22em;
-  }
-}
-@media (min-width: 62.5em) and (hover: none) {
-  .stage .drawing {
-    height: 24rem;
-  }
-}
 
 .foot {
   display: flex;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 1.5rem var(--gutter) 3rem;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 2.5rem var(--gutter) 3rem;
 }
 .next {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .foot summary {
   cursor: pointer;
@@ -458,52 +561,158 @@ html:lang(ja) .line {
 .missing h1 {
   margin: 2rem 0 1rem;
   font-size: clamp(2rem, 4.7vw, 4rem);
-  font-weight: var(--medium);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
 }
 
 /* A person's page */
-.hero {
-  max-width: 82rem;
-  margin: 0 auto;
-  padding: 1.25rem var(--gutter) 0;
+.lead {
+  display: grid;
+  grid-template: 'head photo' minmax(min(36rem, 72vh), auto) / minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--ground);
 }
-.hero .drawing {
-  height: clamp(18rem, 36vw, 30rem);
+.lead header {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2.25rem 2.5rem 2.5rem var(--gutter);
+}
+.lead h1 {
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+html:lang(ja) .lead h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.lead h1 + p {
+  margin-top: 0.8rem;
+}
+.lead .face {
+  width: 8.5rem;
+  height: auto;
+  margin-top: 1.5rem;
+}
+.moment {
+  max-width: 24em;
+  margin-top: auto;
+  padding-top: 1.75rem;
+  font-size: clamp(1.4rem, 2.5vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+html:lang(ja) .moment {
+  font-size: clamp(1.2rem, 1.95vw, 1.6rem);
+  line-height: 1.5;
+}
+.trade,
+.page,
+.related {
+  max-width: 84rem;
+  margin: 0 auto;
+}
+.trade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding: 3.5rem var(--gutter) 0;
+}
+.trade h2 {
+  font-size: 1.125rem;
+  font-stretch: 100%;
+}
+.line {
+  margin-top: 0.4rem;
+  font-size: clamp(1.75rem, 3.1vw, 2.625rem);
+}
+html:lang(ja) .line {
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+}
+.line ~ p {
+  max-width: 36rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
 }
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 18.75rem);
-  gap: 3rem 2.25rem;
-  max-width: 82rem;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: 3rem 4rem;
   padding: 4rem var(--gutter) 5rem;
 }
 .page article {
   max-width: 40rem;
 }
-.page h2 {
-  margin: 2.5rem 0 0.5rem;
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1.25;
+.page h2,
+.related > h2 {
+  font-size: 1.875rem;
 }
-.page :is(article, aside) h2:first-child {
+html:lang(ja) :is(.page h2, .related > h2) {
+  font-size: 1.5rem;
+}
+.page article > h2 {
+  margin: 3rem 0 0.7rem;
+}
+.page article > h2:first-child {
   margin-top: 0;
 }
 .page h3 {
   margin: 1.75rem 0 0.4rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-size: 1.1875rem;
 }
 article ul {
   padding-left: 1.2rem;
   list-style: disc;
 }
 article li {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
+}
+/* The drawing stands under what they decided, and its caption under what they gave up. */
+.sketch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 3.5rem var(--gutter) 0;
+}
+.sketch .drawing svg {
+  height: 17rem;
+}
+.sketch figcaption {
+  max-width: 24em;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+html:lang(ja) .sketch figcaption {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+/* The part to take away */
+.today {
+  margin-top: 4rem;
+  padding: 3rem max(var(--gutter), calc((100vw - 84rem) / 2 + var(--gutter))) 3.25rem;
+  background: var(--ground);
+  color: #111;
+}
+.today h2 {
+  font-size: 1.125rem;
+  font-stretch: 100%;
+}
+.today p {
+  max-width: 33em;
+  margin-top: 0.6rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.875rem);
+  font-weight: 500;
+  font-stretch: 90%;
+  line-height: 1.35;
+}
+html:lang(ja) .today p {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.75;
 }
 .sources a {
   overflow-wrap: anywhere;
@@ -513,14 +722,16 @@ article li {
   font-size: 1rem;
 }
 .page aside h2 {
-  margin-top: 2rem;
-  font-size: 1.0625rem;
-  letter-spacing: 0;
+  margin: 2rem 0 0.4rem;
+  font-size: 1.1875rem;
+}
+.page aside h2:first-child {
+  margin-top: 0;
 }
 aside dl div {
   display: grid;
   grid-template-columns: 3.4rem 1fr;
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -538,141 +749,122 @@ dt {
   line-height: 1.5;
 }
 .related {
-  max-width: 82rem;
-  margin: 0 auto;
-  padding: 0 var(--gutter) 5rem;
+  padding: 0 var(--gutter) 4rem;
 }
 .related > h2 {
-  margin-bottom: 1.75rem;
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  margin-bottom: 1.5rem;
 }
 .related ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 3rem 2.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
 }
 .related li {
+  --shape: 1.4;
   position: relative;
 }
-.related .drawing {
-  height: 12rem;
-  margin-bottom: 1.25rem;
-}
 .related h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-.related h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.375rem;
 }
 
-@media (max-width: 62.49em) {
-  .bar form.tools {
-    order: 1;
-    flex-basis: 100%;
+/* In em, so that a larger text size gets the narrower layout. */
+@media (max-width: 56em) {
+  .case {
+    grid-template: 'photo' auto 'ask' auto 'doors' auto / minmax(0, 1fr);
+    min-height: 0;
   }
-  .tools input {
-    flex: 1;
+  .lead {
+    grid-template: 'head' auto 'photo' auto / minmax(0, 1fr);
   }
-  .names {
+  :is(.case, .lead) figure {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 0.5rem var(--gutter) 0;
+    flex-direction: column;
   }
-  .names ol {
-    order: 1;
-    flex-basis: 100%;
-    padding-top: 0.75rem;
-    columns: 9.5rem;
+  :is(.case, .lead) :is(.thing, .thing.whole, figcaption) {
+    position: static;
   }
-  .names a {
-    display: block;
-    padding: 0.4rem 0;
+  :is(.case, .lead) :is(.thing, .thing.whole) {
+    height: clamp(15rem, 42vw, 26rem);
   }
-  html:not(.js) #names,
-  .js .names:has(#names[aria-expanded='false']) ol {
-    display: none;
+  :is(.case, .lead) .thing.whole {
+    padding-bottom: 0.5rem;
   }
-  .stage {
-    padding: 1.5rem var(--gutter) 0;
+  .ask,
+  .verdict {
+    padding: 1.25rem var(--gutter) 1.75rem;
   }
-  .stage .drawing {
-    height: clamp(14rem, 42vw, 24rem);
+  .doors button,
+  .doors button + button {
+    min-height: 9rem;
+    padding: 1.1rem 1rem 1.5rem var(--gutter);
+  }
+  .without {
+    padding: 0 var(--gutter) 2rem;
+  }
+  .moment {
+    margin-top: 0;
   }
   .page {
     grid-template-columns: minmax(0, 40rem);
   }
 }
-
-@media (min-width: 62.5em) and (max-width: 76.2em) {
-  .logo:has(+ .tagline) {
-    margin-right: auto;
-  }
-  .tagline {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-}
-
-@media (max-width: 43.75em) {
+@media (max-width: 44em) {
   .tagline {
     order: 1;
     flex-basis: 100%;
-    margin-top: -0.75rem;
+    margin: -0.4rem 0 0.4rem;
+    font-size: 1rem;
   }
-  .logo:has(+ .tagline) {
-    margin-right: auto;
+  /* The text runs on under the portrait. */
+  .verdict:not([hidden]) {
+    display: block;
   }
-  .bar form.tools {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem 1.25rem;
+  .verdict .face {
+    float: left;
+    width: 5.5rem;
+    height: auto;
+    margin: 0 1rem 0.5rem 0;
+  }
+  .verdict .who + p {
+    clear: left;
+  }
+  .on {
+    clear: both;
+  }
+  .wall {
+    padding-top: 2.5rem;
   }
   .tools input {
-    grid-column: 1 / -1;
-    width: 100%;
+    flex-basis: 100%;
   }
   .tools select {
+    flex: 1 1 0;
+  }
+  .people li {
+    flex-basis: 100%;
     max-width: none;
   }
-  .plate {
-    grid-template: 'name photo' auto 'draw draw' auto 'text text' auto 'trade trade' auto 'more more' auto / minmax(0, 1fr) 6.5rem;
-    gap: 1.5rem 1rem;
+  .people .thing {
+    aspect-ratio: max(var(--shape), 1.15);
   }
-  .trade {
+  .trade,
+  .sketch,
+  .related ul {
     grid-template-columns: minmax(0, 1fr);
   }
-  .plate header {
-    align-self: end;
+  .trade,
+  .sketch {
+    padding-top: 2.5rem;
   }
-  .no-photo header {
-    grid-column: 1 / -1;
-  }
-  .side {
-    display: contents;
-  }
-  .foot {
-    flex-wrap: wrap;
-  }
-  .portrait {
-    grid-area: photo;
-  }
-  .caption {
-    grid-area: text;
-  }
-  .more {
-    grid-area: more;
-  }
-  .plate .drawing {
+  .sketch .drawing svg {
     height: auto;
+    max-height: 16rem;
   }
-  .plate .drawing svg {
-    height: auto;
-    max-height: 19rem;
+  .today {
+    margin-top: 3rem;
+  }
+  .page {
+    padding-top: 3rem;
   }
 }

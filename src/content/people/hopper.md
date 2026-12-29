@@ -6,6 +6,17 @@ died: 1992
 field: Programming languages
 decision: Make the computer put its own programs together
 gaveUp: The tightest possible machine code
+moment: "1952. Programmers copy subroutines by hand, and keep getting the copying and the arithmetic wrong."
+refused: "Keep fitting the code by hand, so that no jump is wasted"
+why: "The big machine’s whole job was to copy things and do addition. “Why not make the computer do it?”"
+objectCaption: "The console of a UNIVAC I, the machine in Hopper’s 1952 paper."
+object:
+  src: ../../assets/objects/hopper.jpg
+  author: "The wub"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:UNIVAC_I_console,_1951,_Computer_History_Museum.jpg"
+ground: "#a9bccb"
 figure: "Subroutines come out of a catalogue and are assembled into one program. In red, the extra jump that costs time."
 tags: [automation, language design]
 photo:

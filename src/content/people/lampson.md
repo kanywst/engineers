@@ -5,6 +5,17 @@ born: 1943
 field: Operating systems
 decision: Give an interface one job, and leave the rest to its users
 gaveUp: The general solution that covers every case
+moment: "1983. The interface you are designing could cover every case that anyone may ever need."
+refused: "Build the general version that covers them all"
+why: "“Don’t generalize; generalizations are generally wrong.” People who do not need the power still pay for it."
+objectCaption: "A Xerox Alto from 1973. Lampson had written the memo Why Alto? the year before."
+object:
+  src: ../../assets/objects/lampson.jpg
+  author: "The wub"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Xerox_Alto_I,_1973,_Computer_History_Museum.jpg"
+ground: "#e0ae72"
 figure: "A small part with one way in and one way out. In red, the general one that would cover every case."
 tags: [simplicity, abstraction, performance]
 photo:

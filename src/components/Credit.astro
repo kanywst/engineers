@@ -1,0 +1,11 @@
+---
+import { ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  of: { author: string; license: string; licenseUrl?: string; page: string; cutout?: boolean };
+  lang: Lang;
+}
+const { of, lang } = Astro.props;
+---
+
+<a href={of.page}>{of.author}</a>, {of.licenseUrl ? <a href={of.licenseUrl}>{of.license}</a> : of.license} ({of.cutout ? ui[lang].cutOut : ui[lang].resized})

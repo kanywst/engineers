@@ -8,6 +8,11 @@ const ids = readdirSync(new URL('../src/content/people/', import.meta.url))
   .filter((f) => f.endsWith('.md') && !f.endsWith('.ja.md'))
   .map((f) => f.slice(0, -3));
 
+// Only the list itself: the decisions above it name the same people.
+const people = (html) => html.match(/<ol class="people".*?<\/ol>/s)[0];
+// Without the head, whose description repeats the decision.
+const main = (html) => html.slice(html.indexOf('<main'));
+
 const langs = {
   en: { dir: '', headings: ['What they decided', 'What they gave up', 'Where it helps today', 'Sources'] },
   ja: { dir: 'ja/', headings: ['何を決めたか', '何を捨てたか', '今の仕事のどこに効くか', '出典'] },
@@ -17,7 +22,8 @@ for (const [lang, { dir, headings }] of Object.entries(langs)) {
   test(`${lang}: the list links to every person`, () => {
     const html = read(`${dir}index.html`);
     assert.match(html, new RegExp(`<html lang="${lang}"`));
-    for (const id of ids) assert.ok(html.includes(`href="/engineers/${dir}people/${id}/"`), id);
+    const list = people(html);
+    for (const id of ids) assert.ok(list.includes(`href="/engineers/${dir}people/${id}/"`), id);
   });
 
   test(`${lang}: every person page has the four fixed headings in order`, () => {
@@ -30,13 +36,22 @@ for (const [lang, { dir, headings }] of Object.entries(langs)) {
   });
 }
 
-test('every drawing is on the list and on its own page, with a caption', () => {
-  const list = read('index.html').split('<article ').slice(1);
+test('every person is a decision to make, and their drawing has a caption', () => {
+  const cases = read('index.html').split('<article ').slice(1);
+  assert.equal(cases.length, ids.length);
   for (const id of ids) {
-    if (!existsSync(new URL(`../src/content/people/${id}.svg`, import.meta.url))) continue;
-    assert.match(list.find((a) => a.startsWith(`id="${id}"`)), /<svg /, id);
-    assert.match(read(`people/${id}/index.html`), /class="caption"[^>]*>[^<]/, id);
+    const one = cases.find((c) => c.includes(`data-id="${id}"`));
+    assert.equal([...one.matchAll(/data-took/g)].length, 1, `${id}: exactly one option is what they decided`);
+    assert.match(one, /<img /, id);
+    if (existsSync(new URL(`../src/content/people/${id}.svg`, import.meta.url))) {
+      assert.match(read(`people/${id}/index.html`), /class="sketch"[^>]*>.*?<svg .*?<figcaption[^>]*>[^<]/s, id);
+    }
   }
+});
+
+test('the answer is not always on the same side', () => {
+  const first = [...read('index.html').matchAll(/class="doors"[^>]*>\s*<button[^>]*?(data-took)?[^>]*>/g)].filter((m) => m[0].includes('data-took')).length;
+  assert.ok(first >= ids.length / 4 && first <= (ids.length * 3) / 4, `first in ${first} of ${ids.length}`);
 });
 
 test('every internal link and asset exists', () => {
@@ -59,13 +74,16 @@ for (const [lang, { dir }] of Object.entries(langs)) {
   const suffix = lang === 'ja' ? '.ja' : '';
 
   test(`${lang}: pages show the text of their own language`, () => {
-    const list = plain(read(`${dir}index.html`));
+    const html = read(`${dir}index.html`);
+    const cases = plain(html);
+    const list = plain(people(html));
     for (const id of ids) {
-      const page = plain(read(`${dir}people/${id}/index.html`));
-      for (const key of ['decision', 'gaveUp']) {
+      const page = plain(main(read(`${dir}people/${id}/index.html`)));
+      for (const key of ['decision', 'gaveUp', 'moment', 'refused', 'why']) {
         const text = plain(front(id, suffix, key));
-        assert.ok(page.includes(text), `${id}: ${key} is missing from the page`);
-        assert.ok(list.includes(text), `${id}: ${key} is missing from the list`);
+        if (!['refused', 'why'].includes(key)) assert.ok(page.includes(text), `${id}: ${key} is missing from the page`);
+        assert.ok(cases.includes(text), `${id}: ${key} is missing from the decisions`);
+        if (key === 'decision') assert.ok(list.includes(text), `${id}: ${key} is missing from the list`);
       }
     }
   });
@@ -73,11 +91,11 @@ for (const [lang, { dir }] of Object.entries(langs)) {
   test(`${lang}: every photo is credited on the page and on the list`, () => {
     const credits = read(`${dir}index.html`).split('<footer')[1];
     for (const id of ids) {
-      const page = front(id, '', '  page')?.replaceAll('"', '');
-      if (!page) continue;
       const credit = read(`${dir}people/${id}/index.html`).split('class="credit"')[1] ?? '';
-      assert.ok(credit.includes(`href="${page}"`), `${id}: no credit on the page`);
-      assert.ok(credits.includes(`href="${page}"`), `${id}: no credit on the list`);
+      for (const [, page] of readFileSync(new URL(`../src/content/people/${id}.md`, import.meta.url), 'utf8').matchAll(/^  page: "?([^"\n]+)/gm)) {
+        assert.ok(credit.includes(`href="${page}"`), `${id}: no credit on the page for ${page}`);
+        assert.ok(credits.includes(`href="${page}"`), `${id}: no credit on the list for ${page}`);
+      }
     }
   });
 

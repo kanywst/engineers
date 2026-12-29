@@ -1,10 +1,10 @@
 # Engineers
 
-![The list: names on the left; for the chosen person a drawing of the decision, a portrait, what they decided in black and what they gave up in red](public/og/en/site.jpg)
+![A punched card that reads GOTO 43, beside the question what to do about go to and two options to pick from](public/og/en/site.jpg)
 
 Barbara Liskov designed a language around data types and left out inheritance. Ken Thompson took simplicity over speed. Tim Berners-Lee let links break so that the web could grow.
 
-This site looks up engineers by one decision each: what they chose, what it cost them, and where the same choice turns up in work today. Each decision has a drawing: black is what was decided, red is what was given up. Every page links to its sources, papers and first-hand accounts where they exist.
+This site looks up engineers by one decision each: what they chose, what it cost them, and where the same choice turns up in work today. The first page puts you in their place: read the situation, pick an option, and see what the engineer did. Almost every person comes with a photo of an object that goes with the story, such as the first web server or a printout of the Apollo software. Every page links to its sources, papers and first-hand accounts where they exist.
 
 **Site: <https://kanywst.github.io/engineers/>** (English, with Japanese at [/ja/](https://kanywst.github.io/engineers/ja/))
 
@@ -23,6 +23,10 @@ died: 1852
 field: Theory
 decision: One line. What did they choose?
 gaveUp: One line. What did it cost?
+moment: One or two sentences. The situation before the decision, told to the reader as "you".
+refused: One line. The option that was turned down, worded like the decision.
+why: One or two sentences. Why this person chose as they did.
+ground: "#c9c3b4"
 tags: [abstraction, definitions]
 sources:
   - title: Title of the paper (year)
@@ -55,6 +59,9 @@ Text.
 ---
 decision: 何を選んだかを1行で
 gaveUp: 代わりに何を捨てたかを1行で
+moment: 決める前の状況を、読む人に向けて1、2文で
+refused: 選ばなかったほうを、decision と同じ言い方で1行で
+why: その人がそう決めた理由を1、2文で
 timeline:
   - 何が起きたか
 awards:
@@ -77,14 +84,32 @@ todo:
 ```
 
 - `born`, `died`, `photo`, `timeline`, `awards` and `todo` are optional. Leave out a year you cannot confirm. If that is the birth year, say in `todo` which sources you checked.
+- `moment` and `why` say nothing the page or its sources do not support.
+- `ground` is a colour taken from the photo. Black text is set on it, so keep it light; the browser checks measure the contrast.
 - `kind` is `primary` (the paper, code or document itself), `own-words` (the person looking back) or `secondary`. A source can also be a bare URL.
 - The headings and their order are fixed. The build stops if they differ, if one of the two files is missing, or if the lists differ in length.
 - Reuse the existing `field` and `tags` where one fits. Give a new one its Japanese name in `src/data/labels.ja.json`; until then the Japanese page shows the English word.
 - The list runs from the earliest birth year to the latest, with unknown years last. It is not a ranking.
 
+### Photo of an object
+
+Show something real from the story: the machine, the paper, the place. Follow the license rules under [Portraits](#portraits), put the image in `src/assets/objects/`, and add this to the English file. A person needs an object, a portrait, or both.
+
+```yaml
+objectCaption: "What it is, and what it has to do with the decision."
+object:
+  src: ../../assets/objects/lovelace.jpg
+  author: "Photographer"
+  license: "CC BY-SA 4.0"
+  licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+  page: "https://commons.wikimedia.org/wiki/File:Example.jpg"
+```
+
+The Japanese file needs its own `objectCaption`. Three lines are optional: `fit: contain` shows the whole photo instead of filling half of the page, `focus: "50% 10%"` says which part to keep when it is cropped, and `cutout: true` tells readers that you removed the background.
+
 ### Drawing
 
-A drawing shows the decision itself, not the person. Save it as `lovelace.svg` next to the two text files, and add a `figure` line to both of them that says what is drawn and what the red part means:
+A drawing shows the decision itself, not the person. It appears on the person's page, under the text. Save it as `lovelace.svg` next to the two text files, and add a `figure` line to both of them that says what is drawn and what the red part means:
 
 ```yaml
 figure: "What the drawing shows. In red, what was given up."
@@ -104,9 +129,9 @@ The site colours the shapes, so the file holds classes and no colours of its own
 
 Fit the `viewBox` to the drawing, and keep red for the cost only. A person without a drawing still gets a page.
 
-### Photos
+### Portraits
 
-Use only photos with a free license. Check the author and license on the Wikimedia Commons file page, put the image in `src/assets/people/`, and add this to the English file. Without a photo, the space holds only the drawing's caption. No AI-generated portraits.
+Use only photos with a free license. Check the author and license on the Wikimedia Commons file page, put the image in `src/assets/people/`, and add this to the English file. No AI-generated portraits.
 
 ```yaml
 photo:
@@ -151,4 +176,4 @@ A push to `main` publishes the site.
 
 ## License
 
-Text under [CC BY-SA 4.0](LICENSE-CONTENT). Code under [MIT](LICENSE). Each photo in `src/assets/people/`, and the share cards made from them in `public/og/`, keep the photographer's license, shown on that person's page.
+Text under [CC BY-SA 4.0](LICENSE-CONTENT). Code under [MIT](LICENSE). Each photo in `src/assets/people/` and `src/assets/objects/`, and the share cards made from them in `public/og/`, keep the photographer's license, shown on that person's page.

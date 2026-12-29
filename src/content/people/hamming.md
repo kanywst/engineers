@@ -6,6 +6,16 @@ died: 1998
 field: Theory
 decision: Spend extra bits so the machine can fix its own errors
 gaveUp: Some of the capacity to carry data
+moment: "The computer can tell that it has made an error. On weekends nobody is there to fix it, so it drops your job."
+refused: "Use every bit to carry data"
+why: "With check bits in the right places, the checks spell out where the wrong bit is. The machine flips it and carries on."
+objectCaption: "The Bell relay computer at Aberdeen, Maryland. Hamming’s paper counts two or three relay failures a day in the two machines there."
+object:
+  src: ../../assets/objects/hamming.jpg
+  author: "U.S. Army"
+  license: "Public domain"
+  page: "https://commons.wikimedia.org/wiki/File:Bell_Relay_Computer.png"
+ground: "#bcc1bd"
 figure: "The data 1011 sent as seven bits. In red, the three check bits; each row shows the positions that one of them checks."
 tags: [reliability, failure, automation]
 sources:

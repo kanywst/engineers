@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Plate from './Plate.astro';
+import Choice from './Choice.astro';
+import Credit from './Credit.astro';
+import Thing from './Thing.astro';
+import { Image } from 'astro:assets';
 import { getPeople } from '../lib/people';
 import { label, link, ui, type Lang } from '../lib/i18n';
 
@@ -15,34 +18,51 @@ const tags = options(people.flatMap((p) => p.shared.tags));
 
 <Base lang={lang} title={t.homeTitle} description={t.description} path="">
   <h1 class="tagline" slot="tools">{t.tagline}</h1>
-  <form class="tools" slot="tools" role="search" id="filters">
-    <input type="search" name="q" placeholder={t.search} aria-label={t.search} autocomplete="off" />
-    <select name="field" aria-label={t.field}>
-      <option value="">{t.allFields}</option>
-      {fields.map(([k, l]) => <option value={k}>{l}</option>)}
-    </select>
-    <select name="tag" aria-label={t.tag}>
-      <option value="">{t.allTags}</option>
-      {tags.map(([k, l]) => <option value={k}>{l}</option>)}
-    </select>
-  </form>
 
-  <main class="browse" id="main">
-    <nav class="names" aria-label={t.people}>
-      <ol id="people">
+  <main id="main">
+    <Choice people={people} lang={lang} />
+
+    <div class="wall">
+      <h2>{t.everyDecision}</h2>
+      <p id="count" role="status" data-some={t.count} data-all={t.everyone}></p>
+      <form class="tools" role="search" id="filters">
+        <input type="search" name="q" placeholder={t.search} aria-label={t.search} autocomplete="off" />
+        <select name="field" aria-label={t.field}>
+          <option value="">{t.allFields}</option>
+          {fields.map(([k, l]) => <option value={k}>{l}</option>)}
+        </select>
+        <select name="tag" aria-label={t.tag}>
+          <option value="">{t.allTags}</option>
+          {tags.map(([k, l]) => <option value={k}>{l}</option>)}
+        </select>
+      </form>
+      <ol class="people">
         {
-          people.map((p) => (
-            <li data-search={p.searchText} data-field={p.shared.field} data-tags={p.shared.tags.join('|')}>
-              <a href={link(lang, `people/${p.id}/`)} data-id={p.id}>{p.name}</a>
-            </li>
-          ))
+          people.map((p) => {
+            const { object, photo, ground, field, tags } = p.shared;
+            const { width, height } = (object ?? photo!).src;
+            return (
+              <li
+                id={p.id}
+                data-search={p.searchText}
+                data-field={field}
+                data-tags={tags.join('|')}
+                style={`--ground: ${ground}; --shape: ${(width / height).toFixed(3)}`}
+              >
+                <Thing person={p} />
+                <h3>
+                  {object && photo && <Image class="face" src={photo.src} alt="" width={44} height={44} densities={[1, 2]} fit="cover" position="top" />}
+                  <a href={link(lang, `people/${p.id}/`)}>{p.name}</a>
+                </h3>
+                <p>{p.decision}</p>
+                <p class="cost">
+                  {t.cost.replace('{what}', p.gaveUp)}
+                </p>
+              </li>
+            );
+          })
         }
       </ol>
-      <p id="count" role="status" data-some={t.count} data-all={t.everyone}></p>
-      <button type="button" id="names" aria-expanded="false" aria-controls="people">{t.names}</button>
-    </nav>
-    <div class="stage">
-      {people.map((p, i) => <article id={p.id}><Plate person={p} lang={lang} eager={i === 0} /></article>)}
       <div class="none" id="none" hidden>
         <p>{t.none}</p>
         <button type="button" id="clear">{t.clear}</button>
@@ -55,15 +75,10 @@ const tags = options(people.flatMap((p) => p.shared.tags));
       <summary>{t.credits}</summary>
       <ul>
         {
-          people.map(
-            ({ name, shared: { photo } }) =>
-              photo && (
-                <li>
-                  {name}: <a href={photo.page}>{photo.author}</a>,{' '}
-                  {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license} ({t.resized})
-                </li>
-              ),
-          )
+          people.flatMap(({ name, shared: { photo, object } }) => [
+            object && <li>{name}, {t.objectPhoto}: <Credit of={object} lang={lang} /></li>,
+            photo && <li>{name}, {t.photo}: <Credit of={photo} lang={lang} /></li>,
+          ])
         }
       </ul>
     </details>
@@ -75,9 +90,7 @@ const tags = options(people.flatMap((p) => p.shared.tags));
   import { fold } from '../lib/fold';
 
   const form = document.querySelector<HTMLFormElement>('#filters')!;
-  const rows = [...document.querySelectorAll<HTMLElement>('.names li')];
-  const links = rows.map((row) => row.querySelector('a')!);
-  const plate = (a: HTMLAnchorElement) => document.getElementById(a.dataset.id!)!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.people li')];
   const count = document.querySelector<HTMLElement>('#count')!;
   const none = document.querySelector<HTMLElement>('#none')!;
   const lang = document.querySelector<HTMLAnchorElement>('#lang')!;
@@ -95,48 +108,6 @@ const tags = options(people.flatMap((p) => p.shared.tags));
     }
   }
 
-  // On wide screens one person is on the stage at a time; CSS hides the others.
-  let current: HTMLAnchorElement | undefined;
-  function show(a?: HTMLAnchorElement) {
-    if (current) {
-      delete current.dataset.on;
-      delete plate(current).dataset.on;
-    }
-    current = a;
-    if (!a) return;
-    a.dataset.on = '';
-    plate(a).dataset.on = '';
-  }
-
-  // A short wait, so that crossing the names on the way to the stage does not change it.
-  // Scrolling moves the names under a resting pointer; that is not a choice either.
-  let wait = 0;
-  let at = '';
-  for (const a of links) {
-    a.addEventListener('pointerenter', (e) => {
-      const here = `${e.screenX},${e.screenY}`;
-      if (here === at) return;
-      at = here;
-      clearTimeout(wait);
-      wait = window.setTimeout(() => show(a), 70);
-    });
-    a.addEventListener('pointerleave', () => clearTimeout(wait));
-    a.addEventListener('focus', () => show(a));
-  }
-  document.querySelector('.names')!.addEventListener('keydown', (event) => {
-    const e = event as KeyboardEvent;
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (!step || e.metaKey || e.ctrlKey || e.altKey) return;
-    const visible = links.filter((a) => !a.closest('li')!.hidden);
-    const next = visible[visible.indexOf(document.activeElement as HTMLAnchorElement) + step];
-    if (next) next.focus();
-    e.preventDefault();
-  });
-
-  // On small screens the names stay folded until asked for.
-  const toggle = document.querySelector<HTMLButtonElement>('#names')!;
-  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.ariaExpanded !== 'true')));
-
   function apply() {
     const words = fold(input('q').value).split(/\s+/).filter(Boolean);
     const field = input('field').value;
@@ -148,10 +119,8 @@ const tags = options(people.flatMap((p) => p.shared.tags));
         (!field || row.dataset.field === field) &&
         (!tag || row.dataset.tags!.split('|').includes(tag));
       row.hidden = !ok;
-      plate(row.querySelector('a')!).hidden = !ok;
       if (ok) shown++;
     }
-    if (!current || current.closest('li')!.hidden) show(links.find((a) => !a.closest('li')!.hidden));
     const text = (shown === rows.length ? count.dataset.all! : count.dataset.some!).replace('{n}', String(shown)).replace('{total}', String(rows.length));
     count.textContent = text;
     none.hidden = shown > 0;

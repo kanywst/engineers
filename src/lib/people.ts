@@ -8,6 +8,10 @@ export interface Person {
   otherName: string;
   decision: string;
   gaveUp: string;
+  moment: string;
+  refused: string;
+  why: string;
+  objectCaption?: string;
   /** The SVG next to the text, ready to put in the page. */
   drawing?: string;
   figure?: string;
@@ -66,6 +70,12 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
         throw new Error(`${e.id}: a drawing needs ${e.id}.svg and a "figure" line in both languages.`);
       }
 
+      const about = [e.data.object, e.data.objectCaption, j.data.objectCaption].filter(Boolean).length;
+      if (about !== 0 && about !== 3) {
+        throw new Error(`${e.id}: a photo of an object needs an "object" and an "objectCaption" line in both languages.`);
+      }
+      if (!about && !e.data.photo) throw new Error(`${e.id}: needs an "object" or a "photo" to show on the list.`);
+
       const d = e.data;
       const isJa = lang === 'ja';
       return {
@@ -74,6 +84,10 @@ export async function getPeople(lang: Lang): Promise<Person[]> {
         otherName: isJa ? d.name : d.nameJa,
         decision: isJa ? j.data.decision : curly(d.decision),
         gaveUp: isJa ? j.data.gaveUp : curly(d.gaveUp),
+        moment: isJa ? j.data.moment : curly(d.moment),
+        refused: isJa ? j.data.refused : curly(d.refused),
+        why: isJa ? j.data.why : curly(d.why),
+        objectCaption: isJa ? j.data.objectCaption : d.objectCaption && curly(d.objectCaption),
         drawing: drawing(e.id),
         figure: isJa ? j.data.figure : d.figure && curly(d.figure),
         timeline: d.timeline.map((t, i) => (isJa ? { year: t.year, text: j.data.timeline[i] } : { ...t, text: curly(t.text) })),

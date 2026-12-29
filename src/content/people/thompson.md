@@ -5,6 +5,19 @@ born: 1943
 field: Operating systems
 decision: Let the kernel make as few decisions as possible
 gaveUp: Peak efficiency and precise error reports
+moment: "You are writing the kernel, the one part of Unix that its users cannot replace."
+refused: "Build in the best efficiency and exact error reports"
+why: "He wanted one way to do each thing, general enough to cover the other options."
+objectCaption: "A DEC PDP-7. Thompson started Unix on one in 1969."
+object:
+  src: ../../assets/objects/thompson.webp
+  author: "Toresbe, edited by Pittigrilli"
+  license: "CC SA 1.0"
+  licenseUrl: https://creativecommons.org/licenses/sa/1.0/
+  page: "https://commons.wikimedia.org/wiki/File:DEC_PDP-7_Minicomputer_from_1964_standing_in_Oslo_prior_to_restoration_in_2005_(edited_image,_without_background)_No_1.jpg"
+  cutout: true
+  fit: contain
+ground: "#8fbccb"
 figure: "A small kernel hands a file to the disk as a row of bytes. In red, delayed writes that are lost if the system stops."
 tags: [simplicity, abstraction]
 photo:
