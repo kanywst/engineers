@@ -137,6 +137,9 @@ svg.drawing {
   padding: 0.5rem var(--gutter);
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.375rem;
   font-weight: 800;
   font-stretch: 85%;
@@ -813,7 +816,7 @@ dt {
   .tagline {
     order: 1;
     flex-basis: 100%;
-    margin: -0.4rem 0 0.4rem;
+    margin: 0.15rem 0 0.4rem;
     font-size: 1rem;
   }
   /* The text runs on under the portrait. */

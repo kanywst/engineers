@@ -1,5 +1,7 @@
 # Engineers
 
+![A black lizard holding its own severed red tail in its mouth](public/logo.svg)
+
 ![A punched card that reads GOTO 43, beside the question what to do about go to and two options to pick from](public/og/en/site.jpg)
 
 Barbara Liskov designed a language around data types and left out inheritance. Ken Thompson took simplicity over speed. Tim Berners-Lee let links break so that the web could grow.

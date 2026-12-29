@@ -79,7 +79,7 @@ const image = existsSync(`public/og/${lang}/${card}.jpg`) ? card : 'site';
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="bar">
-      <a class="logo" href={link(lang)}>{t.site}</a>
+      <a class="logo" href={link(lang)}><img src={asset('logo.svg')} alt="" width="58" height="48" />{t.site}</a>
       <slot name="tools" />
       <div class="switches">
         <a id="lang" href={link(other, path)} lang={other} hreflang={other}>{t.otherLang}</a>
