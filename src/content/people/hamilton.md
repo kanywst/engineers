@@ -15,6 +15,9 @@ photo:
   licenseUrl: https://creativecommons.org/licenses/by-sa/3.0
   page: "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_1995.jpg"
 sources:
+  - title: "In Their Own Words: Margaret Hamilton on Her Daughter's Simulation, Hack the Moon"
+    url: https://wehackthemoon.com/people/margaret-hamilton-her-daughters-simulation
+    kind: own-words
   - title: "Recalling the 'Giant Leap', MIT News (2009)"
     url: https://news.mit.edu/2009/apollo-vign-0717
     kind: own-words
@@ -40,17 +43,15 @@ awards:
   - { year: 1986, name: "Augusta Ada Lovelace Award" }
   - { year: 2003, name: "NASA Exceptional Space Act Award" }
   - { year: 2016, name: "Presidential Medal of Freedom" }
-todo:
-  - A first-hand account of the P01 story.
 ---
 
 ## What they decided
 
-As MIT News tells it, Hamilton's young daughter crashed a simulator by starting a pre-launch program, P01, in mid-flight, and Hamilton proposed code to block that mistake on a real mission. The team also prepared for hardware faults: the computer could restart and pick up the vital jobs. On Apollo 11 the same mechanism dealt with an overload. Don Eyles, who worked on the landing software, credits the underlying job scheduler to Hal Laning.
+Hamilton's daughter Lauren, playing astronaut, crashed a simulation by selecting P01, the pre-launch program, in mid-flight. Hamilton wanted code that would catch that mistake on a real mission. The team also prepared for hardware faults: the computer could restart and pick up the vital jobs. On Apollo 11 the same mechanism dealt with an overload. Don Eyles, who worked on the landing software, credits the underlying job scheduler to Hal Laning.
 
 ## What they gave up
 
-The fix was refused at first, because trained astronauts would not make that mistake. On Apollo 8 Jim Lovell did, and the change went in afterwards. Restart protection also meant more work: programmers had to make sure the software kept its restart tables up to date as it ran.
+The fix was refused at first, because trained astronauts would not make that mistake. Hamilton could only add a program note telling them not to select P01 in flight. On Apollo 8 Jim Lovell did, and the change went in afterwards. Restart protection also meant more work: programmers had to make sure the software kept its restart tables up to date as it ran.
 
 ## Where it helps today
 
