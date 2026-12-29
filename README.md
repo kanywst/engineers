@@ -76,7 +76,7 @@ todo:
 本文。
 ```
 
-- `born`, `died`, `photo`, `timeline`, `awards` and `todo` are optional. Leave out a year you cannot confirm.
+- `born`, `died`, `photo`, `timeline`, `awards` and `todo` are optional. Leave out a year you cannot confirm. If that is the birth year, say in `todo` which sources you checked.
 - `kind` is `primary` (the paper, code or document itself), `own-words` (the person looking back) or `secondary`. A source can also be a bare URL.
 - The headings and their order are fixed. The build stops if they differ, if one of the two files is missing, or if the lists differ in length.
 - Reuse the existing `field` and `tags` where one fits. Give a new one its Japanese name in `src/data/labels.ja.json`; until then the Japanese page shows the English word.

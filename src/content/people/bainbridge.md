@@ -25,7 +25,7 @@ timeline:
 awards:
   - { year: 1976, name: "Bartlett Medal, Ergonomics Research Society" }
 todo:
-  - Year of birth. No reliable source found.
+  - "Year of birth. The CV and About page on the author's site do not give it, and neither do Wikidata, the French national library or the Library of Congress (checked December 2026)."
   - A photo with a free license.
 ---
 
