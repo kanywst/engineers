@@ -75,7 +75,7 @@ async function behaviour() {
 
   check('no match shows a way back', (await search('zzzz')) === 0 && (await page.locator('#none').isVisible()));
   await page.click('#clear');
-  check('clear brings everyone back', (await shown()) === total && !page.url().includes('?'));
+  check('clear brings everyone back', (await shown()) === total && (await page.evaluate(() => location.search)) === '');
 
   await follow('.people a', /\/people\/[^/]+\/$/);
   check('a name opens that person', await page.locator('h1').isVisible());
@@ -96,7 +96,9 @@ async function behaviour() {
   // Safari moves to links with Option+Tab unless the user changes a setting.
   await page.keyboard.press(process.env.BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab');
   await page.keyboard.press('Enter');
-  check('the skip link jumps to the list', page.url().endsWith('#main'));
+  // The address changes a moment after the key press.
+  const jumped = await page.waitForURL(/#main$/, { timeout: 5000 }).then(() => true, () => false);
+  check('the skip link jumps to the list', jumped, page.url());
 
   check('no browser errors', errors.length === 0, errors.join(' | '));
 
