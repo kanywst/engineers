@@ -17,7 +17,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource/zen-kaku-gothic-new": "^6.0.1",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "typescript": "^6.0.3"
   },
   "engines": {
