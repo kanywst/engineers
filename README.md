@@ -1,6 +1,6 @@
-# Engineers
+<img src="public/logo.svg" alt="A black lizard holding its own severed red tail in its mouth" width="150" align="right">
 
-![A black lizard holding its own severed red tail in its mouth](public/logo.svg)
+# Engineers
 
 ![A punched card that reads GOTO 43, beside the question what to do about go to and two options to pick from](public/og/en/site.jpg)
 
